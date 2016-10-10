@@ -1,0 +1,45 @@
+# SYNOPSIS
+
+    dx_ctl_network_tests.pl [-engine|d <delphix identifier> | -all ] 
+                            -type latency|throughput|dsp
+                            [-remoteaddr env_ip|all|env_ip1,env_ip2 ] 
+                            [-size bytes]  
+                            [-duration sec]
+                            [-direction both|transmit|receive]
+                            [-numconn no_of_connections]  
+                            [-help|? ] [ -debug ]
+
+# DESCRIPTION
+
+Get the results of the network tests
+
+# ARGUMENTS
+
+Delphix Engine selection - if not specified a default host(s) from dxtools.conf will be used.
+
+- **-engine|d**
+Specify Delphix Engine name from dxtools.conf file
+- **-all**
+Display databases on all Delphix appliance
+- **-type latency|throughput|dsp**
+select a type of test to run
+
+# OPTIONS
+
+- **-remoteaddr env\_ip**
+Run test on:
+- env\_ip - environemnt IP
+- all - all environments
+- env\_ip1,env\_ip2 - comma separated list of IPs
+- **-size bytes**
+Size of latency test package
+- **-duration sec**
+Duration of the test in seconds
+- **-direction both|transmit|receive**
+Direction of dsp or throughput test
+- **-numconn no\_of\_connections**
+Number of connection for dsp or throughput test
+- **-help**
+Print this screen
+- **-debug**
+Turn on debugging

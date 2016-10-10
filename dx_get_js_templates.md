@@ -1,0 +1,38 @@
+# SYNOPSIS
+
+    dx_get_js_templates.pl [ -engine|d <delphix identifier> | -all ] [-template_name template_name] [-properties] [-property_name property_name] 
+                           [ -format csv|json ]  [ --help|? ] [ -debug ]
+
+# DESCRIPTION
+
+Get the list of Jet Stream templates from Delphix Engine.
+
+# ARGUMENTS
+
+Delphix Engine selection - if not specified a default host(s) from dxtools.conf will be used.
+
+- **-engine|d**
+Specify Delphix Engine name from dxtools.conf file
+- **-all**
+Display databases on all Delphix appliance
+
+## Options
+
+- **-template\_name template\_name**
+Display template with a template\_name
+- **-properties**
+Display properties from templates 
+- **-property\_name property\_name**
+Display property property\_name from template 
+
+# OPTIONS
+
+- **-format**                                                                                                                                            
+Display output in csv or json format
+If not specified pretty formatting is used.
+- **-help**          
+Print this screen
+- **-debug**
+Turn on debugging
+- **-nohead**
+Turn off header output
