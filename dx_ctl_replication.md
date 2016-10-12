@@ -1,6 +1,10 @@
 # SYNOPSIS
 
-    dx_get_replication [ -engine|d <delphix identifier> | -all ] -profilename profile [-nowait] [ -help|? ] [ -debug ]
+    dx_ctl_replication [-engine|d <delphix identifier> | -all ] 
+                        -profilename profile 
+                        [-nowait] 
+                        [-help|?] 
+                        [-debug ]
 
 # DESCRIPTION
 

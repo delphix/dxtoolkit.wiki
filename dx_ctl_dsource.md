@@ -82,3 +82,58 @@ Use Delphix Manage backup mode for MS SQL
 Print this screen
 - **-debug**
 Turn on debugging
+
+# EXAMPLES
+
+Create a Sybase dSource from database called pub3 running on instance LINUXSOURCE discovered in environment LINUXSOURCE, 
+staging environment is on LINUXTARGET environment with instance named LINUXTARGET
+
+    dx_ctl_dsource -d Landshark5 -type sybase -sourcename pubs3 -sourceinst LINUXSOURCE -sourceenv LINUXSOURCE \
+                   -source_os_user delphix -dbuser sa -password delphixdb -group Sources -dsourcename "Sybase dsource" \ 
+                   -stage_os_user delphix -stageinst LINUXTARGET -stageenv LINUXTARGET -backup_dir "/u02/sybase_back" 
+                   -action create -dumppwd xxxxxx                
+    Waiting for all actions to complete. Parent action is ACTION-2995 
+    Action completed with success.
+    
+
+Create an Oracle dSource from database unique name TESTU running from 
+Oracle Home "/u01/app/oracle/product/11.2.0/dbhome\_1" discovered in environment LINUXSOURCE
+
+    dx_ctl_dsource -d Landshark5 -type oracle -sourcename TESTU -sourceinst /u01/app/oracle/product/11.2.0/dbhome_1 \
+                   -sourceenv LINUXSOURCE -source_os_user delphix -dbuser delphixdb -password delphixdb -group Sources \
+                   -dsourcename "ORACLE dsource" -action create
+    Waiting for all actions to complete. Parent action is ACTION-3011
+    Action completed with success.
+    
+
+Create an MSSQL dSource from database unique name AdventureWorksLT2008R2 running on MSSQLSERVER instance discovered in 
+environment WINDOWSSOURCE, staging environment is on WINDOWSTARGET environment with instance named MSSQLSERVER
+
+    dx_ctl_dsource -d Landshark5 -type mssql -sourcename AdventureWorksLT2008R2 -sourceinst MSSQLSERVER \
+                   -sourceenv WINDOWSSOURCE -source_os_user "DELPHIX\delphix_admin" -dbuser aw -password delphixdb \
+                   -group Sources -dsourcename AdventureWorksLT2008R2 -stage_os_user "DELPHIX\delphix_admin" 
+                   -stageinst MSSQLSERVER - stageenv WINDOWSTARGET -backup_dir "\\\\172.16.180.133\\backups" -action create
+    Waiting for all actions to complete. Parent action is ACTION-3050
+    Action completed with success.
+
+Detach dsource
+
+    dx_ctl_dsource -d Landshark5 -action detach -dsourcename "Sybase dsource"
+    Waiting for all actions to complete. Parent action is ACTION-3050
+    Action completed with success.
+
+Attach Sybase dsource 
+
+    dx_ctl_dsource -d Landshark5 -action attach -type sybase -sourcename pubs3 -sourceinst LINUXSOURCE -sourceenv LINUXSOURCE \
+                   -source_os_user delphix -dbuser sa -password delphixdb -group Sources -dsourcename "Sybase dsource" \
+                   -stage_os_user delphix -stageinst LINUXTARGET -stageenv LINUXTARGET -backup_dir "/u02/sybase_back"
+    Waiting for all actions to complete. Parent action is ACTION-12699
+    Action completed with success
+
+Attach Oracle dsource 
+
+    dx_ctl_dsource -d Landshark5 -action attach -type oracle -sourcename TESTU -sourceinst /u01/app/oracle/product/11.2.0/dbhome_1 \
+                                 -sourceenv LINUXSOURCE -source_os_user delphix -dbuser delphixdb -password delphixdb \
+                                 -group Sources -dsourcename "Oracle dsource"
+    Waiting for all actions to complete. Parent action is ACTION-12691
+    Action completed with success

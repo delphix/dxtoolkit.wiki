@@ -27,6 +27,11 @@
     [-recoveryModel model ]
     [-additionalMount envname,mountpoint,sharedpath]
     [-rac_instance env_node,instance_name,instance_no ]
+    [-redoGroup N]
+    [-redoSize N]
+    [-listeners listener_name]
+    [-hooks path_to_hooks]
+    [-envUser username]
     [-help] [-debug]
 
 # DESCRIPTION
@@ -94,15 +99,15 @@ Don't open database after provision (for Oracle)
 Create VDB in archivelog (yes - default) or noarchielog (no) (for Oracle)
 - **-truncateLogOnCheckpoint**
 Truncate a log on checkpoint. Set this parameter to enable truncate operation (for Sybase)
-- **-postrefresh pathtoscript **
+- **-postrefresh pathtoscript**
 Post refresh hook
-- **-configureclone pathtoscript **
+- **-configureclone pathtoscript**
 Configure Clone hook
-- **-prerefresh  pathtoscript **
+- **-prerefresh pathtoscript**
 Prerefresh hook
-- **-prescript  pathtoscript **
+- **-prescript  pathtoscript**
 Path to prescript on Windows target
-- **-postscript  pathtoscript **
+- **-postscript  pathtoscript**
 Path to postscript on Windows target
 - **-recoveryModel model**
 Set a recovery model for MS SQL database. Allowed values
@@ -119,9 +124,72 @@ Repeat option if you want to provide information for more nodes
 
     ex. -rac\_instance node1,VBD1,1 -rac\_instance node2,VBD2,2 
 
+- **-redoGroup N**
+Create N redo groups
+- **-redoSize N**
+Each group will be N MB in size
+- **-listeners listener\_name**
+Use listener named listener\_name
+- **-hooks path\_to\_hooks**
+Import hooks exported using dx\_get\_hooks 
+- **-envUser username**
+Use an environment user "username" for provisioning database
+
 # OPTIONS
 
 - **-help**          
-Print this screen
+Print usage information
 - **-debug**
 Turn on debugging
+
+# EXAMPLES
+
+Provision an Oracle VDB using latest snapshot
+
+    dx_provision_vdb -d Landshark -sourcename "Employee Oracle DB" -dbname autoprov -targetname autoprov -group Analytics -environment LINUXTARGET -type oracle -envinst "/u01/app/oracle/product/11.2.0/dbhome_1"
+    Starting provisioning job - JOB-232
+    0 - 7 - 11 - 13 - 18 - 40 - 48 - 52 - 56 - 58 - 59 - 60 - 62 - 63 - 75 - 100
+    Job JOB-232 finised with state: COMPLETED VDB created.
+
+Provision a Sybase VDB using a latest snapshot
+
+    dx_provision_vdb -d Landshark -group Analytics -sourcename 'ASE pubs3 DB' -targetname testsybase -dbname testsybase -environment LINUXTARGET -type sybase -envinst LINUXTARGET
+    Starting provisioning job - JOB-158139
+    0 - 11 - 15 - 75 - 100
+    Job JOB-158139 finised with state: COMPLETED
+    
+
+Provision a Sybase VDB using a snapshot name "@2015-09-08T08:46:47.000" (to list snapshots use dx\_get\_snapshots)
+
+    dx_provision_vdb -d Landshark -group Analytics -sourcename 'ASE pubs3 DB' -targetname testsybase -dbname testsybase -environment LINUXTARGET -type sybase -envinst LINUXTARGET -timestamp "@2015-09-08T08:46:47.000" 
+    Starting provisioning job - JOB-158153
+    0 - 11 - 15 - 63 - 100
+    Job JOB-158153 finised with state: COMPLETED VDB created.
+
+Privision a vFiles using a latest snapshot
+
+    dx_provision_vdb -d Landshark43 -group Analytics -sourcename "files" -targetname autofs -path /mnt/provision/home/delphix -environment LINUXTARGET -type vFiles
+    Starting provisioning job - JOB-798
+    0 - 7 - 11 - 75 - 100
+    Job JOB-798 finised with state: COMPLETED VDB created.
+
+Privision a empty vFiles
+
+    dx_provision_vdb -d Landshark5 -type vFiles -group "Test" -creategroup -empty -targetname "vFiles" -dbname "/home/delphix/de_mount" -environment "LINUXTARGET" -envinst "Unstructured Files"  -envUser "delphix"
+    Starting provisioning job - JOB-900
+    0 - 7 - 11 - 75 - 100
+    Job JOB-900 finised with state: COMPLETED VDB created.
+
+Privision a MS SQL using a latest snapshot
+
+    dx_provision_vdb -d Landshark -group Analytics -sourcename AdventureWorksLT2008R2 -targetname autotest - dbname autotest -environment WINDOWSTARGET -type mssql -envinst MSSQLSERVER
+    Starting provisioning job - JOB-158159
+    0 - 3 - 11 - 18 - 75 - 100
+    Job JOB-158159 finised with state: COMPLETED VDB created.
+
+Privision a MS SQL using a snapshot from "2015-09-23 10:23"
+
+    dx_provision_vdb -d Landshark -group Analytics -sourcename AdventureWorksLT2008R2 -targetname autotest - dbname autotest -environment WINDOWSTARGET -type mssql -envinst MSSQLSERVER -timestamp "2015-09-23 10:23" 
+    Starting provisioning job - JOB-158167
+    0 - 3 - 11 - 18 - 67 - 75 - 100
+    Job JOB-158167 finised with state: COMPLETED VDB created.

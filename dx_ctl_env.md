@@ -33,3 +33,26 @@ Database Name
 Print this screen
 - **-debug**
 Turn on debugging
+
+# EXAMPLES
+
+Disabling environmanet 
+
+    dx_ctl_env -d Landshark -name LINUXTARGET -action disable Disabling environment LINUXTARGET
+    Disabling environment LINUXTARGET
+
+Enabling environment
+
+    dx_ctl_env -d Landshark -name LINUXTARGET -action enable 
+    Enabling environment LINUXTARGET
+    Starting job JOB-234 for environment LINUXTARGET.
+    0 - 100
+    Job JOB-234 finised with state: COMPLETED
+
+Refreshing environment
+
+    dx_ctl_env -d Landshark -name LINUXTARGET -action refresh
+    Refreshing environment LINUXTARGET
+    Starting job JOB-7544 for environment LINUXTARGET.
+    0 - 40 - 100
+    Job JOB-7544 finished with state: COMPLETED

@@ -1,7 +1,13 @@
 # SYNOPSIS
 
-    dx_ctl_jobs.pl [ -engine|d <delphix identifier> | -all ] -action CANCEL|SUSPEND|RESUME [-jobref ref] [-st timestamp] [-et timestamp] [-state state] 
-                   [ --help|? ] [ -debug ]
+    dx_ctl_jobs.pl [ -engine|d <delphix identifier> | -all ] 
+                   -action CANCEL|SUSPEND|RESUME 
+                   [-jobref ref] 
+                   [-st timestamp] 
+                   [-et timestamp] 
+                   [-state state] 
+                   [-help|? ] 
+                   [-debug ]
 
 # DESCRIPTION
 
@@ -37,3 +43,18 @@ End time for faults list
 Print this screen
 - **-debug**
 Turn on debugging
+
+# EXAMPLES
+
+Cancel a job JOB-267199
+
+    dx_ctl_jobs -d Delphix32 -action cancel -jobref JOB-267199 
+    Job - JOB-267199 – cancelled
+
+# POD ERRORS
+
+Hey! **The above document had some coding errors, which are explained below:**
+
+- Around line 252:
+
+    Non-ASCII character seen before =encoding in '–'. Assuming UTF-8

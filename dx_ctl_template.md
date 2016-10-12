@@ -1,6 +1,10 @@
 # SYNOPSIS
 
-    dx_ctl_template.pl [ -engine|d <delphix identifier> | -all ] -import | -update  [ -filename filename | -indir dir]  [ -help|? ] [ -debug ] 
+    dx_ctl_template.pl [ -engine|d <delphix identifier> | -all ] 
+                       -import | -update  
+                       [-filename filename | -indir dir]  
+                       [-help|?] 
+                       [-debug] 
 
 # DESCRIPTION
 
@@ -29,3 +33,25 @@ Location of imported templates files
 Print this screen
 - **-debug**
 Turn on debugging
+
+# EXAMPLES
+
+Import VDB template from test.template file
+
+    dx_ctl_template -d Landshark -import -filename ./test.template 
+    Importing template from file ./test.template. Import completed
+
+Update VDB template using file test.template
+
+    dx_ctl_template -d Landshark -update -filename ./test.template 
+    Updating template new from file ./test.template. Update completed
+    
+
+Import VDB templates from directory /tmp/test
+
+    dx_ctl_template -d Landshark -update -indir /tmp/test/
+    Updating template Dev Template from file /tmp/test//Dev Template.template. Update completed
+    Updating template GBC Template from file /tmp/test//GBC Template.template. Update completed
+    Updating template new from file /tmp/test//new.template. Update completed
+    Updating template QA Template from file /tmp/test//QA Template.template. Update completed
+    Updating template Training Template from file /tmp/test//Training Template.template. Update completed

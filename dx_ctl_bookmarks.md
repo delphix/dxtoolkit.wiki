@@ -1,8 +1,13 @@
 # SYNOPSIS
 
-    dx_ctl_bookmarks.pl [ -engine|d <delphix identifier> | -all ] -action [ create | delete ] -name bookmarkname 
-                        [-dbname database_name -group group_name -timestamp now|latest|'yyyy-mm-dd hh24:mi:ss' ]  
-                        [ --help|? ] [ -debug ]
+    dx_ctl_bookmarks.pl [ -engine|d <delphix identifier> | -all ] 
+                        -action [ create | delete ] 
+                        -name bookmarkname 
+                        [-dbname database_name]
+                        [-group group_name]
+                        [-timestamp now|latest|'yyyy-mm-dd hh24:mi:ss']  
+                        [-help|? ] 
+                        [-debug ]
 
 # DESCRIPTION
 
@@ -38,3 +43,16 @@ Print this screen
 Turn on debugging
 - **-nohead**
 Turn off header output
+
+# EXAMPLES
+
+Create bookmark named "TEST BOOKMARK" for database TESTDX on a last snapshot
+
+    dx_ctl_bookmarks -d Landshark5 -action create -name "test bookmark" -dbname testdx -timestamp latest 
+    Bookmark test bookmark for time 2016-04-20 12:58:41 has been created
+
+Create bookmark named "BOOKMARK NOW" for database TESTDX on a current time. 
+Timezone of engine is used to create a point in time.
+
+    dx_ctl_bookmarks -d Landshark5 -action create -name "bookmark now" -dbname testdx -timestamp now 
+    Bookmark bookmark now for time 2016-04-21T10:57:41.000Z has been created

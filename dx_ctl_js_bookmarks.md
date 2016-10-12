@@ -52,12 +52,9 @@ Set bookmark time. Allowed values:
 Set source name used for snapshot based bookmark creation
 - **-snapshots snapshot**
 Use snapshot from source to create bookmarks. Allowed values:
-
-    \- all - create bookmarks for all snapshot of source created after template was created
-
-    \- first - create bookmark for a first snapshot of source after template was created
-
-    \- last  - create bookmark for a last snapshot of source after template was created
+    - **-all** - create bookmarks for all snapshot of source created after template was created
+    - **-first** - create bookmark for a first snapshot of source after template was created
+    - **-last**  - create bookmark for a last snapshot of source after template was created
 
 # OPTIONS
 
@@ -65,3 +62,41 @@ Use snapshot from source to create bookmarks. Allowed values:
 Print this screen
 - **-debug**
 Turn on debugging
+
+# EXAMPLES
+
+Create template bookmarks for all snapshots for template "template"" and source "oracle", bookmarks name starts with prefix "pre" 
+plus time of snapshot, 
+
+    dx_ctl_js_bookmarks.pl -d Landshark5 -bookmark_name "pre" -template_name template -snapshots all -source oracle -action create
+    Starting job JOB-7623 for bookmark pre-2016-10-12 12:02:31.
+    5 - 100
+    Job JOB-7623 finished with state: COMPLETED
+
+Create template bookmark for a first snapshot of source "oracle" taken after template was created
+
+    dx_ctl_js_bookmarks -d Landshark5 -bookmark_name "firstsnap" -template_name template -snapshots first -source oracle -action create
+    Starting job JOB-7625 for bookmark firstsnap-2016-10-12 12:02:31.
+    5 - 100
+    Job JOB-7625 finished with state: COMPLETED
+
+Create template bookmark for particular time 
+
+    dx_ctl_js_bookmarks -d Landshark5 -bookmark_name "fixeddate" -template_name template -bookmark_time "2016-10-12 13:05:02" -branch_name master -action create
+    Starting job JOB-7626 for bookmark fixeddate.
+    5 - 100
+    Job JOB-7626 finished with state: COMPLETED
+
+Create container bookmart for latest point
+
+    dx_ctl_js_bookmarks -d Landshark5 -bookmark_name "cont_now" -bookmark_time latest -container_name cont1 -action create -template_name template
+    Starting job JOB-7627 for bookmark cont_now.
+    5 - 43 - 100
+    Job JOB-7627 finished with state: COMPLETED
+
+Deleting bookmark for template
+
+    dx_ctl_js_bookmarks -d Landshark5 -bookmark_name "firstsnap-2016-10-12 12:02:31" -action remove -template_name template
+    Starting job JOB-7629 for bookmark firstsnap-2016-10-12 12:02:31.
+    0 - 100
+    Job JOB-7629 finished with state: COMPLETED

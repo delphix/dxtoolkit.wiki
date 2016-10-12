@@ -43,3 +43,22 @@ Number of connection for dsp or throughput test
 Print this screen
 - **-debug**
 Turn on debugging
+
+# EXAMPLES
+
+Starting latency test for 30 sec for host LINUXTARGET
+
+    dx_ctl_network_tests -d Landshark5 -type latency -duration 30 -remoteaddr LINUXTARGET
+    Starting job JOB-7643 for test .
+    0 - 6 - 10 - 13 - 16 - 20 - 23 - 26 - 30 - 33 - 36 - 40 - 43 - 46 - 50 - 53 - 56 - 60 - 63 - 66 - 70 - 73 - 76 - 80 - 83 - 86 - 90 - 93 - 96 - 100
+    Job JOB-7643 finished with state: COMPLETED
+
+Starting latency test for 30 sec for host LINUXTARGET and linuxsource
+
+    dx_ctl_network_tests -d Landshark5 -type latency -duration 30 -remoteaddr LINUXTARGET,linuxsource
+    Starting job JOB-7645 for test .
+    0 - 6 - 10 - 13 - 16 - 20 - 23 - 26 - 30 - 33 - 36 - 40 - 43 - 46 - 50 - 53 - 56 - 60 - 63 - 66 - 70 - 73 - 76 - 80 - 83 - 86 - 90 - 93 - 96 - 100
+    Job JOB-7645 finished with state: COMPLETED
+    Starting job JOB-7646 for test .
+    0 - 6 - 10 - 13 - 16 - 20 - 23 - 26 - 30 - 33 - 36 - 40 - 43 - 46 - 50 - 53 - 56 - 60 - 63 - 66 - 70 - 73 - 76 - 80 - 83 - 86 - 90 - 93 - 96 - 100
+    Job JOB-7646 finished with state: COMPLETED
