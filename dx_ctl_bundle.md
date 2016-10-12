@@ -1,11 +1,11 @@
 # SYNOPSIS
 
-dx\_ctl\_bundle.pl  \[ -d &lt;delphix identifier> | -all \] 
-                  -action download|upload  
-                  \[-dirname dirname \] 
-                  \[-case number\]
-                  \[-debug\]
-                  \[ -help|? \]
+    dx_ctl_bundle.pl  [ -d <delphix identifier> | -all ] 
+                      -action download|upload  
+                      [-dirname dirname ] 
+                      [-case number]
+                      [-debug]
+                      [ -help|? ]
 
 # ARGUMENTS
 

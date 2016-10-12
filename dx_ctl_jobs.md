@@ -49,12 +49,4 @@ Turn on debugging
 Cancel a job JOB-267199
 
     dx_ctl_jobs -d Delphix32 -action cancel -jobref JOB-267199 
-    Job - JOB-267199 – cancelled
-
-# POD ERRORS
-
-Hey! **The above document had some coding errors, which are explained below:**
-
-- Around line 252:
-
-    Non-ASCII character seen before =encoding in '–'. Assuming UTF-8
+    Job - JOB-267199 - cancelled

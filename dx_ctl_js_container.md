@@ -1,9 +1,9 @@
 # SYNOPSIS
 
-dx\_ctl\_js\_container    \[ -engine|d &lt;delphix identifier> | -all \] -action reset|refresh|recover -container\_name container\_name 
-                       \[-template\_name template\_name\]  
-                       \[-timestamp timestamp\]
-                       \[ -help|? \] \[ -debug \]
+    dx_ctl_js_container    [ -engine|d <delphix identifier> | -all ] -action reset|refresh|recover -container_name container_name 
+                           [-template_name template_name]  
+                           [-timestamp timestamp]
+                           [ -help|? ] [ -debug ]
 
 # DESCRIPTION
 

@@ -12,7 +12,7 @@ Control an users in Delphix Engine using a CSV file
 
 # ARGUMENTS
 
-## Delphix Engine selection - if not specified a default host(s) from dxtools.conf will be used.
+Delphix Engine selection - if not specified a default host(s) from dxtools.conf will be used.
 
 - **-engine|d**
 Specify Delphix Engine name from dxtools.conf file
