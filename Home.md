@@ -27,7 +27,7 @@ Example
     		"password" : "delphix",
     		"port" : "80",
     		"default" : "false",
-    		"encrypted" : "false"
+    		"encrypted" : "false",
     		"timeout" : "60"
     	},
     	{
@@ -38,7 +38,7 @@ Example
     		"port" : "443",
     		"default" : "true",
     		"encrypted" : "false",
-                    "protocol" : "https"
+        "protocol" : "https"
     	},
     	{
     		"hostname" : "Delphix32",
