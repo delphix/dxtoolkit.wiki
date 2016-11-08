@@ -1,6 +1,6 @@
 # SYNOPSIS
 
-    dx_get_analytics.pl ( -d <delphix identifier> | -all )
+    dx_get_analytics ( -d <delphix identifier> | -all )
                           -type <cpu|disk|nfs|iscsi|network|nfs-by-client|nfs-all|all|standard|comma separated names>
                           -outdir <output dir>
                           [-i interval ] 
@@ -62,15 +62,3 @@ Export 1 hour data for all collectors for last 7 days into /tmp directory
     Generating network aggregated report file /tmp/Landshark-analytics-network-aggregated.csv 
     Generating nfs raw report file /tmp/Landshark-analytics-nfs-raw.csv
     Generating nfs aggregated report file /tmp/Landshark-analytics-nfs-aggregated.csv 
-
-# POD ERRORS
-
-Hey! **The above document had some coding errors, which are explained below:**
-
-- Around line 239:
-
-    You forgot a '=back' before '=head1'
-
-- Around line 257:
-
-    &#x3d;back without =over

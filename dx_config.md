@@ -1,6 +1,6 @@
 # SYNOPSIS
 
-    dx_config.pl -convert todxconf|tocsv -csvfile file.csv -configfile dxtools.conf [-help] [-version]
+    dx_config -convert todxconf|tocsv -csvfile file.csv -configfile dxtools.conf [-help] [-version]
 
 # DESCRIPTION
 

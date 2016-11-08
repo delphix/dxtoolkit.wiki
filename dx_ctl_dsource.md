@@ -1,6 +1,6 @@
 # SYNOPSIS
 
-    dx_ctl_dsource.pl [ -engine|d <delphix identifier> | -all ]  
+    dx_ctl_dsource [ -engine|d <delphix identifier> | -all ]  
      -action create, attach, detach 
      -type dsourcetype
      -sourcename name

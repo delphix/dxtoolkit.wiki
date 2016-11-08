@@ -1,6 +1,9 @@
 # SYNOPSIS
 
-dx\_get\_appliance.pl \[ -d &lt;delphix identifier> | -all \] \[ -format csv|json \] \[ -nohead \] \[ -help|? \]
+dx\_get\_appliance \[-d &lt;delphix identifier> | -all \] 
+                 \[-format csv|json \] 
+                 \[-nohead \] 
+                 \[-help|? \]
 
 # ARGUMENTS
 

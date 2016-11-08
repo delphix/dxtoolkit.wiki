@@ -1,6 +1,10 @@
 # SYNOPSIS
 
-    dx_get_instance.pl [ -engine|d <delphix identifier> | -all ] [ -group group_name | -name db_name | -host host_name | -type dsource|vdb ]  [ -format csv|json ]  [ --help|? ] [ -debug ]
+    dx_get_instance  [-engine|d <delphix identifier> | -all ] 
+                     [-group group_name | -name db_name | -host host_name | -type dsource|vdb ]  
+                     [-format csv|json ]  
+                     [-help|? ] 
+                     [-debug ]
 
 # DESCRIPTION
 
