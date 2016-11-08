@@ -23,6 +23,7 @@
 * [dx_get_audit](https://github.com/delphix/dxtoolkit/wiki/dx_get_audit)
 * [dx_get_bookmarks](https://github.com/delphix/dxtoolkit/wiki/dx_get_bookmarks)
 * [dx_get_capacity](https://github.com/delphix/dxtoolkit/wiki/dx_get_capacity)
+* [dx_get_config](https://github.com/delphix/dxtoolkit/wiki/dx_get_config)
 * [dx_get_cpu](https://github.com/delphix/dxtoolkit/wiki/dx_get_cpu)
 * [dx_get_db_env](https://github.com/delphix/dxtoolkit/wiki/dx_get_db_env)
 * [dx_get_disk_latency](https://github.com/delphix/dxtoolkit/wiki/dx_get_disk_latency)

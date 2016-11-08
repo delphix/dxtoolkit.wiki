@@ -26,3 +26,16 @@ config file name
 Print this screen
 - **-debug**
 Turn on debugging
+
+# EXAMPLES
+
+Create CSV from dxtools.conf
+
+    dx_config -convert tocsv -csvfile new.csv -configfile dxtools.conf 
+    New csv file new.csv created.
+    
+
+Create dxtools.conf from CSV file 
+
+    dx_config -convert todxconf -csvfile new.csv -configfile dxtools.conf
+    New config file dxtools.conf created.

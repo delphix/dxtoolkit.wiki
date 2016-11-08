@@ -45,3 +45,32 @@ If not specified csv formatting is used.
 Print this screen
 - **-debug**          
 Turn on debugging
+
+# EXAMPLES
+
+Export 1 hour data for all collectors for last 7 days into /tmp directory
+
+    dx_get_analytics -d Landshark -i 3600 -t standard -outdir /tmp 
+    Connected to Delphix Engine Landshark (IP delphix42)
+    Generating cpu raw report file /tmp/Landshark-analytics-cpu-raw.csv
+    Generating cpu aggregated report file /tmp/Landshark-analytics-cpu-aggregated.csv 
+    Generating disk raw report file /tmp/Landshark-analytics-disk-raw.csv
+    Generating disk aggregated report file /tmp/Landshark-analytics-disk-aggregated.csv 
+    Generating iscsi raw report file /tmp/Landshark-analytics-iscsi-raw.csv
+    Generating iscsi aggregated report file /tmp/Landshark-analytics-iscsi-aggregated.csv 
+    Generating network raw report file /tmp/Landshark-analytics-network-raw.csv
+    Generating network aggregated report file /tmp/Landshark-analytics-network-aggregated.csv 
+    Generating nfs raw report file /tmp/Landshark-analytics-nfs-raw.csv
+    Generating nfs aggregated report file /tmp/Landshark-analytics-nfs-aggregated.csv 
+
+# POD ERRORS
+
+Hey! **The above document had some coding errors, which are explained below:**
+
+- Around line 239:
+
+    You forgot a '=back' before '=head1'
+
+- Around line 257:
+
+    &#x3d;back without =over

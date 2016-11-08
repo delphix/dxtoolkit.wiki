@@ -1,15 +1,28 @@
 # SYNOPSIS
 
-    dx_get_disk_throughput.pl -d <delphix identifier> [-w <warning mb/s>] [-i time_interval] [-c <critical mb/s>] [-opname operation] [-read | -write] [ -raw ] [-st \"DD-MON-YYYY [HH24:MI:SS]\" ] [ -et \"DD-MON-YYYY [HH24:MI:SS]\" ] [ -debug ] [ -help|-? ]
+    dx_get_disk_throughput.pl -d <delphix identifier> 
+                [-w <warning millisec>] 
+                [-i time_interval] 
+                [-c <critical millisec>]
+                [-opname operation] 
+                [-read | -write] 
+                [-raw ] 
+                [-st "YYYY-MM-DD [HH24:MI:SS]" ] 
+                [-et "YYYY-MM-DD [HH24:MI:SS]" ] 
+                [ -debug ] 
+                [ -help|-? ]
 
 # ARGUMENTS
 
 - **-d**
 Delphix Identifier (hostname defined in dxtools.conf) 
+
+# OPTIONS
+
 - **-st**
-StartTime (format: DD-MON-YYYY \[HH24:MI:SS\] or YYYY-MM-DD \[HH24:MI:SS\]). Default is SYSDATE-7.
+StartTime (format: YYYY-MM-DD \[HH24:MI:SS\]). Default is "now-5 min".
 - **-et**
-EndTime (format: DD-MON-YYYY \[HH24:MI:SS\] or YYYY-MM-DD \[HH24:MI:SS\])
+EndTime (format: YYYY-MM-DD \[HH24:MI:SS\]). Default is "now"
 - **-i**
 Time Inteval, allowed values are 1 or S for 1 sec, 60 or M for 1 min , 3600 or H for 1 hour
 - **-opname r|w|b **
@@ -24,10 +37,19 @@ Warning level in MB/s (Integer, Default 100)
 Critical level in MB/s (Integer, Default 300)
 - **-raw**
 Show Raw Data, instead of average
-
-# OPTIONS
-
 - **-help**          
 Print this screen
 - **-debug**          
 Turn on debugging
+
+# EXAMPLES
+
+Average disk throughput for a last 5 minutes using 1-second sample
+
+    dx_get_disk_throughput -d DE1
+    WARNING:DE1 disk throughput MB/s 107.88
+
+Average disk throughput for a last 5 minutes using 1-second sample with warning set to 200 MB/s
+
+    dx_get_disk_throughput -d DE1 -w 200
+    OK:DE1 disk throughput MB/s 105.07

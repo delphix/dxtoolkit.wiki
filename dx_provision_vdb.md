@@ -25,6 +25,8 @@
     [-prescript pathtoscript ]
     [-postscript pathtoscript ]
     [-recoveryModel model ]
+    [-snapshotpolicy name]
+    [-retentionpolicy name]
     [-additionalMount envname,mountpoint,sharedpath]
     [-rac_instance env_node,instance_name,instance_no ]
     [-redoGroup N]
@@ -109,6 +111,10 @@ Prerefresh hook
 Path to prescript on Windows target
 - **-postscript  pathtoscript**
 Path to postscript on Windows target
+- **-snapshotpolicy policy\_name**
+Snapshot policy name for VDB
+- **-retentionpolicy retention\_policy**
+Retention policy name for VDB
 - **-recoveryModel model**
 Set a recovery model for MS SQL database. Allowed values
 BULK\_LOGGED,FULL,SIMPLE

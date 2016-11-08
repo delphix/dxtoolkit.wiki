@@ -22,3 +22,13 @@ Turn off header
 Print this screen
 - **-debug**
 Turn on debugging
+
+# EXAMPLES
+
+Display a Delphix Engine summary
+
+    dx_get_appliance -d Landshark5
+
+    Appliance            Status   Version  Total (GB) Used (GB)  Free (GB)  PctUsed(%) dSource# VDBs#    Total Ob
+    -------------------- -------- -------- ---------- ---------- ---------- ---------- -------- -------- --------
+    Landshark5           UP       5.0.5.1  28.82      5.20       23.62      0.18       8        4        12

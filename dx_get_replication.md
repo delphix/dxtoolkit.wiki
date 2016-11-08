@@ -17,6 +17,10 @@ Display databases on all Delphix appliance
 
 # OPTIONS
 
+- **-list**
+Display list of replication profiles
+- **-last**
+Display last status of replication profile
 - **-cron**
 Display schedule using a cron expression
 - **-format**                                                                                                                                            
@@ -30,3 +34,12 @@ Turn on debugging
 Display more information about database capacity
 - **-nohead**
 Turn off header output
+
+# EXAMPLES
+
+Last replication status
+
+    dx_get_replication.pl -d Landshark5 -last
+    Appliance  Profile name         Replication target   Last replication          Avg throu Transfered
+    ---------- -------------------- -------------------- ------------------------- --------- ----------
+    de         DBE_Replica          de-rep                2016-10-13 08:30:01 PDT       26.76    196.99

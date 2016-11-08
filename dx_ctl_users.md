@@ -21,11 +21,11 @@ Display databases on all Delphix appliance
 
 ## Options
 
-- **-file filename **
+- **-file filename**
 CSV file name with user definition and actions
 Field list
 command, username, firstname, lastname, email, workphone, homephone, mobilephone, authtype, principal, password, is\_admin
-- **-profile filename **
+- **-profile filename**
 CSV file name with user profile definition. It can be generated using dx\_get\_users profile option. 
 Field list
 username, target\_type, target\_name, role
