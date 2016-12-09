@@ -1,6 +1,6 @@
 # SYNOPSIS
 
-    dx_get_nfs_throughput.pl -d <delphix identifier> [-w <warning mb/s>] [-i time_interval] [-c <critical mb/s>] [-opname operation] [-read | -write] [ -raw ] [-st \"DD-MON-YYYY [HH24:MI:SS]\" ] [ -et \"DD-MON-YYYY [HH24:MI:SS]\" ] [ -debug ] [ -help|-? ]
+    dx_get_nfs_throughput -d <delphix identifier> [-w <warning mb/s>] [-i time_interval] [-c <critical mb/s>] [-opname operation] [-read | -write] [ -raw ] [-st \"DD-MON-YYYY [HH24:MI:SS]\" ] [ -et \"DD-MON-YYYY [HH24:MI:SS]\" ] [ -debug ] [ -help|-? ]
 
 # ARGUMENTS
 
@@ -31,3 +31,15 @@ Show Raw Data, instead of average
 Print this screen
 - **-debug**          
 Turn on debugging
+
+# EXAMPLES
+
+Average NFS read and write throughput for a last 5 minutes using 1-second sample
+
+    dx_get_nfs_throughput -d DE1
+    WARNING: pioro nfs throughput MB/s 111.37
+
+Average disk read and write throughput for a last 5 minutes using 1-second sample and warning set to 500 MB/s 
+
+    dx_get_nfs_throughput -d DE1 -w 500 
+    OK: pioro nfs throughput MB/s 236.25

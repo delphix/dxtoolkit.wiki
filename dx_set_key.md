@@ -1,6 +1,8 @@
 # SYNOPSIS
 
-    dx_set_key.pl [ -engine|d <delphix identifier> | -all ]  -group group_name | -name db_name | -host host_name   <-key password>
+    dx_set_key  [ -engine|d <delphix identifier> | -all ]  
+                  -group group_name | -name db_name | -host host_name   
+                  <-key password>
 
     [-help] [-debug]
 
@@ -36,3 +38,17 @@ Host Name
 Print this screen
 - **-debug**
 Turn on debugging
+
+# EXAMPLES
+
+Set backup encryption key for database "Sybase dsource"
+
+    dx_set_key -d Landshark51 -name "Sybase dsource" -key "SecurePassword"
+    Encryption key for database Sybase dsource set with success.
+    
+    
+
+Remove backup encryption key from database "Sybase dsource"
+
+    dx_set_key -d Landshark51 -name "Sybase dsource" -key ""
+    Encryption key for database Sybase dsource set with success.

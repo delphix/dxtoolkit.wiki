@@ -1,6 +1,6 @@
 # SYNOPSIS
 
-    dx_set_dbpass.pl [ -engine|d <delphix identifier> | -all ] [ -group group_name | -dbname db_name | -host host_name | -type dsource|vdb ] [-username <username>] -password <password> [ --help|? ] [ -debug ]
+    dx_set_dbpass [ -engine|d <delphix identifier> | -all ] [ -group group_name | -dbname db_name | -host host_name | -type dsource|vdb ] [-username <username>] -password <password> [ --help|? ] [ -debug ]
 
 # DESCRIPTION
 
@@ -35,3 +35,16 @@ Skip credential validation. Credentials are verified by update API for all Oracl
 Print this screen
 - **-debug**
 Turn on debugging
+
+# EXAMPLES
+
+Setting new password
+
+    dx_set_dbpass -d Landshark5 -dbname "Oracle dsource" -username delphixdb -password newpass
+    Password has been set.
+
+Trying to set a wrong password 
+
+    dx_set_dbpass -d Landshark5 -dbname "Oracle dsource" -username delphixdb -password fake
+    Password check failed.
+    Username or password is invalid.

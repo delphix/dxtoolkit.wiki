@@ -1,7 +1,13 @@
 # SYNOPSIS
 
-    dx_get_users.pl [ -engine|d <delphix identifier> | -all ] [ -format output_format ] [-save file_name] [-user <username> | all] [-profile filename] 
-                    [ -export filename ] [ --help|? ] [ -debug ]
+    dx_get_users    [ -engine|d <delphix identifier> | -all ] 
+                    [ -format output_format ] 
+                    [ -save file_name] 
+                    [ -username <username> ] 
+                    [ -profile filename] 
+                    [ -export filename ] 
+                    [ -help|? ] 
+                    [ -debug ]
 
 # DESCRIPTION
 
@@ -23,7 +29,7 @@ Define output format - csv or json
 Pretty print if not specified
 - **-save file\_name**
 Save data into file instead of screen
-- **-username use\_name | all**
+- **-username username**
 Specify a username to display user profile for
 - **-export filename**
 Export users into file compatible with dx\_ctl\_users script
@@ -38,3 +44,24 @@ Print this screen
 Turn on debugging
 - **-nohead**
 Turn off csv and pretty print headers
+
+# EXAMPLES
+
+Display all users
+
+    dx_get_users -d Landshark5
+
+    Username             First Name           Last Name            Email                          work phone   home phone   mobile phone Authtype principal                      password admin_pr js_user
+    -------------------- -------------------- -------------------- ------------------------------ ------------ ------------ ------------ -------- ------------------------------ -------- -------- --------
+    sysadmin                                                       test@delphix.com                                                      NATIVE                                  password N        N
+    delphix_admin                                                  test@delphix.com                                                      NATIVE                                  password Y        N
+    dev_admin            Dev                  Eloper               dev_admin@delphix.com                       555-555-1212              NATIVE                                  password N        N
+    qa_admin             QA                   Dude                 qa_admin@delphix.com                        555-555-1212              NATIVE                                  password N        N
+    dev                  Dev                  Eloper               dev@delphix.com                             555-555-1212              NATIVE                                  password N        Y
+    qa                   QA                   Dude                 qa@delphix.com                              555-555-1212              NATIVE                                  password N        Y
+
+Export all users into files which can be used by dx\_ctl\_users
+
+    dx_get_users -d SourceEngine -export /tmp/source/users.csv -profile /tmp/source/profile.csv
+    
+    

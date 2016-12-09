@@ -1,7 +1,15 @@
 # SYNOPSIS
 
-    dx_resolve_faults.pl [ -engine|d <delphix identifier> | -all ] [-fault FAULTREF | all] [-st timestamp] [-et timestamp] [-severity severity] [-status status] [-target target]
-                     [ -format csv|json ]  [ --help|? ] [ -debug ]
+    dx_resolve_faults [ -engine|d <delphix identifier> | -all ] 
+                      [ -fault FAULTREF | all] 
+                      [ -st timestamp] 
+                      [ -et timestamp] 
+                      [ -severity severity] 
+                      [ -status status] 
+                      [ -target target]
+                      [ -format csv|json ]  
+                      [ -help|? ] 
+                      [ -debug ]
 
 # DESCRIPTION
 
@@ -45,3 +53,32 @@ Print this screen
 Turn on debugging
 - **-nohead**
 Turn off header output
+
+# EXAMPLES
+
+Resolve fault with reference FAULT-130
+
+    dx_resolve_faults -d Landshark -fault FAULT-130 
+    
+    Appliance            Fault ref            Resolved
+    -------------------- -------------------- ----------
+    Landshark            FAULT-130            RESOLVED
+
+Resolve all faults
+
+    dx_resolve_faults -d Landshark -fault all
+    
+    Appliance            Fault ref            Resolved
+    -------------------- -------------------- ----------
+    Landshark            FAULT-128            RESOLVED
+    Landshark            FAULT-129            RESOLVED
+    Landshark            FAULT-130            RESOLVED
+
+Resolve faults for target "Employee Oracle DB" since 2015-08-01
+
+    dx_resolve_faults -d Landshark -fault all -target "Employee Oracle DB" -st "2015-08-01"
+    
+    Appliance            Fault ref            Resolved
+    -------------------- -------------------- ----------
+    Landshark            FAULT-125            RESOLVED
+    Landshark            FAULT-126            RESOLVED

@@ -1,6 +1,6 @@
 # SYNOPSIS
 
-dx\_logout.pl \[ -d &lt;delphix identifier> | all \] \[ -help|? \]
+dx\_logout  \[ -d &lt;delphix identifier> | all \] \[ -help|? \]
 
 # DESCRIPTION
 
@@ -19,3 +19,10 @@ Display databases on all Delphix appliance
 Print this screen
 - **-debug**
 Turn on debugging
+
+# EXAMPLES
+
+Logout a Delphix Engine session
+
+    dx_logout -d DE001
+    Session logged out from DE001

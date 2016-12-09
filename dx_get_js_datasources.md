@@ -1,6 +1,6 @@
 # SYNOPSIS
 
-    dx_get_js_datasource.pl [ -engine|d <delphix identifier> | -all ] [-template_name template_name]
+    dx_get_js_datasource    [ -engine|d <delphix identifier> | -all ] [-template_name template_name]
                             [-datasource_name datasource_name]
                             [-dbname dbname]
                             [-group group] 
@@ -42,3 +42,13 @@ Print this screen
 Turn on debugging
 - **-nohead**
 Turn off header output
+
+# EXAMPLES
+
+List of data sources for database called Oracle dsource
+
+    dx_get_js_datasources -d Landshark5 -dbname "Oracle dsource"
+
+    Appliance            Datasource name      Template name        Database name
+    -------------------- -------------------- -------------------- -------------------------------------------
+    Landshark5           oracle               test                 Sources / Oracle dsource

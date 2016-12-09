@@ -1,6 +1,6 @@
 # SYNOPSIS
 
-    dx_get_js_templates.pl [ -engine|d <delphix identifier> | -all ] [-template_name template_name] [-properties] [-property_name property_name] 
+    dx_get_js_templates    [ -engine|d <delphix identifier> | -all ] [-template_name template_name] [-properties] [-property_name property_name] 
                            [ -format csv|json ]  [ --help|? ] [ -debug ]
 
 # DESCRIPTION
@@ -36,3 +36,21 @@ Print this screen
 Turn on debugging
 - **-nohead**
 Turn off header output
+
+# EXAMPLES
+
+List templates
+
+    dx_get_js_templates -d Landshark5
+    
+    Appliance            Template name
+    -------------------- --------------------
+    Landshark5           test
+
+List templates with properties
+
+    dx_get_js_templates -d Landshark5 -properties
+    
+    Appliance            Template name        Property name        Property value
+    -------------------- -------------------- -------------------- --------------------
+    Landshark5           test                 prop1                value

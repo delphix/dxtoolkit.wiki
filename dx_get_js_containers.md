@@ -1,6 +1,6 @@
 # SYNOPSIS
 
-    dx_get_js_containers.pl [ -engine|d <delphix identifier> | -all ] [-template_name template_name] [-container_name container_name] 
+    dx_get_js_containers [ -engine|d <delphix identifier> | -all ] [-template_name template_name] [-container_name container_name] 
                            [ -format csv|json ]  [ --help|? ] [ -debug ]
 
 # DESCRIPTION
@@ -34,3 +34,13 @@ Print this screen
 Turn on debugging
 - **-nohead**
 Turn off header output
+
+# EXAMPLES
+
+List all containers
+
+    dx_get_js_containers -d Landshark5
+
+    Appliance            Container name       Template name        Active branch
+    -------------------- -------------------- -------------------- --------------------
+    Landshark5           cont                 test                 default

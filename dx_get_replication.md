@@ -1,6 +1,6 @@
 # SYNOPSIS
 
-    dx_get_replication.pl [ -engine|d <delphix identifier> | -all ] [-cron] [ -format csv|json ]  [ -help|? ] [ -debug ]
+    dx_get_replication [ -engine|d <delphix identifier> | -all ] [-cron] [ -format csv|json ]  [ -help|? ] [ -debug ]
 
 # DESCRIPTION
 
@@ -30,16 +30,32 @@ If not specified pretty formatting is used.
 Print this screen
 - **-debug**
 Turn on debugging
-- **-details**
-Display more information about database capacity
 - **-nohead**
 Turn off header output
 
 # EXAMPLES
 
-Last replication status
+List replication jobs, status and schedule
 
-    dx_get_replication.pl -d Landshark5 -last
+    dx_get_replication -d de01loca
+
+    Appliance  Profile name         Replication target   Enable    Last Run             Status          Schedule                                 Run Time   Next run             Objects
+    ---------- -------------------- -------------------- --------- -------------------- --------------- ---------------------------------------- ---------- -------------------- --------------------
+    de01loca   DB-de02locb-rep      de02locb-rep         ENABLED   2016-11-30 11:06:00  COMPLETED       every 15 min on every hour daily         00:01:42   2016-11-30 11:21:00  DB
+    de01loca   FS-de02locb-rep      de02locb-rep         ENABLED   2016-11-30 11:00:00  COMPLETED       every 15 min on every hour daily         00:00:25   2016-11-30 11:15:00  FS
+
+Last replication status (>4.2)
+
+    dx_get_replication -d Landshark5 -last
     Appliance  Profile name         Replication target   Last replication          Avg throu Transfered
     ---------- -------------------- -------------------- ------------------------- --------- ----------
     de         DBE_Replica          de-rep                2016-10-13 08:30:01 PDT       26.76    196.99
+
+List a replication profiles (>4.2)
+
+    dx_get_replication -d Landshark5 -list
+    
+    Appliance  Profile name         Replication target   Enable
+    ---------- -------------------- -------------------- ---------
+    Landshark5 DB1-Landshark5-rep   Landshark5-rep       ENABLED
+    Landshark5 DB2-Landshark5-rep   Landshark5-rep       ENABLED

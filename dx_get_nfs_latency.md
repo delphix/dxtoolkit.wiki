@@ -1,6 +1,6 @@
 # SYNOPSIS
 
-    dx_get_nfs_latency.pl -d <delphix identifier> [-w <warning millisec>] [-i time_interval] [-c <critical millisec>] [-opname operation] [-read | -write] [ -raw ] [-st \"DD-MON-YYYY [HH24:MI:SS]\" ] [ -et \"DD-MON-YYYY [HH24:MI:SS]\" ] [ -debug ] [ -help|-? ]
+    dx_get_nfs_latency -d <delphix identifier> [-w <warning millisec>] [-i time_interval] [-c <critical millisec>] [-opname operation] [-read | -write] [ -raw ] [-st \"DD-MON-YYYY [HH24:MI:SS]\" ] [ -et \"DD-MON-YYYY [HH24:MI:SS]\" ] [ -debug ] [ -help|-? ]
 
 # ARGUMENTS
 
@@ -31,3 +31,15 @@ Show Raw Data, instead of average
 Print this screen
 - **-debug**          
 Turn on debugging
+
+# EXAMPLES
+
+Average NFS read and write latency for a last 5 minutes using 1-second sample
+
+    dx_get_nfs_latency -d DE1
+    OK:DE1 disk latency milliseconds 3
+
+Average disk write latency for a last 5 minutes using 1-second sample 
+
+    dx_get_nfs_latency -d DE1 -opname w 
+    OK: DE1 disk latency milliseconds  2

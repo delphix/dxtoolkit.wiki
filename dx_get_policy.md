@@ -1,6 +1,6 @@
 # SYNOPSIS
 
-    dx_get_policy.pl [ -engine|d <delphix identifier> | -all ] -policy ( RETENTION | SNAPSYNC | SNAPSHOT  | REFRESH ) | -policyname name [ -group group_name | -name db_name | -host host_name | -type dsource|vdb | -envname environment ] [-export -ourdir dir] [-mapping file] [ -format csv|json ]  [ --help|? ] [ -debug ]
+    dx_get_policy [ -engine|d <delphix identifier> | -all ] -policy ( RETENTION | SNAPSYNC | SNAPSHOT  | REFRESH ) | -policyname name [ -group group_name | -name db_name | -host host_name | -type dsource|vdb | -envname environment ] [-export -ourdir dir] [-mapping file] [ -format csv|json ]  [ --help|? ] [ -debug ]
 
 # DESCRIPTION
 
@@ -52,3 +52,27 @@ Print this screen
 Turn on debugging
 - **-nohead**
 Turn off header output
+
+# EXAMPLES
+
+Display a retention policy
+
+    dx_get_policy -d DE001 -policy RETENTION
+
+    Appliance            Group           Database                       Retention                      Retention schedule
+    -------------------- --------------- ------------------------------ ------------------------------ ----------------------------------------------------------------------------------------------------
+    DE001                Sources                                        Default Retention              Logs 1 day(s), snapshots 1 week(s)
+    DE001                                vasmsrc1                       Default Retention              Logs 1 day(s), snapshots 1 week(s)
+    DE001                Untitled                                       Default Retention              Logs 1 day(s), snapshots 1 week(s)
+    DE001                                SLOB                           * Default Retention            Logs 1 day(s), snapshots 1 week(s)
+    DE001                                SLOB1                          * Default Retention            Logs 1 day(s), snapshots 1 week(s)
+    DE001                                Vvas_DA3                       * Default Retention            Logs 1 day(s), snapshots 1 week(s)
+    DE001                                installs                       * Default Retention            Logs 1 day(s), snapshots 1 week(s)
+
+Export polices and mapping into files 
+
+    dx_get_policy -d Landshark -export -outdir /tmp/policy -mapping /tmp/policy/mapping.Landshark
+    Exporting policy into file /tmp/policy/Default Retention.policy
+    Exporting policy into file /tmp/policy/Default Snapshot.policy
+    Exporting policy into file /tmp/policy/Default SnapSync.policy
+    Exporting mapping into file /tmp/policy/mapping.Landshark
