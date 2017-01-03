@@ -12,7 +12,7 @@
 
 # DESCRIPTION
 
-Get the information about databases capacity.
+Update retention policy on snapshots or delete snapshots
 
 # ARGUMENTS
 

@@ -1,7 +1,7 @@
 # SYNOPSIS
 
     dx_get_db_env    [-engine|d <delphix identifier> | -all ] 
-                     [-group group_name | -name db_name | -host host_name | -type dsource|vdb ] 
+                     [-group group_name | -name db_name | -host host_name | -type dsource|vdb | -instancename instname] 
                      [-save]
                      [-masking]
                      [-parentlast l|p] 
@@ -40,6 +40,8 @@ Type (dsource|vdb)
 Environment name
 - **-dsource dsourcename**
 Dsource name
+- **-instancename instname**
+Instance name 
 
 ### Instance option
 

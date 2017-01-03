@@ -1,7 +1,7 @@
 # SYNOPSIS
 
     dx_ctl_db    [ -engine|d <delphix identifier> | -all ] 
-                 [ -group group_name | -name db_name | -host host_name | -type dsource|vdb ] 
+                 [ -group group_name | -name db_name | -host host_name | -type dsource|vdb | -instancename instname] 
                  [-instance inst_no] 
                  <-action start|stop|enable|disable>  
                  [-restore filename]
@@ -36,10 +36,12 @@ Host Name
 Type (dsource|vdb)
 - **-envname**
 Environment name
+- **-instancename instname**
+Instance name ( can be used only for Oracle RAC )
 
 ### Instance option
 
-Specify a instance number to perfom operation on ( this is not a filer )
+Specify an Oracle RAC instance number to perfom operation on ( this is not a filer )
 
 - **-instance inst\_no**
 Instance number

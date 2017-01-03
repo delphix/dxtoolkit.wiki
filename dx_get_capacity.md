@@ -1,7 +1,7 @@
 # SYNOPSIS
 
     dx_get_capacity    [-engine|d <delphix identifier> | -all ] 
-                       [-group group_name | -name db_name | -host host_name | -type dsource|vdb ] 
+                       [-group group_name | -name db_name | -host host_name | -type dsource|vdb | -dsource name ] 
                        [-details [all]] 
                        [-sortby size ]
                        [-format csv|json ] 
@@ -26,14 +26,16 @@ Display databases on all Delphix appliance
 
 Filter databases using one of the following filters
 
-- **-group**
+- **-group groupname**
 Group Name
-- **-name**
+- **-name dbname**
 Database Name
-- **-host**
+- **-host hostname**
 Host Name
-- **-type**
+- **-type type**
 Type (dsource|vdb)
+- **-dsource name**
+Name of dsource
 
 # OPTIONS
 

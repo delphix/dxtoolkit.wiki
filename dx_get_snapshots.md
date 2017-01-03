@@ -1,6 +1,7 @@
 # SYNOPSIS
 
-    dx_get_snapshots    [ -engine|d <delphix identifier> | -all ] [ -group group_name | -name db_name | -host host_name | -type dsource|vdb ] 
+    dx_get_snapshots    [ -engine|d <delphix identifier> | -all ] 
+                        [ -group group_name | -name db_name | -host host_name | -type dsource|vdb | -dsource name ] 
                         [-timeloc t|l] 
                         [-startDate startDate]
                         [-endDate endDate]
@@ -33,6 +34,8 @@ Database Name
 Host Name
 - **-type**
 Type (dsource|vdb)
+- **-dsource name**
+Name of dSource 
 - **-startDate startDate**
 Display snapshot created after startDate
 - **-endDate endDate**
