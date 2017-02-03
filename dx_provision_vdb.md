@@ -34,6 +34,8 @@
                      [-listeners listener_name]
                      [-hooks path_to_hooks]
                      [-envUser username]
+                     [-maskingjob jobname]
+                     [-autostart yes]
                      [-help] [-debug]
 
 # DESCRIPTION
@@ -113,6 +115,8 @@ Path to prescript on Windows target
 Path to postscript on Windows target
 - **-snapshotpolicy policy\_name**
 Snapshot policy name for VDB
+- **-maskingjob jobname**
+Name of masking job to use during VDB provisioning
 - **-retentionpolicy retention\_policy**
 Retention policy name for VDB
 - **-recoveryModel model**
@@ -140,6 +144,8 @@ Use listener named listener\_name
 Import hooks exported using dx\_get\_hooks 
 - **-envUser username**
 Use an environment user "username" for provisioning database
+- **-autostart yes**
+Set VDB autostart flag to yes. Default is no
 
 # OPTIONS
 
