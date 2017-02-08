@@ -59,6 +59,7 @@
 * [dx_provision_vdb](https://github.com/delphix/dxtoolkit/wiki/dx_provision_vdb)
 * [dx_refresh_db](https://github.com/delphix/dxtoolkit/wiki/dx_refresh_db)
 * [dx_remove_db](https://github.com/delphix/dxtoolkit/wiki/dx_remove_db)
+* [dx_remove_env](https://github.com/delphix/dxtoolkit/wiki/dx_remove_env)
 * [dx_resolve_faults](https://github.com/delphix/dxtoolkit/wiki/dx_resolve_faults)
 * [dx_rewind_db](https://github.com/delphix/dxtoolkit/wiki/dx_rewind_db)
 * [dx_set_autostart](https://github.com/delphix/dxtoolkit/wiki/dx_set_autostart)
