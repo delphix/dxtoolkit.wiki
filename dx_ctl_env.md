@@ -64,6 +64,12 @@ Password for user (use with adduser)
 Repository type to add (only Oracle and vFiles support for now - use with addrepo or adddatabase)
 - **-repopath ORACLE\_HOME**
 Oracle Home to add (use with addrepo)
+- **-bits 32|64**
+Oracle Home binary bit version (32/64) 
+- **-ohversion x.x.x.x**
+Oracle Home version ex. 11.2.0.4 or 12.1.0.2
+- **-oraclebase path**
+Oracle Base path
 - **-help**          
 Print this screen
 - **-debug**
@@ -95,7 +101,7 @@ Refreshing environment
 
 Adding an Oracle Home not discovered automatically 
 
-    dx_ctl_env -d Landshark51 -name LINUXTARGET -action addrepo -repotype oracle -repopath /u01/app/oracle/121_64
+    dx_ctl_env -d Landshark51 -name LINUXTARGET -action addrepo -repotype oracle -repopath /u01/app/oracle/121_64 -bits 64 -ohversion 12.1.0.2 -oraclebase /u01/app/oracle
     Adding repository /u01/app/oracle/121_64 to environment LINUXTARGET
     Repository /u01/app/oracle/121_64 created
     

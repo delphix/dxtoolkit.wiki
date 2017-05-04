@@ -3,6 +3,7 @@
 dx\_get\_appliance \[-d &lt;delphix identifier> | -all \] 
                  \[-format csv|json \] 
                  \[-nohead \] 
+                 \[-details \]
                  \[-help|? \]
 
 # ARGUMENTS
@@ -16,6 +17,8 @@ Display databases on all Delphix appliance
 
 # OPTIONS
 
+- **-details**
+Display vCPU and vMemory
 - **-format**
 Display output in csv or json format
 If not specified pretty formatting is used.

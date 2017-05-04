@@ -1,8 +1,14 @@
 # SYNOPSIS
 
-    dx_ctl_js_container    [ -engine|d <delphix identifier> | -all ] -action reset|refresh|recover -container_name container_name 
+    dx_ctl_js_container    [ -engine|d <delphix identifier> | -all ] 
+                           -action reset|refresh|restore|create
+                           -container_name container_name 
+                           [-container_def GroupName,VDBName]
+                           [-container_owner username]
                            [-template_name template_name]  
                            [-timestamp timestamp]
+                           [-dropvdb yes|no]
+                           [-dontrefresh]
                            [ -help|? ] [ -debug ]
 
 # DESCRIPTION
@@ -17,11 +23,16 @@ Delphix Engine selection - if not specified a default host(s) from dxtools.conf 
 Specify Delphix Engine name from dxtools.conf file
 - **-all**
 Display databases on all Delphix appliance
-- **-action reset|refresh|recover**
+- **-action reset|refresh|recover|create|delete**
 Run a action on the container
+    - **-create** - create JS container 
+    - **-delete** - create JS container 
     - **-reset** - reset JS container to latest point
     - **-refresh** - refresh JS container from latest point of template
-    - **-recover** - recover a JS container to point in time or bookmark
+    - **-restore** - restore a JS container to point in time or bookmark name.
+    Bookmark name can be from template or container timeline.
+    If ones want to restore container from template's point in time - template\_name
+    and fromtemplate flag is required.
 - **-container\_name container\_name**
 Name of container to run action on 
 - **-template\_name template\_name**
@@ -29,8 +40,20 @@ Name of container's templates
 
 # OPTIONS
 
+- **-container\_def GroupName,VDBName**
+Specify a VDB which will be used for  container.
+This parameter can be repeated if more than one VDB is required.
+- **-container\_owner de\_username**
+Specify a container owner
+This parameter can be repeated if more than one owner is required.
 - **-timestamp "YYYY-MM-DD HH24:MI:SS" or bookmark name **                                                                                                                                            
-Use timestamp or bookmark name to recover container
+Use timestamp or bookmark name to restore container
+- **-dropvdb yes|no**
+Drop VDB when deleteing container
+- **-fromtemplate**
+Use template timeline for container restore
+- **<-dontrefresh**
+Don't refresh VDB while creating container (req. Delphix Enigne >= 5.1.6)
 - **-help**          
 Print this screen
 - **-debug**
@@ -54,9 +77,31 @@ Refresh of the container from latest point in time in source
     0 - 3 - 4 - 12 - 26 - 29 - 30 - 34 - 45 - 47 - 52 - 54 - 57 - 58 - 59 - 60 - 61 - 70 - 77 - 83 - 100 
     Job JOB-5050 finished with state: COMPLETED
 
-Recover of the cointainer to a bookmark "fixeddate"
+Restore of the cointainer to a bookmark "fixeddate" 
 
-    dx_ctl_js_container -d Landshark5 -container_name cont1 -action recover -timestamp fixeddate
+    dx_ctl_js_container -d Landshark5 -container_name cont1 -action restore -timestamp fixeddate
     Starting job JOB-7637 for container cont1.
     0 - 3 - 4 - 23 - 26 - 29 - 30 - 34 - 45 - 47 - 52 - 54 - 57 - 58 - 59 - 60 - 61 - 68 - 77 - 82 - 100
     Job JOB-7637 finished with state: COMPLETED
+
+Restore if the container from template timeline 
+
+    dx_ctl_js_container -d Landshark51 -action restore -template_name template2 -container_name cont2 -timestamp "2017-04-15 12:00:00" -fromtemplate
+    Starting job JOB-2356 for container cont2.
+    0 - 2 - 3 - 11 - 24 - 26 - 28 - 52 - 53 - 66 - 67 - 68 - 72 - 77 - 100
+    Job JOB-2356 finished with state: COMPLETED
+
+Create a new container based on template with 2 sources
+
+    dx_ctl_js_container -d Landshark51 -action create -container_def "Analytics,testdx" -container_def "Analytics,autotest" -container_name cont2 -template_name template2 -container_owner js
+    Starting job JOB-2411 for container cont2.
+    0 - 2 - 3 - 13 - 24 - 26 - 27 - 48 - 52 - 53 - 66 - 67 - 68 - 75 - 81 - 100
+    Job JOB-2411 finished with state: COMPLETED
+    
+
+Delete a container cont2 without dropping a VDB
+
+    dx_ctl_js_container -d Landshark51 -action delete -container_name cont2 -dropvdb no
+    Starting job JOB-2434 for container cont2.
+    0 - 100
+    Job JOB-2434 finished with state: COMPLETED

@@ -16,6 +16,7 @@
                      [-instname SID] 
                      [-uniqname db_unique_name] 
                      [-mntpoint mount_point ]
+                     [-cdb container_name]
                      [-noopen]
                      [-truncateLogOnCheckpoint]
                      [-archivelog yes/no]
@@ -97,6 +98,8 @@ Target VDB instance name (for Oracle)
 Target VDB db\_unique\_name (for Oracle)
 - **-mntpoint path**
 Set a mount point for VDB (for Oracle)
+- **-cdb container\_name**
+Set a target container for vPDB
 - **-noopen**
 Don't open database after provision (for Oracle)
 - **-archivelog yes/no**
