@@ -34,7 +34,8 @@ Specify a username to display user profile for
 - **-export filename**
 Export users into file compatible with dx\_ctl\_users script
 - **-profile filename**
-Export users profile into file compatible with dx\_ctl\_users script
+Export users profile into file compatible with dx\_ctl\_users script.
+If filename is not specified profile will be displayed on the screen
 
 # OPTIONS
 

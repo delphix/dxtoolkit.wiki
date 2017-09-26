@@ -1,8 +1,7 @@
 # SYNOPSIS
 
     dx_ctl_users    [ -engine|d <delphix identifier> | -all ] 
-                    [-file filename] 
-                    [-profile filename] 
+                    <-file filename | -profile filename>  
                     [-help|?] 
                     [-debug]
 
@@ -27,8 +26,17 @@ Field list
 command, username, firstname, lastname, email, workphone, homephone, mobilephone, authtype, principal, password, is\_admin
 - **-profile filename**
 CSV file name with user profile definition. It can be generated using dx\_get\_users profile option. 
-Field list
-username, target\_type, target\_name, role
+To revoke existing role from user, role name should be set to None in profile file.
+Allowed role names:
+
+        - none
+        - read
+        - data
+        - provisioner
+        - owner
+
+    Field list
+    username, target\_type, target\_name, role
 
 # OPTIONS
 
@@ -78,11 +86,10 @@ Example csv user file:
 Example csv profile file:
 
     #Username,Type,Name,Role
-    testusr,group,Break Fix,AUDITOR
-    testusr,group,QA Copies,AUDITOR 
-    testusr,group,Sources,AUDITOR
-    testusr,databases,ASE pubs3 DB,OWNER 
-    testusr,databases,AdventureWorksLT2008R2,AUDITOR 
-    testusr,databases,Agile Masking,AUDITOR 
-    testusr,databases,Employee Oracle DB,OWNER 
-    
+    testusr,group,Break Fix,read
+    testusr,group,QA Copies,read 
+    testusr,group,Sources,read
+    testusr,databases,ASE pubs3 DB,owner 
+    testusr,databases,AdventureWorksLT2008R2,provisioner 
+    testusr,databases,Agile Masking,data
+    testusr,databases,Employee Oracle DB,data 

@@ -69,6 +69,7 @@
 * [dx_set_envpass](https://github.com/delphix/dxtoolkit/wiki/dx_set_envpass)
 * [dx_set_key](https://github.com/delphix/dxtoolkit/wiki/dx_set_key)
 * [dx_snapshot_db](https://github.com/delphix/dxtoolkit/wiki/dx_snapshot_db)
+* [dx_syslog](https://github.com/delphix/dxtoolkit/wiki/dx_syslog)
 * [dx_top](https://github.com/delphix/dxtoolkit/wiki/dx_top)
 * [dx_upgrade_db](https://github.com/delphix/dxtoolkit/wiki/dx_upgrade_db)
 * [dx_v2p](https://github.com/delphix/dxtoolkit/wiki/dx_v2p)

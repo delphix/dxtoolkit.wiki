@@ -10,6 +10,7 @@
                    [-type VDB|dSource]
                    [-dSource name]
                    [-state state] 
+                   [-errDetails]
                    [-format csv|json ]  
                    [-outdir path]
                    [-help|? ] [ -debug ]
@@ -52,6 +53,8 @@ Database host Name
 Type (dsource|vdb)
 - **-dsource name**
 Name of dSource
+- **-errDetails**
+Display an error details for a failed jobs
 - **-format**                                                                                                                                            
 Display output in csv or json format
 If not specified pretty formatting is used.

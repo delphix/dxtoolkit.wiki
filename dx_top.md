@@ -1,6 +1,6 @@
 # SYNOPSIS
 
-dx\_top -d &lt;delphix identifier> \[ -st "DD-MON-YYYY \[HH24:MI:SS\]" -et "DD-MON-YYYY \[HH24:MI:SS\]" \] \[-loop no\] \[-i 1,60,3600\]
+dx\_top -d &lt;delphix identifier> \[ -st "YYYY-MM-DD \[HH24:MI:SS\]" -et "YYYY-MM-DD \[HH24:MI:SS\]" \] \[-loop no\] \[-i 1,60,3600\]
 
 # DESCRIPTION
 
