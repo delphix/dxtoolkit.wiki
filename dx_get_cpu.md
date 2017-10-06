@@ -1,18 +1,28 @@
 # SYNOPSIS
 
-    dx_get_cpu -d <delphix identifier> 
-              [ -w <warning % used>  ] 
-              [ -c <critical % used> ]
-              [ -raw ] 
-              [ -st "YYYY-MM-DD [HH24:MI:SS]" ] 
-              [ -et "YYYY-MM-DD [HH24:MI:SS]" ] 
-              [ -debug ] 
-              [ -help|-? ]
+    dx_get_cpu -d [ -engine|d <delphix identifier> | -all ] [ -configfile file ] 
+                  [ -w <warning % used>  ] 
+                  [ -c <critical % used> ]
+                  [ -raw ] 
+                  [ -st "YYYY-MM-DD [HH24:MI:SS]" ] 
+                  [ -et "YYYY-MM-DD [HH24:MI:SS]" ] 
+                  [ -debug ] 
+                  [ -help|-? ]
 
 # ARGUMENTS
 
-- **-d**
-Delphix Identifier (hostname defined in dxtools.conf) 
+Delphix Engine selection - if not specified a default host(s) from dxtools.conf will be used.
+
+- **-engine|d**
+Specify Delphix Engine name from dxtools.conf file
+- **-all**
+Run script for all Delphix Engines from config file
+- **-configfile file**
+Location of the configuration file.
+A config file search order is as follow:
+- configfile parameter
+- DXTOOLKIT\_CONF variable
+- dxtools.conf from dxtoolkit location
 
 # OPTIONS
 

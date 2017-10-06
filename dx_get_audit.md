@@ -1,6 +1,6 @@
 # SYNOPSIS
 
-    dx_get_audit    [-engine|d <delphix identifier> | -all ] 
+    dx_get_audit    [ -engine|d <delphix identifier> | -all ] [ -configfile file ] 
                     [-st timestamp] 
                     [-et timestamp] 
                     [-state state] 
@@ -21,7 +21,13 @@ Delphix Engine selection - if not specified a default host(s) from dxtools.conf 
 - **-engine|d**
 Specify Delphix Engine name from dxtools.conf file
 - **-all**
-Run on all engines configured in dxtools.conf 
+Run script for all Delphix Engines from config file
+- **-configfile file**
+Location of the configuration file.
+A config file search order is as follow:
+- configfile parameter
+- DXTOOLKIT\_CONF variable
+- dxtools.conf from dxtoolkit location
 
 ## Filters
 

@@ -1,6 +1,6 @@
 # SYNOPSIS
 
-    dx_remove_db [ -engine|d <delphix identifier> | -all ] 
+    dx_remove_db [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
                  < -group group_name | -name db_name | -host host_name | -type dsource|vdb > 
                  [ -force] 
                  [ -skip] 
@@ -20,6 +20,12 @@ Delete all database(s) selected by filter on selected engine(s)
 Specify Delphix Engine name from dxtools.conf file
 - **-all**
 Display databases on all Delphix appliance
+- **-configfile file**
+Location of the configuration file.
+A config file search order is as follow:
+- configfile parameter
+- DXTOOLKIT\_CONF variable
+- dxtools.conf from dxtoolkit location
 
 ## Filters
 

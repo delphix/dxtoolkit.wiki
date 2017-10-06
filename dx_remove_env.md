@@ -1,6 +1,6 @@
 # SYNOPSIS
 
-    dx_remove_env [ -engine|d <delphix identifier> | -all ] 
+    dx_remove_env [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
                -name env_name | -reference reference   
                [-skip]
                [-parallel no]
@@ -19,6 +19,12 @@ Delphix Engine selection - if not specified a default host(s) from dxtools.conf 
 Specify Delphix Engine name from dxtools.conf file
 - **-all**
 Display databases on all Delphix appliance
+- **-configfile file**
+Location of the configuration file.
+A config file search order is as follow:
+- configfile parameter
+- DXTOOLKIT\_CONF variable
+- dxtools.conf from dxtoolkit location
 
 - **-name**
 Environment Name(s). Use "," to separate names.

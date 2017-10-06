@@ -1,6 +1,6 @@
 # SYNOPSIS
 
-    dx_set_key  [ -engine|d <delphix identifier> | -all ]  
+    dx_set_key  [ -engine|d <delphix identifier> | -all ] [ -configfile file ] 
                   -group group_name | -name db_name | -host host_name   
                   <-key password>
 
@@ -18,6 +18,12 @@ Set an encryption password for MS SQL and Sybase dSource specified by filter par
 Specify Delphix Engine name from dxtools.conf file
 - **-all**
 Display databases on all Delphix appliance
+- **-configfile file**
+Location of the configuration file.
+A config file search order is as follow:
+- configfile parameter
+- DXTOOLKIT\_CONF variable
+- dxtools.conf from dxtoolkit location
 - **-key password**
 Specify an encryption password 
 

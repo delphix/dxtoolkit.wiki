@@ -1,6 +1,6 @@
 # SYNOPSIS
 
-    dx_create_env [ -engine|d <delphix identifier> | -all ]  -envname environmentname -envtype unix | windows -host hostname 
+    dx_create_env [ -engine|d <delphix identifier> | -all ] [ -configfile file ] -envname environmentname -envtype unix | windows -host hostname 
                       -toolkitdir toolkit_directory | -proxy proxy
                       -username user_name -authtype password | systemkey [ -password password ] 
                       [-clustername name]
@@ -22,6 +22,12 @@ Delphix Engine selection - if not specified a default host(s) from dxtools.conf 
 Specify Delphix Engine name from dxtools.conf file
 - **-all**
 Display databases on all Delphix appliance
+- **-configfile file**
+Location of the configuration file.
+A config file search order is as follow:
+- configfile parameter
+- DXTOOLKIT\_CONF variable
+- dxtools.conf from dxtoolkit location
 - **-envname environmentname**
 Environment name
 - **-envtype type**

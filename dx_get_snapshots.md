@@ -1,6 +1,6 @@
 # SYNOPSIS
 
-    dx_get_snapshots    [ -engine|d <delphix identifier> | -all ] 
+    dx_get_snapshots    [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
                         [ -group group_name | -name db_name | -host host_name | -type dsource|vdb | -dsource name ] 
                         [-timeloc t|l] 
                         [-startDate startDate]
@@ -21,6 +21,12 @@ Delphix Engine selection - if not specified a default host(s) from dxtools.conf 
 Specify Delphix Engine name from dxtools.conf file
 - **-all**
 Display databases on all Delphix appliance
+- **-configfile file**
+Location of the configuration file.
+A config file search order is as follow:
+- configfile parameter
+- DXTOOLKIT\_CONF variable
+- dxtools.conf from dxtoolkit location
 
 ## Filters
 

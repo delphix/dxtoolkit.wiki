@@ -1,11 +1,32 @@
 # SYNOPSIS
 
-    dx_get_nfs_throughput -d <delphix identifier> [-w <warning mb/s>] [-i time_interval] [-c <critical mb/s>] [-opname operation] [-read | -write] [ -raw ] [-st \"DD-MON-YYYY [HH24:MI:SS]\" ] [ -et \"DD-MON-YYYY [HH24:MI:SS]\" ] [ -debug ] [ -help|-? ]
+    dx_get_nfs_throughput  [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
+                           [ -w <warning mb/s>] 
+                           [ -i time_interval] 
+                           [ -c <critical mb/s>] 
+                           [ -opname operation] 
+                           [ -read | -write] 
+                           [ -raw ] 
+                           [ -st \"DD-MON-YYYY [HH24:MI:SS]\" ] 
+                           [ -et \"DD-MON-YYYY [HH24:MI:SS]\" ] 
+                           [ -debug ] 
+                           [ -help|-? ]
 
 # ARGUMENTS
 
-- **-d**
-Delphix Identifier (hostname defined in dxtools.conf) 
+- **-engine|d**
+Specify Delphix Engine name from dxtools.conf file
+- **-all**
+Run script for all Delphix Engines from config file
+- **-configfile file**
+Location of the configuration file.
+A config file search order is as follow:
+- configfile parameter
+- DXTOOLKIT\_CONF variable
+- dxtools.conf from dxtoolkit location
+
+# OPTIONS
+
 - **-st**
 StartTime (format: DD-MON-YYYY \[HH24:MI:SS\] or YYYY-MM-DD \[HH24:MI:SS\]). Default is SYSDATE-7.
 - **-et**

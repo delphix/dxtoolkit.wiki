@@ -1,6 +1,6 @@
 # SYNOPSIS
 
-    dx_syslog       -engine|d <delphix identifier> | -all 
+    dx_syslog       [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
                     -syslog syslog_server 
                     [ -port syslog_port] 
                     [ -protocol tcp|udp] 
@@ -15,12 +15,19 @@ Get the list of actions from Delphix Engine and send to external syslog
 
 # ARGUMENTS
 
-Delphix Engine selection - if not specified a default host(s) from dxtools.conf will be used.
-
 - **-engine|d**
 Specify Delphix Engine name from dxtools.conf file
 - **-all**
-Run on all engines configured in dxtools.conf
+Run script for all Delphix Engines from config file
+- **-configfile file**
+Location of the configuration file.
+A config file search order is as follow:
+- configfile parameter
+- DXTOOLKIT\_CONF variable
+- dxtools.conf from dxtoolkit location
+
+# OPTIONS
+
 - **-syslog syslog\_server**
 IP or name of syslog server
 

@@ -1,6 +1,6 @@
 # SYNOPSIS
 
-    dx_ctl_policy   [ -engine|d <delphix identifier> | -all ] -import | -update | -mapping mapping_file [ -filename filename | -indir dir]  [ -help|? ] [ -debug ] 
+    dx_ctl_policy   [ -engine|d <delphix identifier> | -all ] [ -configfile file ]-import | -update | -mapping mapping_file [ -filename filename | -indir dir]  [ -help|? ] [ -debug ] 
 
 # DESCRIPTION
 
@@ -14,6 +14,12 @@ Delphix Engine selection - if not specified a default host(s) from dxtools.conf 
 Specify Delphix Engine name from dxtools.conf file
 - **-all**
 Display databases on all Delphix appliance
+- **-configfile file**
+Location of the configuration file.
+A config file search order is as follow:
+- configfile parameter
+- DXTOOLKIT\_CONF variable
+- dxtools.conf from dxtoolkit location
 - **-import**                                                                                                                                            
 Import policy from file or directory
 - **-update**                                                                                                                                            

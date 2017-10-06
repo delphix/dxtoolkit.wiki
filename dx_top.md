@@ -1,6 +1,9 @@
 # SYNOPSIS
 
-dx\_top -d &lt;delphix identifier> \[ -st "YYYY-MM-DD \[HH24:MI:SS\]" -et "YYYY-MM-DD \[HH24:MI:SS\]" \] \[-loop no\] \[-i 1,60,3600\]
+dx\_top \[ -engine|d &lt;delphix identifier> \] \[ -configfile file \] 
+       \[ -st "YYYY-MM-DD \[HH24:MI:SS\]" -et "YYYY-MM-DD \[HH24:MI:SS\]" \] 
+       \[-loop no\] 
+       \[-i 1,60,3600\]
 
 # DESCRIPTION
 
@@ -8,10 +11,14 @@ Get the information about engine in line format.
 
 # ARGUMENTS
 
-Delphix Engine selection - if not specified a default host(s) from dxtools.conf will be used.
-
 - **-engine|d**
 Specify Delphix Engine name from dxtools.conf file
+- **-configfile file**
+Location of the configuration file.
+A config file search order is as follow:
+- configfile parameter
+- DXTOOLKIT\_CONF variable
+- dxtools.conf from dxtoolkit location
 - **-stat t|l**
 Statictics t - throughput (default), l - latency
 - **-st**

@@ -1,6 +1,6 @@
 # SYNOPSIS
 
-    dx_rewind_db  [ -engine|d <delphix identifier> | -all ] 
+    dx_rewind_db  [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
                   < -group group_name | -name db_name | -host host_name | -type dsource|vdb > 
                   [ -timestamp timestamp] 
                   [ -help|? ] 
@@ -19,6 +19,12 @@ Rewind database(s) selected by filter on selected engine(s) to the spefified poi
 Specify Delphix Engine name from dxtools.conf file
 - **-all**
 Display databases on all Delphix appliance
+- **-configfile file**
+Location of the configuration file.
+A config file search order is as follow:
+- configfile parameter
+- DXTOOLKIT\_CONF variable
+- dxtools.conf from dxtoolkit location
 
 ## Filters
 

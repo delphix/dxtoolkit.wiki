@@ -1,6 +1,6 @@
 # SYNOPSIS
 
-    dx_ctl_hooks    [ -engine|d <delphix identifier> | -all ]  
+    dx_ctl_hooks    [ -engine|d <delphix identifier> | -all ] [ -configfile file ] 
                     [ -name hook_name ] 
                     [ -dbname dbname | -group group | -host host | -type type ]
                     [ -importHook ]
@@ -22,6 +22,12 @@ Delphix Engine selection - if not specified a default host(s) from dxtools.conf 
 Specify Delphix Engine name from dxtools.conf file
 - **-all**
 Display databases on all Delphix appliance
+- **-configfile file**
+Location of the configuration file.
+A config file search order is as follow:
+- configfile parameter
+- DXTOOLKIT\_CONF variable
+- dxtools.conf from dxtoolkit location
 
 ## Filters
 

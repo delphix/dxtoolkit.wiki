@@ -1,6 +1,6 @@
 # SYNOPSIS
 
-    dx_provision_vdb [ -engine|d <delphix identifier> | -all ]  
+    dx_provision_vdb [ -engine|d <delphix identifier> | -all ] [ -configfile file ] 
                      -group group_name 
                      -sourcename src_name 
                      -targetname targ_name 
@@ -51,6 +51,12 @@ Provision VDB from a defined source on the defined target environment.
 Specify Delphix Engine name from dxtools.conf file
 - **-all**
 Display databases on all Delphix appliance
+- **-configfile file**
+Location of the configuration file.
+A config file search order is as follow:
+- configfile parameter
+- DXTOOLKIT\_CONF variable
+- dxtools.conf from dxtoolkit location
 
 ## VDB arguments
 

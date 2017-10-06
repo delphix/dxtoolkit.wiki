@@ -1,6 +1,6 @@
 # SYNOPSIS
 
-    dx_set_autostart [ -engine|d <delphix identifier> | -all ] 
+    dx_set_autostart [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
                      [ -group group_name | -dbname db_name | -host host_name ] 
                      -autostart yes|no 
                      [ -help|? ] 

@@ -1,6 +1,6 @@
 # SYNOPSIS
 
-    dx_get_analytics ( -d <delphix identifier> | -all )
+    dx_get_analytics      [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
                           -type <cpu|disk|nfs|iscsi|network|nfs-by-client|nfs-all|all|standard|comma separated names>
                           -outdir <output dir>
                           [-i interval ] 
@@ -15,8 +15,16 @@ Get analytics collector inside Delphix Engine
 
 # ARGUMENTS
 
-- **-d**
-Delphix Identifier (hostname defined in dxtools.conf) 
+- **-engine|d**
+Specify Delphix Engine name from dxtools.conf file
+- **-all**
+Run script for all Delphix Engines from config file
+- **-configfile file**
+Location of the configuration file.
+A config file search order is as follow:
+- configfile parameter
+- DXTOOLKIT\_CONF variable
+- dxtools.conf from dxtoolkit location
 - **-st**
 Start time (format: "DD-MON-YYYY \[HH24:MI:SS\] or "YYYY-MM-DD \[HH24:MI:SS\]" ). Default start time is today minus 7 days
 - **-et**

@@ -1,6 +1,6 @@
 # SYNOPSIS
 
-    dx_upgrade_db  [ -engine|d <delphix identifier> | -all ]  
+    dx_upgrade_db  [ -engine|d <delphix identifier> | -all ] [ -configfile file ] 
                    < -envinst OracleHome/MSSQLinstance >
                    < -group group_name | -name db_name | -host host_name | -type dsource|vdb >
                    [ -help] 
@@ -18,6 +18,12 @@ Upgrade a DB specified by filter parameter using home/instance defined in envins
 Specify Delphix Engine name from dxtools.conf file
 - **-all**
 Display databases on all Delphix appliance
+- **-configfile file**
+Location of the configuration file.
+A config file search order is as follow:
+- configfile parameter
+- DXTOOLKIT\_CONF variable
+- dxtools.conf from dxtoolkit location
 
 ## Filters
 

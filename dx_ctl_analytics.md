@@ -1,6 +1,6 @@
 # SYNOPSIS
 
-    dx_ctl_analytics ( -d <delphix identifier> | -all ) 
+    dx_ctl_analytics      [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
                           -type <cpu|disk|nfs|iscsi|network|nfs-by-client|nfs-all|all|standard|comma separated names> 
                           -action start|stop|restart|display|create|delete
                           [-format csv|json]
@@ -12,19 +12,31 @@ Control analytics collector inside Delphix Engine
 
 # ARGUMENTS
 
-- **-type|t** Type: cpu|disk|nfs|iscsi|network|nfs-by-client|nfs-all|all|standard|comma separated names
+Delphix Engine selection - if not specified a default host(s) from dxtools.conf will be used.
 
-    ex.
+- **-engine|d**
+Specify Delphix Engine name from dxtools.conf file
+- **-all**
+Run script for all Delphix Engines from config file
+- **-configfile file**
+Location of the configuration file.
+A config file search order is as follow:
+- configfile parameter
+- DXTOOLKIT\_CONF variable
+- dxtools.conf from dxtoolkit location
+    - **-type|t** Type: cpu|disk|nfs|iscsi|network|nfs-by-client|nfs-all|all|standard|comma separated names
 
-    - **-type all** - for all analytics
-    - **-type standard** - for cpu,disk,network and nfs analytics
-    - **-t cpu,disk** - for cpu and disk
+        ex.
 
-- **-action start|stop|restart|display|create|delete**
+        - **-type all** - for all analytics
+        - **-type standard** - for cpu,disk,network and nfs analytics
+        - **-t cpu,disk** - for cpu and disk
 
-    Choose action on selected analytic type
+    - **-action start|stop|restart|display|create|delete**
 
-    Custom analytics can be created or deleted using create or delete operation and following types: nfs-by-client, nfs-all
+        Choose action on selected analytic type
+
+        Custom analytics can be created or deleted using create or delete operation and following types: nfs-by-client, nfs-all
 
 # OPTIONS
 
@@ -79,3 +91,11 @@ Display collectors specified as a comma separated list
     Landshark5     cpu        RUNNING  idle,user,kernel
     Landshark5     disk       RUNNING  latency,avgLatency,throughput,count,op
     Landshark5     nfs        RUNNING  latency,throughput,count,op
+
+# POD ERRORS
+
+Hey! **The above document had some coding errors, which are explained below:**
+
+- Around line 265:
+
+    You forgot a '=back' before '=head1'

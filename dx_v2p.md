@@ -1,21 +1,27 @@
 # SYNOPSIS
 
-    dx_v2p   [ -engine|d <delphix identifier> | -all ] 
+    dx_v2p   [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
                -sourcename src_name  
                -dbname db_name 
                -environment environment_name 
-               -type oracle|mssql 
-               -envinst OracleHome/MSSQLinstance
-               -targetDirectory target_directory 
-             [ -timestamp LATEST_SNAPSHOT|LATEST_POINT|time_stamp]
-             [ -template template_name] 
-             [ -mapfile mapping_file]  
-             [ -instname SID] 
-             [ -uniqname db_unique_name] 
-             [ -archiveDirectory arch_directory] 
-             [ -dataDirectory data_dir]
-             [ -externalDirectory external_dir] 
-             [ -tempDirectory temp_dir]
+               -type oracle|mssql|sybase 
+               -envinst OracleHome/MSSQLinstance/SybaseInstance
+             [ -targetDirectory target_directory ] 
+             [ -timestamp LATEST_SNAPSHOT|LATEST_POINT|time_stamp ]
+             [ -template template_name ] 
+             [ -mapfile mapping_file ]  
+             [ -norecovery ]
+             [ -noopen ]
+             [ -instname SID ] 
+             [ -uniqname db_unique_name ] 
+             [ -archiveDirectory arch_directory ] 
+             [ -dataDirectory data_dir ]
+             [ -externalDirectory external_dir ] 
+             [ -tempDirectory temp_dir ]
+             [ -dspconnections=n ]
+             [ -dspusecompression ]
+             [ -dspuseencryption ]
+             [ -concurrentfiles=n ]
              [ -help] 
              [ -debug]
 
@@ -31,17 +37,23 @@ Run virtual to physical process of database specified by sourcename into specifi
 Specify Delphix Engine name from dxtools.conf file
 - **-all**
 Display databases on all Delphix appliance
+- **-configfile file**
+Location of the configuration file.
+A config file search order is as follow:
+- configfile parameter
+- DXTOOLKIT\_CONF variable
+- dxtools.conf from dxtoolkit location
 
 ## V2P arguments
 
 - **-type**
 Type (oracle|mssql)
 - **-sourcename**
-dSource/VDB Name
+dSource/VDB Name of database being move to physical
 - **-targetDirectory**
-Target directory 
+Target directory (mandatory for an Oracle and MS SQL)
 - **-dbname**
-Target database name
+Physical database name
 - **-timestamp**
 Time stamp for export format (YYYY-MM-DD HH24:MI:SS) or LATEST\_POINT or LATEST\_SNAPSHOT
 Default is LATEST\_SNAPSHOT
@@ -65,6 +77,18 @@ Datafiles directory
 External directory
 - **-temp**
 Temp directory
+- **-norecovery**
+Do not run recovery (for MS SQL and Sybase only)
+- **-noopen**
+Do not open a database after migration (for an Oracle only)
+- **-dspconnections=n**
+Set number of DSP connections (for an Oracle only)
+- **-dspusecompression**
+Enable DSP compression (for an Oracle only)
+- **-dspuseencryption**
+Enable DSP encryption (for an Oracle only)
+- **-concurrentfiles=n**
+Set number of concurrent files being copy (for an Oracle only)
 
 # OPTIONS
 
@@ -83,10 +107,18 @@ Oracle V2P process
     Job JOB-231 finised with state: COMPLETED
     V2P job finished with COMPLETED status.
 
-MS SQL V2P proces
+MS SQL V2P process
 
     dx_v2p -d Landshark43 -sourcename autotest -environment WINDOWSTARGET -type mssql -envinst MSSQL2012 -dbname v2p -targetDirectory "c:\temp"
     Starting provisioning job - JOB-832
     0 - 1 - 5 - 10 - 20 - 80 - 100
     Job JOB-832 finised with state: COMPLETED
     V2P job finished with COMPLETED status.
+
+Sybase V2P process ( database SYBV2P has to be precreated with for load option )
+
+    dx_v2p -d Landshark51 -type sybase -timestamp LATEST_SNAPSHOT -sourcename testsys -dbname SYBV2P -environment LINUXTARGET -envinst LINUXTARGET
+    Starting provisioning job - JOB-5025
+    0 - 8 - 9 - 30 - 60 - 90 - 92 - 100
+    Job JOB-5025 finished with state: COMPLETED
+    V2P finished..
