@@ -40,8 +40,8 @@ Example
     		"password" : "delphix",
     		"port" : "443",
     		"default" : "true",
-    		"encrypted" : "false",
-        "protocol" : "https"
+            "protocol" : "https",
+    		"encrypted" : "false"
     	},
     	{
     		"hostname" : "Delphix32",
