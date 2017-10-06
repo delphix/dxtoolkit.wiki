@@ -40,7 +40,7 @@ Example
     		"password" : "delphix",
     		"port" : "443",
     		"default" : "true",
-                "protocol" : "https",
+    		"protocol" : "https",
     		"encrypted" : "false"
     	},
     	{
