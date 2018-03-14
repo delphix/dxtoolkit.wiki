@@ -1,7 +1,7 @@
 # SYNOPSIS
 
     dx_ctl_db    [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
-                 [ -group group_name | -name db_name | -host host_name | -type dsource|vdb | -instancename instname] 
+                 [ -group group_name | -name db_name | -host host_name | -type dsource|vdb | -instancename instname | -envname env_name] 
                  [-instance inst_no] 
                  <-action start|stop|enable|disable>  
                  [-restore filename]
