@@ -18,7 +18,7 @@ Metadata backup steps:
          dx_get_template -d SourceEngine -export -outdir /backupdir
 4. Backup operation templates
 
-        dx_get_hooks -d SourceEngine -exportHook -outdir /backupdir
+        dx_get_op_template -d SourceEngine -exportHook -outdir /backupdir
 5. Generate environments script
 
         dx_get_env –d Landshark5 -backup /backupdir

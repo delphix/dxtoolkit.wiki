@@ -9,6 +9,7 @@
                            [-snapshots first | last | both | all]
                            [-source source_name]
                            [-container_name container_name]  
+                           [-expireat timestamp ]
                            [ --help|? ] [ -debug ]
 
 # DESCRIPTION
@@ -61,6 +62,9 @@ Use snapshot from source to create bookmarks. Allowed values:
     - **-all** - create bookmarks for all snapshot of source created after template was created
     - **-first** - create bookmark for a first snapshot of source after template was created
     - **-last**  - create bookmark for a last snapshot of source after template was created
+- **-expireat timestamp**
+Set a bookmark expiration time using format "YYYY-MM-DD"
+or "YYYY-MM-DD HH24:MI:SS"
 
 # OPTIONS
 

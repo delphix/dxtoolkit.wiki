@@ -1,15 +1,13 @@
 # SYNOPSIS
 
-    dx_get_hooks    [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
-                    [ -name hook_name ] 
-                    [ -dbname dbname | -group group | -host host | -type type ]
-                    [ -outdir dir]
-                    [ -exportHook ]
-                    [ -exportHookScript filename]
-                    [ -exportDBHooks ]
-                    [ -format csv|json ]  
-                    [ -help|? ] 
-                    [ -debug ] 
+    dx_get_op_template    [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
+                          [ -name hook_name ] 
+                          [ -outdir dir]
+                          [ -exportHook ]
+                          [ -exportHookScript filename]
+                          [ -format csv|json ]  
+                          [ -help|? ] 
+                          [ -debug ] 
 
 # DESCRIPTION
 
@@ -47,8 +45,6 @@ Type (dsource|vdb)
 
 - **-exportHook**                                                                                                                                            
 Export operation template into JSON file in outdir directory
-- **-exportDBHooks**                                                                                                                                            
-Export database (specified by database filters) hooks into a outdir directory
 - **-exportHookScript filename**                                                                                                                                            
 Export operation template script into a specified filename
 - **-outdir**                                                                                                                                            
@@ -65,20 +61,11 @@ Turn on debugging
 
 Export all operation templates from Delphix Engine
 
-    dx_get_hooks -d Landshark5 -exportHook -outdir /tmp/a/
+    dx_get_op_template -d Landshark5 -exportHook -outdir /tmp/a/
     Exporting operation template los into /tmp/a/after_refresh.opertemp
     Exporting operation template test1 into /tmp/a/test1.opertemp
 
-Export database hooks from all databases from group Analytics
-
-    dx_get_hooks -d Landshark5 -exportDBHooks -outdir /tmp/a -group Analytics
-    Exporting database demo hooks into  /tmp/a/demo.dbhooks
-    Exporting database test1 hooks into  /tmp/a/test1.dbhooks
-    Exporting database testdx hooks into  /tmp/a/testdx.dbhooks
-    Exporting database testjs hooks into  /tmp/a/testjs.dbhooks
-    Exporting database tftest hooks into  /tmp/a/tftest.dbhooks
-
 Export operation template script 
 
-    dx_get_hooks -d Landshark5 -name test1 -exportHookScript /tmp/test1.sh
+    dx_get_op_template -d Landshark5 -name test1 -exportHookScript /tmp/test1.sh
     Exporting template into file /tmp/test1.sh

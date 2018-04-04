@@ -2,7 +2,7 @@
 
     dx_upgrade_db  [ -engine|d <delphix identifier> | -all ] [ -configfile file ] 
                    < -envinst OracleHome/MSSQLinstance >
-                   < -group group_name | -name db_name | -host host_name | -type dsource|vdb >
+                   < -group group_name | -name db_name | -host host_name | -type dsource|vdb | -envname name >
                    [ -help] 
                    [ -debug]
 
@@ -29,14 +29,16 @@ A config file search order is as follow:
 
 Filter databases using one of the following filters
 
-- **-group**
+- **-group name**
 Group Name
-- **-name**
+- **-name name**
 Database Name
-- **-host**
+- **-host name**
 Host Name
-- **-type**
+- **-type type**
 Type (dsource|vdb)
+- **-envname name**
+Environment name
 
 # OPTIONS
 

@@ -20,9 +20,17 @@
                      [-noopen]
                      [-truncateLogOnCheckpoint]
                      [-archivelog yes/no]
-                     [-postrefresh pathtoscript ]
-                     [-configureclone pathtoscript ]
-                     [-prerefresh  pathtoscript ]  
+                     [-configureclone pathtoscript | operation_template_name ]
+                     [-prerefresh  pathtoscript | operation_template_name ]  
+                     [-postrefresh pathtoscript | operation_template_name ]
+                     [-prerewind pathtoscript | operation_template_name ]
+                     [-postrewind pathtoscript | operation_template_name ]
+                     [-presnapshot pathtoscript | operation_template_name ]
+                     [-postsnapshot pathtoscript | operation_template_name ]
+                     [-prestart pathtoscript | operation_template_name ]
+                     [-poststart pathtoscript | operation_template_name ]
+                     [-prestop pathtoscript | operation_template_name ]
+                     [-poststop pathtoscript | operation_template_name ]
                      [-prescript pathtoscript ]
                      [-postscript pathtoscript ]
                      [-recoveryModel model ]
@@ -37,6 +45,12 @@
                      [-envUser username]
                      [-maskingjob jobname]
                      [-autostart yes]
+                     [-vcdbname name]
+                     [-vcdbgroup groupname]
+                     [-vcdbdbname vcdb_name]
+                     [-vcdbuniqname vcdb_unique_name]
+                     [-vcdbinstname vcdb_instance_name]
+                     [-vcdbtemplate vcdb_template_name]
                      [-help] [-debug]
 
 # DESCRIPTION
@@ -105,19 +119,49 @@ Target VDB db\_unique\_name (for Oracle)
 - **-mntpoint path**
 Set a mount point for VDB (for Oracle)
 - **-cdb container\_name**
-Set a target container for vPDB
+Set a target container database for vPDB
+- **-vcdbname name**
+Set a virtual CDB name for vPDB
+- **-vcdbdbname name**
+Set a virtual CDB database name for vPDB
+- **-vcdbuniqname vcdb\_unique\_name**
+Set a virtual CDB unique database name for vPDB
+If not set, it will be equal to vcdbdbname
+- **-vcdbinstname vcdb\_instance\_name**
+Set a virtual CDB instance name for vPDB
+If not set, it will be equal to vcdbdbname
+- **-vcdbgroup groupname**
+Set a virtual CDB groupname
+- **-vcdbtemplate vcdb\_template\_name**
+Set a virtual CDB template
 - **-noopen**
 Don't open database after provision (for Oracle)
 - **-archivelog yes/no**
 Create VDB in archivelog (yes - default) or noarchielog (no) (for Oracle)
 - **-truncateLogOnCheckpoint**
 Truncate a log on checkpoint. Set this parameter to enable truncate operation (for Sybase)
-- **-postrefresh pathtoscript**
-Post refresh hook
-- **-configureclone pathtoscript**
+- **-configureclone pathtoscript | operation\_template\_name**
 Configure Clone hook
-- **-prerefresh pathtoscript**
-Prerefresh hook
+- **-prerefresh pathtoscript | operation\_template\_name**
+Pre refresh hook
+- **-postrefresh pathtoscript | operation\_template\_name**
+Post refresh hook
+- **-prerewind pathtoscript | operation\_template\_name**
+Pre rewind hook
+- **-postrewind pathtoscript | operation\_template\_name**
+Post rewind hook
+- **-presnapshot pathtoscript | operation\_template\_name**
+Pre snapshot hook
+- **-postsnapshot pathtoscript | operation\_template\_name**
+Post snapshot hook
+- **-prestart pathtoscript | operation\_template\_name**
+Pre start hook
+- **-poststart pathtoscript | operation\_template\_name**
+Post start hook
+- **-prestop pathtoscript | operation\_template\_name**
+Pre stop hook
+- **-poststop pathtoscript | operation\_template\_name**
+Post stop hook
 - **-prescript  pathtoscript**
 Path to prescript on Windows target
 - **-postscript  pathtoscript**
@@ -171,6 +215,17 @@ Provision an Oracle VDB using latest snapshot
     Starting provisioning job - JOB-232
     0 - 7 - 11 - 13 - 18 - 40 - 48 - 52 - 56 - 58 - 59 - 60 - 62 - 63 - 75 - 100
     Job JOB-232 finised with state: COMPLETED VDB created.
+    
+    
+
+Provision an Oracle vPDB using a virtual vCDB
+
+    dx_provision_vdb -d Landshark -type oracle -group "test" -creategroup -sourcename "PDBX1"  -srcgroup "Sources" -targetname "vPDBtest"  -dbname "vPDBtest" -environment "marcintgt"  -envinst "/u01/app/ora12102/product/12.1.0/dbhome_1"  -envUser "ora12102"  \
+    -vcdbtemplate slon -vcdbname ala -vcdbdbname slon -vcdbgroup test -mntpoint "/mnt/provision" 
+    Starting provisioning job - JOB-203
+    0 - 11 - 15 - 75 - 100
+    Job JOB-203 finished with state: COMPLETED
+    VDB created..
 
 Provision a Sybase VDB using a latest snapshot
 

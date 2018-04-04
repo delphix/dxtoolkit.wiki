@@ -3,7 +3,7 @@
     dx_get_hierarchy [-engine|d <delphix identifier> | -all ] 
                      [-group group_name | -name db_name | -host host_name | -type dsource|vdb | -instancename instname] 
                      [-parent_engine <delphix identifier>]
-                     [-printhierarchy]
+                     [-printhierarchy [c2p|p2c]]
                      [-format csv|json ] 
                      [-help|? ] [ -debug ]
 
@@ -57,7 +57,10 @@ Instance number
 - **-parent\_engine delphix identifier**
 When replication between engines is configured, specify a parent engine to the engine from -d parameter.
 - **-printhierarchy**
-Display a hierarchy of databases (from VDB to dSource)
+Display a hierarchy of databases (from VDB to dSource) or (from dSource to VDB)
+c2p represents "child to parent". 
+p2c represents "parent to child"
+If no value is provided this "child to parent" (c2p) is used.
 - **-format**
 Display output in csv or json format
 If not specified pretty formatting is used.
@@ -116,9 +119,9 @@ dx\_get\_hierarchy -d Delphix33 -parent\_engine Delphix32
     Delphix33  maskclone                      Untitled        VDB      parent deleted                 N/A                                 N/A                            N/A
     Delphix33  Vracdb_70C                     Untitled        VDB      racdb@delphix32-2              2016-09-28 14:57:16 GMT             racdb                          Vracdb_70C
 
-Print database hierarchy chain starting with VDB up to dSource
+Print database hierarchy chain starting with VDB up to dSource (c2p)
 
-    dx_get_hierarchy -d Delphix33 -parent_engine Delphix32 -printhierarchy
+    dx_get_hierarchy -d Delphix33 -parent_engine Delphix32 -printhierarchy c2p
     Delphix33 : racdb@delphix32-2
     Delphix33 : mask1@delphix32-4 --> mask1 --> man --> test1
     Delphix33 : maskedms@delphix32-4 --> maskedms --> tpcc
@@ -126,3 +129,14 @@ Print database hierarchy chain starting with VDB up to dSource
     Delphix33 : mask1clone --> mask1@delphix32-4
     Delphix33 : maskclone
     Delphix33 : Vracdb_70C --> racdb@delphix32-2
+    
+    Print database hierarchy chain starting with dSource up to VDB (p2c)
+
+    dx_get_hierarchy -d Delphix33 -parent_engine Delphix32 -printhierarchy p2c
+    Delphix33 : racdb@delphix32-2
+    Delphix33 : test1 --> man --> mask1 --> mask1@delphix32-4
+    Delphix33 : tpcc --> maskedms --> maskedms@delphix32-4
+    Delphix33 : tpcc --> maskedms --> maskedms@delphix32-4 --> cloneMSmas
+    Delphix33 : mask1@delphix32-4 --> mask1clone
+    Delphix33 : maskclone
+    Delphix33 : racdb@delphix32-2 --> Vracdb_70C

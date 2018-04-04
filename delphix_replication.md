@@ -24,7 +24,7 @@ Export of Delphix Engine database templates
     
 Export of Delphix Engine operation templates
     
-    dx_get_hooks -d SourceEngine -exportHook -outdir /tmp/source/opertemp
+    dx_get_op_template -d SourceEngine -exportHook -outdir /tmp/source/opertemp
     Exporting operation template test1 into /tmp/source/opertemp/test1.opertemp
     Exporting operation template after_refresh into /tmp/source/opertemp/after_refresh.opertemp
 
@@ -96,6 +96,6 @@ Load VDB templates
 
 Import operation templates
 
-    dx_ctl_hooks.pl -d TargetEngine -importHook -indir /tmp/source/opertemp
+    dx_ctl_op_template -d TargetEngine -importHook -indir /tmp/source/opertemp
     Importing operation template from file /tmp/source/opertemp/after_refresh.opertemp. Import completed 
     Importing operation template from file /tmp/source/opertemp/test1.opertemp. Import completed.
