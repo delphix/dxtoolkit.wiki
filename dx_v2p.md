@@ -1,28 +1,28 @@
 # SYNOPSIS
 
     dx_v2p   [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
-               -sourcename src_name  
-               -dbname db_name 
-               -environment environment_name 
-               -type oracle|mssql|sybase 
+               -sourcename src_name
+               -dbname db_name
+               -environment environment_name
+               -type oracle|mssql|sybase
                -envinst OracleHome/MSSQLinstance/SybaseInstance
-             [ -targetDirectory target_directory ] 
+             [ -targetDirectory target_directory ]
              [ -timestamp LATEST_SNAPSHOT|LATEST_POINT|time_stamp ]
-             [ -template template_name ] 
-             [ -mapfile mapping_file ]  
+             [ -template template_name ]
+             [ -mapfile mapping_file ]
              [ -norecovery ]
              [ -noopen ]
-             [ -instname SID ] 
-             [ -uniqname db_unique_name ] 
-             [ -archiveDirectory arch_directory ] 
+             [ -instname SID ]
+             [ -uniqname db_unique_name ]
+             [ -archiveDirectory arch_directory ]
              [ -dataDirectory data_dir ]
-             [ -externalDirectory external_dir ] 
+             [ -externalDirectory external_dir ]
              [ -tempDirectory temp_dir ]
              [ -dspconnections=n ]
              [ -dspusecompression ]
              [ -dspuseencryption ]
              [ -concurrentfiles=n ]
-             [ -help] 
+             [ -help]
              [ -debug]
 
 # DESCRIPTION
@@ -92,17 +92,17 @@ Set number of concurrent files being copy (for an Oracle only)
 
 # OPTIONS
 
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging
 
 # EXAMPLES
 
-Oracle V2P process 
+Oracle V2P process
 
     dx_v2p -d Landshark -sourcename testdx -dbname v2p -environment LINUXTARGET -type oracle -envinst "/u01/app/oracle/product/11.2.0/dbhome_1" -targetDirectory /data/u02/v2p
-    Starting provisioning job - JOB-231 
+    Starting provisioning job - JOB-231
     0 - 2 - 3 - 5 - 6 - 7 - 8 - 9 - 10 - 12 - 13 - 14 - 15 - 16 - 17 - 18 - 19 - 20 - 21 - 22 - 23 - 25 - 26 - 27 - 28 - 29 - 30 - 31 - 32 - 33 - 34 - 35 - 36 - 37 - 38 - 39 - 40 - 41 - 42 - 43 - 44 - 46 - 47 - 49 - 50 - 51 - 52 - 54 - 55 - 56 - 57 - 58 - 59 - 60 - 61 - 62 - 63 - 64 - 65 - 66 - 67 - 68 - 69 - 70 - 71 - 72 - 73 - 74 - 75 - 76 - 77 - 78 - 79 - 80 - 81 - 82 - 83 - 84 - 85 - 86 - 87 - 88 - 89 - 90 - 92 - 93 - 94 - 95 - 96 - 97 - 98 - 99 - 100
     Job JOB-231 finised with state: COMPLETED
     V2P job finished with COMPLETED status.

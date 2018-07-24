@@ -1,9 +1,9 @@
 # SYNOPSIS
 
     dx_get_event    [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
-                    [-st timestamp] 
-                    [-et timestamp] 
-                    [-format csv|json ]  
+                    [-st timestamp]
+                    [-et timestamp]
+                    [-format csv|json ]
                     [-outdir path]
                     [-help|? ] [ -debug ]
 
@@ -32,15 +32,15 @@ A config file search order is as follow:
 Start time for event list - default value is 7 days
 Timestampt format is "YYYY-MM-DD \[HH24:MI:\[SS\]\]"
 - **-et timestamp**
-End time for event list 
+End time for event list
 Timestampt format is "YYYY-MM-DD \[HH24:MI:\[SS\]\]"
-- **-format**                                                                                                                                            
+- **-format**
 Display output in csv or json format
 If not specified pretty formatting is used.
-- **-outdir path**                                                                                                                                            
+- **-outdir path**
 Write output into a directory specified by path.
 Files names will include a timestamp and type name
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging
@@ -53,7 +53,7 @@ Display events from Delphix Engine
 
     dx_get_event -d Landshark5
 
-    Appliance            Alert                Action               Response             Target name               Timestamp                           Serverity       Title                Description
+    Appliance            Alert                Action               Response             Target name               Timestamp                           Severity       Title                Description
     -------------------- -------------------- -------------------- -------------------- ------------------------- ----------------------------------- --------------- -------------------- --------------------------------------------------
     Landshark5           ALERT-8538           Contact Delphix Supp N/A                  system                    2016-11-08 12:26:58 GMT             WARNING         Unexpected server re The server is starting up following an unexpected
     Landshark5           ALERT-8539           N/A                  N/A                  VOra_744                  2016-11-08 12:29:19 GMT             INFORMATIONAL   Job complete         SOURCE_STOP job for "VOra_744" completed successfu

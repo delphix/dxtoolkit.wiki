@@ -1,9 +1,10 @@
 # SYNOPSIS
 
-    dx_ctl_replication [-engine|d <delphix identifier> | -all ] 
-                        -profilename profile 
-                        [-nowait] 
-                        [-help|?] 
+    dx_ctl_replication [-engine|d <delphix identifier> | -all ]
+                        -profilename profile
+                        [-safe]
+                        [-nowait]
+                        [-help|?]
                         [-debug ]
 
 # DESCRIPTION
@@ -29,9 +30,12 @@ Specify a profile name to run
 
 # OPTIONS
 
-- **-nowait**                                                                                                                                            
+- **-nowait**
 Don't wait for a replication job to complete. Job will be running in backgroud.
-- **-help**          
+- **-safe**
+Enable "safe" replication. If there was a VDB/dSource deletion operation
+on primary engine, replication job won't be started
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging

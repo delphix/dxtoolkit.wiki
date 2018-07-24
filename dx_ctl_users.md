@@ -1,8 +1,9 @@
 # SYNOPSIS
 
     dx_ctl_users    [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
-                    <-file filename | -profile filename>  
-                    [-help|?] 
+                    [-action import] <-file filename | -profile filename >
+                    -action lock|unlock|password -username name [-password password]
+                    [-help|?]
                     [-debug]
 
 # DESCRIPTION
@@ -26,12 +27,34 @@ A config file search order is as follow:
 
 ## Options
 
+- **-action import|lock|unlock|password**
+Action for a particular user or file
+Actions:
+
+        - import (default) - read input file and run action from it parameters -file or -profile or both are required
+        - lock - disable (lock) user account
+        - unlock - enable (unlock) user account
+        - password - change user password
+
+- **-username user**
+Username for action
+- **-password pass**
+New password for user. If not specified prompt will be displayed.
 - **-file filename**
-CSV file name with user definition and actions
-Field list
-command, username, firstname, lastname, email, workphone, homephone, mobilephone, authtype, principal, password, is\_admin
+CSV file name with user definition and actions. Field list as follow:
+
+    command, username, firstname, lastname, email, workphone, homephone, mobilephone, authtype, principal, password, is\_admin
+
+    Allowed command values:
+
+        C - create user
+        D - delete user
+        U - update user
+        L - lock user
+        E - enable user
+
 - **-profile filename**
-CSV file name with user profile definition. It can be generated using dx\_get\_users profile option. 
+CSV file name with user profile definition. It can be generated using dx\_get\_users profile option.
 To revoke existing role from user, role name should be set to None in profile file.
 Allowed role names:
 
@@ -41,12 +64,13 @@ Allowed role names:
         - provisioner
         - owner
 
-    Field list
+    Field list as follow:
+
     username, target\_type, target\_name, role
 
 # OPTIONS
 
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging
@@ -61,11 +85,10 @@ Add user to one engine using example users file
     User user11 doens't exist. Can't update
     User testuser updated. Password for user testuser updated.
     User testuser2 deleted.
-    
 
 Add user to one engine using users file and profile file
 
-    dx_ctl_users -d Landshark5 -file /tmp/users.csv -profile /tmp/profile.csv 
+    dx_ctl_users -d Landshark5 -file /tmp/users.csv -profile /tmp/profile.csv
     User sysadmin exist. Skipping
     User delphix_admin exist. Skipping
     User dev_admin exist. Skipping
@@ -73,18 +96,18 @@ Add user to one engine using users file and profile file
     User dev exist. Skipping
     User qa exist. Skipping
     Role OWNER for target Dev Copies set for dev_admin
-    Role PROVISIONER for target Sources set for dev_admin 
-    Role PROVISIONER for target Dev Copies set for qa_admin 
+    Role PROVISIONER for target Sources set for dev_admin
+    Role PROVISIONER for target Dev Copies set for qa_admin
     Role OWNER for target QA Copies set for qa_admin
 
 Example csv user file:
 
-    # operation,username,first_name,last_name,email address,work_phone,home_phone,cell_phone,type(NATIVE|LDAP),principal_credential,password,admin_priv,js_user 
-    # comment - create a new user with Delphix authentication 
+    # operation,username,first_name,last_name,email address,work_phone,home_phone,cell_phone,type(NATIVE|LDAP),principal_credential,password,admin_priv,js_user
+    # comment - create a new user with Delphix authentication
     C,testuser,Test,User,test.user@test.mail.com,,555-222-222,,NATIVE,,password,Y
-    # comment - create a new user with LDAP 
+    # comment - create a new user with LDAP
     C,testuser2,Test,User2,test.user@test.mail.com,555-111-111,555-222-222,555-333- 333,LDAP,"testuser@test.domain.com",,Y
-    # update existing user - non-empty values will be updated, password can't be modified in this version 
+    # update existing user - non-empty values will be updated, password can't be modified in this version
     U,user11,FirstName,LastName,newemail@test.com,,,,,,, U,testuser,Test,User,test.user@test.com,,555-222-333,,NATIVE,,password,Y
     # delete user
     D,testuser2,,,,,,,,,,
@@ -93,9 +116,26 @@ Example csv profile file:
 
     #Username,Type,Name,Role
     testusr,group,Break Fix,read
-    testusr,group,QA Copies,read 
+    testusr,group,QA Copies,read
     testusr,group,Sources,read
-    testusr,databases,ASE pubs3 DB,owner 
-    testusr,databases,AdventureWorksLT2008R2,provisioner 
+    testusr,databases,ASE pubs3 DB,owner
+    testusr,databases,AdventureWorksLT2008R2,provisioner
     testusr,databases,Agile Masking,data
-    testusr,databases,Employee Oracle DB,data 
+    testusr,databases,Employee Oracle DB,data
+
+
+    Lock user
+
+     dx_ctl_users -d Landshark5 -action lock -username testuser
+     User testuser locked(disabled)
+
+    Unlock user
+
+     dx_ctl_users -d Landshark5 -action unlock -username testuser
+     User testuser unlocked(enabled).
+
+     Change user password
+
+     dx_ctl_users -d Landshark5 -action password -username testuser
+     Password:
+     User testuser updated. Password for user testuser updated.

@@ -1,17 +1,31 @@
 # SYNOPSIS
 
     dx_get_users    [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
-                    [ -format output_format ] 
-                    [ -save file_name] 
-                    [ -username <username> ] 
-                    [ -profile filename] 
-                    [ -export filename ] 
-                    [ -help|? ] 
+                    [ -format output_format ]
+                    [ -save file_name]
+                    [ -username <username> ]
+                    [ -profile filename]
+                    [ -export filename ]
+                    [ -help|? ]
                     [ -debug ]
 
 # DESCRIPTION
 
 Get users information from Delphix Engine.
+Output Column list:
+
+    username
+    first Name
+    last Name
+    email
+    work phone
+    home phone
+    mobile phone
+    authtype - Native or LDAP
+    principal - LDAP principal
+    password - hardcoded value for scripts
+    admin_pr - Y - for delphix admin role, N - for normal user, S - sysadmin account
+    js_user - Y for Self Service (JS) user only, N - for normal user
 
 # ARGUMENTS
 
@@ -45,7 +59,7 @@ If filename is not specified profile will be displayed on the screen
 
 # OPTIONS
 
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging
@@ -70,5 +84,3 @@ Display all users
 Export all users into files which can be used by dx\_ctl\_users
 
     dx_get_users -d SourceEngine -export /tmp/source/users.csv -profile /tmp/source/profile.csv
-    
-    

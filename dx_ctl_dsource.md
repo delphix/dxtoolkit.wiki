@@ -1,27 +1,30 @@
 # SYNOPSIS
 
-    dx_ctl_dsource [ -engine|d <delphix identifier> | -all ] [ -configfile file ] 
-     -action create, attach, detach 
+    dx_ctl_dsource [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
+     -action create, attach, detach
      -type dsourcetype
      -sourcename name
      -dsourcename dsourcename
-     -group groupname  
+     -group groupname
      -sourceinst source_instance
      -sourceenv source_environment
      -dbuser username
      -password password
      -source_os_user osusername
+     [-creategroup]
      [-logsync yes/no ]
      [-stageinst staging_inst ]
      [-stageenv staging_env ]
      [-stage_os_user staging_osuser ]
      [-backup_dir backup_dir ]
      [-dumppwd password ]
+     [-mountbase mountpoint ]
      [-validatedsync mode ]
      [-delphixmanaged yes/no ]
+     [-cdbcont container -cdbuser user -cdbpass password]
      [-debug ]
      [-version ]
-     [-help|? ] 
+     [-help|? ]
 
 # DESCRIPTION
 
@@ -47,7 +50,7 @@ A config file search order is as follow:
 - **-type**
 Type (oracle|sybase)
 - **-action**
-Action - create, attach, detach 
+Action - create, attach, detach
 - **-group**
 Source Group Name
 - **-sourcename**
@@ -76,33 +79,42 @@ Backup location
 Enable or no LogSync for dSource. Default LogSync is disabled.
 - **-dumppwd password**
 Password for backup used to create dsource
+- **-mountbase mountpoint**
+For Sybase only - mount point for staging server
 - **-validatedsync mode**
-Set validated sync mode for MS SQL. Allowed values 
+Set validated sync mode for MS SQL. Allowed values
 TRANSACTION\_LOG, FULL, FULL\_OR\_DIFFERENTIAL
 - **-delphixmanaged yes/no**
 Use Delphix Manage backup mode for MS SQL
+- **-cdbcont container**
+Oracle only - CDB container for a PDB dSource
+- **-cdbuser user**
+Oracle only - CDB user for a PDB dSource
+- **-cdbpass password**
+Oracle only - CDB password for a PDB dSource
+- **-creategroup**
+Create a Delphix group if it doesn't exist
 
 # OPTIONS
 
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging
 
 # EXAMPLES
 
-Create a Sybase dSource from database called pub3 running on instance LINUXSOURCE discovered in environment LINUXSOURCE, 
+Create a Sybase dSource from database called pub3 running on instance LINUXSOURCE discovered in environment LINUXSOURCE,
 staging environment is on LINUXTARGET environment with instance named LINUXTARGET
 
     dx_ctl_dsource -d Landshark5 -type sybase -sourcename pubs3 -sourceinst LINUXSOURCE -sourceenv LINUXSOURCE \
-                   -source_os_user delphix -dbuser sa -password delphixdb -group Sources -dsourcename "Sybase dsource" \ 
-                   -stage_os_user delphix -stageinst LINUXTARGET -stageenv LINUXTARGET -backup_dir "/u02/sybase_back" 
-                   -action create -dumppwd xxxxxx                
-    Waiting for all actions to complete. Parent action is ACTION-2995 
+                   -source_os_user delphix -dbuser sa -password delphixdb -group Sources -dsourcename "Sybase dsource" \
+                   -stage_os_user delphix -stageinst LINUXTARGET -stageenv LINUXTARGET -backup_dir "/u02/sybase_back"
+                   -action create -dumppwd xxxxxx
+    Waiting for all actions to complete. Parent action is ACTION-2995
     Action completed with success.
-    
 
-Create an Oracle dSource from database unique name TESTU running from 
+Create an Oracle dSource from database unique name TESTU running from
 Oracle Home "/u01/app/oracle/product/11.2.0/dbhome\_1" discovered in environment LINUXSOURCE
 
     dx_ctl_dsource -d Landshark5 -type oracle -sourcename TESTU -sourceinst /u01/app/oracle/product/11.2.0/dbhome_1 \
@@ -110,14 +122,13 @@ Oracle Home "/u01/app/oracle/product/11.2.0/dbhome\_1" discovered in environment
                    -dsourcename "ORACLE dsource" -action create
     Waiting for all actions to complete. Parent action is ACTION-3011
     Action completed with success.
-    
 
-Create an MSSQL dSource from database unique name AdventureWorksLT2008R2 running on MSSQLSERVER instance discovered in 
+Create an MSSQL dSource from database unique name AdventureWorksLT2008R2 running on MSSQLSERVER instance discovered in
 environment WINDOWSSOURCE, staging environment is on WINDOWSTARGET environment with instance named MSSQLSERVER
 
     dx_ctl_dsource -d Landshark5 -type mssql -sourcename AdventureWorksLT2008R2 -sourceinst MSSQLSERVER \
                    -sourceenv WINDOWSSOURCE -source_os_user "DELPHIX\delphix_admin" -dbuser aw -password delphixdb \
-                   -group Sources -dsourcename AdventureWorksLT2008R2 -stage_os_user "DELPHIX\delphix_admin" 
+                   -group Sources -dsourcename AdventureWorksLT2008R2 -stage_os_user "DELPHIX\delphix_admin"
                    -stageinst MSSQLSERVER - stageenv WINDOWSTARGET -backup_dir "\\\\172.16.180.133\\backups" -action create
     Waiting for all actions to complete. Parent action is ACTION-3050
     Action completed with success.
@@ -128,7 +139,7 @@ Detach dsource
     Waiting for all actions to complete. Parent action is ACTION-3050
     Action completed with success.
 
-Attach Sybase dsource 
+Attach Sybase dsource
 
     dx_ctl_dsource -d Landshark5 -action attach -type sybase -sourcename pubs3 -sourceinst LINUXSOURCE -sourceenv LINUXSOURCE \
                    -source_os_user delphix -dbuser sa -password delphixdb -group Sources -dsourcename "Sybase dsource" \
@@ -136,10 +147,19 @@ Attach Sybase dsource
     Waiting for all actions to complete. Parent action is ACTION-12699
     Action completed with success
 
-Attach Oracle dsource 
+Attach Oracle dsource
 
     dx_ctl_dsource -d Landshark5 -action attach -type oracle -sourcename TESTU -sourceinst /u01/app/oracle/product/11.2.0/dbhome_1 \
                                  -sourceenv LINUXSOURCE -source_os_user delphix -dbuser delphixdb -password delphixdb \
                                  -group Sources -dsourcename "Oracle dsource"
     Waiting for all actions to complete. Parent action is ACTION-12691
+    Action completed with success
+
+Adding an Oracle PDB dSource
+
+    dx_ctl_dsource -d Landshark5 -action create -sourcename PDB1 -type oracle -sourceinst /u01/app/oracle/12.2.0.1/db1 \
+                                 -sourceenv LINUXSOURCE -source_os_user oracle -dbuser delphixdb -password delphixdb -group Sources \
+                                 -dsourcename PDB1 -cdbcont test122 -cdbuser c##delphixdb -cdbpass delphixdb
+    Setting credential for CDB test122 sucessful.
+    Waiting for all actions to complete. Parent action is ACTION-13947
     Action completed with success

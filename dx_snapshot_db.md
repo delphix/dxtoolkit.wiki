@@ -1,13 +1,16 @@
 # SYNOPSIS
 
     dx_snapshot_db    [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
-                      < -group group_name | -name db_name | -host host_name | -type dsource|vdb > 
-                      [-usebackup yes|no ] 
-                      [-backupfileslist backupfile1,backupfile2,...]
-                      [-backupfilesfile /path/to/file_with_backup]
-                      [ -help|? ] 
-                      [ -debug ] 
-                      [-parallel p]
+                      < -group group_name | -name db_name | -host host_name | -type dsource|vdb >
+                      [ -usebackup yes|no ]
+                      [ -backupfileslist backupfile1,backupfile2,...]
+                      [ -backupfilesfile /path/to/file_with_backup ]
+                      [ -backupuuid uuid ]
+                      [ -fullbackup ]
+                      [ -doublesync ]
+                      [ -help|? ]
+                      [ -debug ]
+                      [ -parallel p ]
 
 # DESCRIPTION
 
@@ -50,7 +53,13 @@ Default value is no
 For Sybase dSource only - specify a list of backup files as a list of comma separated backup file names
 - **-backupfilesfile /path/to/file\_with\_backup**
 For Sybase dSource only - specify a file contains a list of backup files. One file per line
-- **-help**          
+- **-backupuuid uuid**
+For MS SQL only - UUID of backup to ingest
+- **-fullbackup**
+For Oracle only - Force full an Oracle backup
+- **-doublesync**
+For Oracle only - Enable double sync
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging
@@ -65,7 +74,6 @@ Take snapshot of database "autoprov"
     Starting job JOB-251 for database autoprov.
     0 - 95 - 100
     Job JOB-251 finised with state: COMPLETED
-    
 
 Take snapshot of all databases provisioned from dSource "Sybase dsource"
 
@@ -76,3 +84,10 @@ Take snapshot of all databases provisioned from dSource "Sybase dsource"
     Starting job JOB-192 for database testvdb.
     0 - 100
     Job JOB-192 finished with state: COMPLETED
+
+Take full backup snapshot of dSource "test121"
+
+    dx_snapshot_db -d Landshark5 -name test121 -fullbackup
+    Starting job JOB-7554 for database test121.
+    0 - 3 - 8 - 15 - 17 - 22 - 29 - 33 - 39 - 45 - 50 - 54 - 58 - 62 - 65 - 70 - 75 - 78 - 100
+    Job JOB-7554 finished with state: COMPLETED

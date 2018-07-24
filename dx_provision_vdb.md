@@ -1,27 +1,27 @@
 # SYNOPSIS
 
-    dx_provision_vdb [ -engine|d <delphix identifier> | -all ] [ -configfile file ] 
-                     -group group_name 
-                     -sourcename src_name 
-                     -targetname targ_name 
-                     -dbname db_name | -path vfiles_mountpoint 
-                     -environment environment_name 
-                     -type oracle|mssql|sybase|vFiles 
+    dx_provision_vdb [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
+                     -group group_name
+                     -sourcename src_name
+                     -targetname targ_name
+                     -dbname db_name | -path vfiles_mountpoint
+                     -environment environment_name
+                     -type oracle|mssql|sybase|vFiles
                      -envinst OracleHome/MSSQLinstance/SybaseServer
                      [-creategroup]
                      [-srcgroup Source group]
                      [-timestamp LATEST_SNAPSHOT|LATEST_POINT|time_stamp]
-                     [-template template_name] 
-                     [-mapfile mapping_file]  
-                     [-instname SID] 
-                     [-uniqname db_unique_name] 
+                     [-template template_name]
+                     [-mapfile mapping_file]
+                     [-instname SID]
+                     [-uniqname db_unique_name]
                      [-mntpoint mount_point ]
                      [-cdb container_name]
                      [-noopen]
                      [-truncateLogOnCheckpoint]
                      [-archivelog yes/no]
                      [-configureclone pathtoscript | operation_template_name ]
-                     [-prerefresh  pathtoscript | operation_template_name ]  
+                     [-prerefresh  pathtoscript | operation_template_name ]
                      [-postrefresh pathtoscript | operation_template_name ]
                      [-prerewind pathtoscript | operation_template_name ]
                      [-postrewind pathtoscript | operation_template_name ]
@@ -79,7 +79,7 @@ Type (oracle|mssql|sybase|vFiles)
 - **-group name**
 Group Name
 - **-creategroup**
-Specify this option to create a new group on Delphix Engine 
+Specify this option to create a new group on Delphix Engine
 while proviioning a new VDB
 - **-sourcename name**
 dSource Name
@@ -92,18 +92,18 @@ Mount point location for vFiles
 - **-srcgroup Source group**
 Group name where source is located
 - **-timestamp timestamp**
-Time stamp formats: 
+Time stamp formats:
 
-    YYYY-MM-DD HH24:MI:SS or LATEST\_POINT for point in time, 
+    YYYY-MM-DD HH24:MI:SS or LATEST\_POINT for point in time,
 
     @YYYY-MM-DDTHH24:MI:SS.ZZZ , YYYY-MM-DD HH24:MI or LATEST\_SNAPSHOT for snapshots.
-    @YYYY-MM-DDTHH24:MI:SS.ZZZ is a snapshot name from dx\_get\_snapshot, while YYYY-MM-DD HH24:MI is a 
+    @YYYY-MM-DDTHH24:MI:SS.ZZZ is a snapshot name from dx\_get\_snapshot, while YYYY-MM-DD HH24:MI is a
     snapshot time in GUI format
 
     Default is LATEST\_SNAPSHOT
 
 - **-location location**
-Point in time defined by SCN for Oracle and LSN for MS SQL 
+Point in time defined by SCN for Oracle and LSN for MS SQL
 - **-environment environment\_name**
 Target environment name
 - **-envinst environment\_instance**
@@ -117,7 +117,7 @@ Target VDB instance name (for Oracle)
 - **-uniqname db\_unique\_name**
 Target VDB db\_unique\_name (for Oracle)
 - **-mntpoint path**
-Set a mount point for VDB (for Oracle)
+Set a mount point for VDB (for Oracle and Sybase)
 - **-cdb container\_name**
 Set a target container database for vPDB
 - **-vcdbname name**
@@ -185,7 +185,7 @@ environment\_name,mount\_point,sharedpath
 Comma separated information about node name, instance name and instance number for a RAC provisioning
 Repeat option if you want to provide information for more nodes
 
-    ex. -rac\_instance node1,VBD1,1 -rac\_instance node2,VBD2,2 
+    ex. -rac\_instance node1,VBD1,1 -rac\_instance node2,VBD2,2
 
 - **-redoGroup N**
 Create N redo groups
@@ -194,7 +194,7 @@ Each group will be N MB in size
 - **-listeners listener\_name**
 Use listener named listener\_name
 - **-hooks path\_to\_hooks**
-Import hooks exported using dx\_get\_hooks 
+Import hooks exported using dx\_get\_hooks
 - **-envUser username**
 Use an environment user "username" for provisioning database
 - **-autostart yes**
@@ -202,7 +202,7 @@ Set VDB autostart flag to yes. Default is no
 
 # OPTIONS
 
-- **-help**          
+- **-help**
 Print usage information
 - **-debug**
 Turn on debugging
@@ -215,13 +215,11 @@ Provision an Oracle VDB using latest snapshot
     Starting provisioning job - JOB-232
     0 - 7 - 11 - 13 - 18 - 40 - 48 - 52 - 56 - 58 - 59 - 60 - 62 - 63 - 75 - 100
     Job JOB-232 finised with state: COMPLETED VDB created.
-    
-    
 
 Provision an Oracle vPDB using a virtual vCDB
 
     dx_provision_vdb -d Landshark -type oracle -group "test" -creategroup -sourcename "PDBX1"  -srcgroup "Sources" -targetname "vPDBtest"  -dbname "vPDBtest" -environment "marcintgt"  -envinst "/u01/app/ora12102/product/12.1.0/dbhome_1"  -envUser "ora12102"  \
-    -vcdbtemplate slon -vcdbname ala -vcdbdbname slon -vcdbgroup test -mntpoint "/mnt/provision" 
+    -vcdbtemplate slon -vcdbname ala -vcdbdbname slon -vcdbgroup test -mntpoint "/mnt/provision"
     Starting provisioning job - JOB-203
     0 - 11 - 15 - 75 - 100
     Job JOB-203 finished with state: COMPLETED
@@ -233,11 +231,10 @@ Provision a Sybase VDB using a latest snapshot
     Starting provisioning job - JOB-158139
     0 - 11 - 15 - 75 - 100
     Job JOB-158139 finised with state: COMPLETED
-    
 
 Provision a Sybase VDB using a snapshot name "@2015-09-08T08:46:47.000" (to list snapshots use dx\_get\_snapshots)
 
-    dx_provision_vdb -d Landshark -group Analytics -sourcename 'ASE pubs3 DB' -targetname testsybase -dbname testsybase -environment LINUXTARGET -type sybase -envinst LINUXTARGET -timestamp "@2015-09-08T08:46:47.000" 
+    dx_provision_vdb -d Landshark -group Analytics -sourcename 'ASE pubs3 DB' -targetname testsybase -dbname testsybase -environment LINUXTARGET -type sybase -envinst LINUXTARGET -timestamp "@2015-09-08T08:46:47.000"
     Starting provisioning job - JOB-158153
     0 - 11 - 15 - 63 - 100
     Job JOB-158153 finised with state: COMPLETED VDB created.
@@ -265,7 +262,7 @@ Privision a MS SQL using a latest snapshot
 
 Privision a MS SQL using a snapshot from "2015-09-23 10:23"
 
-    dx_provision_vdb -d Landshark -group Analytics -sourcename AdventureWorksLT2008R2 -targetname autotest - dbname autotest -environment WINDOWSTARGET -type mssql -envinst MSSQLSERVER -timestamp "2015-09-23 10:23" 
+    dx_provision_vdb -d Landshark -group Analytics -sourcename AdventureWorksLT2008R2 -targetname autotest - dbname autotest -environment WINDOWSTARGET -type mssql -envinst MSSQLSERVER -timestamp "2015-09-23 10:23"
     Starting provisioning job - JOB-158167
     0 - 3 - 11 - 18 - 67 - 75 - 100
     Job JOB-158167 finised with state: COMPLETED VDB created.
