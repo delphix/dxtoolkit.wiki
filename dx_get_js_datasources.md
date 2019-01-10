@@ -3,8 +3,8 @@
     dx_get_js_datasource    [ -engine|d <delphix identifier> | -all ] [ -configfile file ][-template_name template_name]
                             [-datasource_name datasource_name]
                             [-dbname dbname]
-                            [-group group] 
-                            [-format csv|json ]  
+                            [-group group]
+                            [-format csv|json ]
                             [-help|? ] [ -debug ]
 
 # DESCRIPTION
@@ -39,10 +39,10 @@ Display data sources for database name dbname and group groupname
 
 # OPTIONS
 
-- **-format**                                                                                                                                            
+- **-format**
 Display output in csv or json format
 If not specified pretty formatting is used.
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging

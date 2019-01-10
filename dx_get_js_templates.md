@@ -1,6 +1,6 @@
 # SYNOPSIS
 
-    dx_get_js_templates    [ -engine|d <delphix identifier> | -all ] [ -configfile file ][-template_name template_name] [-properties] [-property_name property_name] 
+    dx_get_js_templates    [ -engine|d <delphix identifier> | -all ] [ -configfile file ][-template_name template_name] [-properties] [-property_name property_name]
                            [ -format csv|json ]  [ --help|? ] [ -debug ]
 
 # DESCRIPTION
@@ -27,16 +27,16 @@ A config file search order is as follow:
 - **-template\_name template\_name**
 Display template with a template\_name
 - **-properties**
-Display properties from templates 
+Display properties from templates
 - **-property\_name property\_name**
-Display property property\_name from template 
+Display property property\_name from template
 
 # OPTIONS
 
-- **-format**                                                                                                                                            
+- **-format**
 Display output in csv or json format
 If not specified pretty formatting is used.
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging
@@ -48,7 +48,7 @@ Turn off header output
 List templates
 
     dx_get_js_templates -d Landshark5
-    
+
     Appliance            Template name
     -------------------- --------------------
     Landshark5           test
@@ -56,7 +56,7 @@ List templates
 List templates with properties
 
     dx_get_js_templates -d Landshark5 -properties
-    
+
     Appliance            Template name        Property name        Property value
     -------------------- -------------------- -------------------- --------------------
     Landshark5           test                 prop1                value

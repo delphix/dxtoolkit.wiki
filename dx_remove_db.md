@@ -1,11 +1,11 @@
 # SYNOPSIS
 
     dx_remove_db [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
-                 < -group group_name | -name db_name | -host host_name | -type dsource|vdb > 
-                 [ -force] 
-                 [ -skip] 
-                 [ -help|? ] 
-                 [ -debug ] 
+                 < -group group_name | -name db_name | -host host_name | -type dsource|vdb >
+                 [ -force]
+                 [ -skip]
+                 [ -help|? ]
+                 [ -debug ]
                  [-parallel p]
 
 # DESCRIPTION
@@ -44,7 +44,7 @@ Type (dsource|vdb)
 Skip confirmation
 - **-force**
 Force mode
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging

@@ -1,6 +1,6 @@
 # SYNOPSIS
 
-    dx_get_js_containers [ -engine|d <delphix identifier> | -all ] [ -configfile file ][-template_name template_name] [-container_name container_name] 
+    dx_get_js_containers [ -engine|d <delphix identifier> | -all ] [ -configfile file ][-template_name template_name] [-container_name container_name]
                            [ -format csv|json ]  [ --help|? ] [ -debug ]
 
 # DESCRIPTION
@@ -31,10 +31,10 @@ Display container using container\_name
 
 # OPTIONS
 
-- **-format**                                                                                                                                            
+- **-format**
 Display output in csv or json format
 If not specified pretty formatting is used.
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging

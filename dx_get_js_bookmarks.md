@@ -1,11 +1,11 @@
 # SYNOPSIS
 
-    dx_get_js_bookmarks    [-engine|d <delphix identifier> | -all ] 
-                           [-template_name template_name] 
-                           [-container_name container_name] 
-                           [-bookmark_name bookmark_name] 
-                           [-realtime] [-container_only] 
-                           [-format csv|json ]  
+    dx_get_js_bookmarks    [-engine|d <delphix identifier> | -all ]
+                           [-template_name template_name]
+                           [-container_name container_name]
+                           [-bookmark_name bookmark_name]
+                           [-realtime] [-container_only]
+                           [-format csv|json ]
                            [-help|? ] [ -debug ]
 
 # DESCRIPTION
@@ -42,10 +42,10 @@ Display exact time of bookmark (works with bookmark name only)
 
 # OPTIONS
 
-- **-format**                                                                                                                                            
+- **-format**
 Display output in csv or json format
 If not specified pretty formatting is used.
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging
@@ -54,7 +54,7 @@ Turn off header output
 
 # EXAMPLES
 
-List all bookmarks 
+List all bookmarks
 
     dx_get_js_bookmarks -d Landshark5
 

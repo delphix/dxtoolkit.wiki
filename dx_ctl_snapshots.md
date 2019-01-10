@@ -4,7 +4,7 @@
                         -action update | delete
                         [-retention days | policy | forever ]
                         [-snapshotname snapshotname]
-                        [-group group_name | -name db_name | -host host_name | -type dsource|vdb ] 
+                        [-group group_name | -name db_name | -host host_name | -type dsource|vdb ]
                         [-startDate startDate]
                         [-endDate endDate]
                         [-skip]
@@ -65,7 +65,7 @@ Set snapshot retention to a number of days. Allowed values:
 Skip confirmation of update or deletion
 - **-timeflow a|c**
 Display current fimeflow - c (default value), or display all timeflows
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging

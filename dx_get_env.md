@@ -1,11 +1,11 @@
 # SYNOPSIS
 
-    dx_get_env [-engine|d <delphix identifier> | -all ] 
-               [-name env_name | -reference reference ] 
-               [-backup] 
-               [-replist ] 
-               [-format csv|json ]  
-               [-help|? ] 
+    dx_get_env [-engine|d <delphix identifier> | -all ]
+               [-name env_name | -reference reference ]
+               [-backup]
+               [-replist ]
+               [-format csv|json ]
+               [-help|? ]
                [-debug ]
 
 # DESCRIPTION
@@ -53,7 +53,7 @@ Turn on debugging
 Display all environments
 
     dx_get_env -d Landshark
-    
+
     Appliance            Reference                      Environment Name               Type                      Status
     -------------------- ------------------------------ ------------------------------ ------------------------- --------
     Landshark5           ORACLE_CLUSTER-11              racattack-cl                   rac                       enabled

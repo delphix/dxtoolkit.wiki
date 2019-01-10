@@ -1,10 +1,10 @@
 # SYNOPSIS
 
     dx_ctl_js_template     [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
-                           -action create | delete 
+                           -action create | delete
                            -template_name template_name
-                           [ -source GroupName,DatabaseName,SourceName,Priority ] 
-                           [ -help|? ] 
+                           [ -source GroupName,DatabaseName,SourceName,Priority ]
+                           [ -help|? ]
                            [ -debug ]
 
 # DESCRIPTION
@@ -32,9 +32,9 @@ Name of container's templates
 
 # OPTIONS
 
-- **-source GroupName,DatabaseName,SourceName,Priority **                                                                                                                                            
+- **-source GroupName,DatabaseName,SourceName,Priority **
 Comma separated list defining a template source (can be repeated if there are more sources)
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging
@@ -51,7 +51,7 @@ Create a new templates based on two sources
     dx_ctl_js_template -d Landshark51 -source "Sources, Oracle dsource, oracle, 1" -source "Sources, Sybase dsource, sybase, 1"  -action create -template_name template2
     Template template2 created
 
-Deleting template 
+Deleting template
 
     dx_ctl_js_template -d Landshark51 -action delete -template_name template2
     Template template2 deleted

@@ -1,8 +1,8 @@
 # SYNOPSIS
 
-    dx_create_env [ -engine|d <delphix identifier> | -all ] [ -configfile file ] -envname environmentname -envtype unix | windows -host hostname 
+    dx_create_env [ -engine|d <delphix identifier> | -all ] [ -configfile file ] -envname environmentname -envtype unix | windows -host hostname
                       -toolkitdir toolkit_directory | -proxy proxy
-                      -username user_name -authtype password | systemkey [ -password password ] 
+                      -username user_name -authtype password | systemkey [ -password password ]
                       [-clustername name]
                       [-clusterloc loc]
                       [-sshport port]
@@ -35,10 +35,10 @@ Environment type - windows or unix
 - **-host hostname**
 Host name / IP of server being added to Delphix Engine
 - **-toolkitdir toolkit\_directory**
-Location for toolkit directory for Unix/Linux 
+Location for toolkit directory for Unix/Linux
 or location of Delphix Connector directory for Windows
 - **-proxy proxy**
-Proxy server used to access dSource 
+Proxy server used to access dSource
 - **-username user\_name**
 Server user name
 - **-authtype password | systemkey**
@@ -59,7 +59,7 @@ ASE DB password for source detection
 # OPTIONS
 
 - **-help**
-Print usage information 
+Print usage information
 - **-debug**
 Turn on debugging
 - **-version**

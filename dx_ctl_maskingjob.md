@@ -1,12 +1,11 @@
 # SYNOPSIS
 
     dx_ctl_maskingjob  [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
-                       -name maskingjo_name 
+                       -name maskingjo_name
                        -action assign|unassign
-                       [ -group group_name | -dbname db_name | -host host_name | -type dsource|vdb ]  
-                       [ -help|? ] 
-                       [ -debug ] 
-                       
+                       [ -group group_name | -dbname db_name | -host host_name | -type dsource|vdb ]
+                       [ -help|? ]
+                       [ -debug ]
 
 # DESCRIPTION
 
@@ -51,7 +50,7 @@ Environment name
 
 # OPTIONS
 
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging
@@ -62,7 +61,6 @@ Assign job "JOB2" to database autoprov
 
     dx_ctl_maskingjob -d Delphix32 -name JOB2 -dbname "autoprov" -action assign
     Masking job JOB2 assigned to database autoprov
-    
 
 Unassign job "JOB2" from database
 

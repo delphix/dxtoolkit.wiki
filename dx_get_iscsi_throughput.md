@@ -1,15 +1,15 @@
 # SYNOPSIS
 
     dx_get_iscsi_throughput  [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
-                             [-w <warning mb/s>] 
-                             [-i time_interval] 
-                             [-c <critical mb/s>] 
-                             [-opname operation] 
-                             [-read | -write] 
-                             [-raw ] 
-                             [-st "YYYY-MM-DD [HH24:MI:SS]" ] 
-                             [-et "YYYY-MM-DD [HH24:MI:SS]" ] 
-                             [-debug ] 
+                             [-w <warning mb/s>]
+                             [-i time_interval]
+                             [-c <critical mb/s>]
+                             [-opname operation]
+                             [-read | -write]
+                             [-raw ]
+                             [-st "YYYY-MM-DD [HH24:MI:SS]" ]
+                             [-et "YYYY-MM-DD [HH24:MI:SS]" ]
+                             [-debug ]
                              [-help|-? ]
 
 # ARGUMENTS
@@ -48,9 +48,9 @@ Show Raw Data, instead of average
 
 # OPTIONS
 
-- **-help**          
+- **-help**
 Print this screen
-- **-debug**          
+- **-debug**
 Turn on debugging
 
 # EXAMPLES

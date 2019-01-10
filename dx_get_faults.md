@@ -1,13 +1,13 @@
 # SYNOPSIS
 
     dx_get_faults    [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
-                     [-st timestamp] 
-                     [-et timestamp] 
-                     [-severity severity] 
-                     [-status status] 
+                     [-st timestamp]
+                     [-et timestamp]
+                     [-severity severity]
+                     [-status status]
                      [-target target]
                      [-format csv|json ]
-                     [-outdir path]  
+                     [-outdir path]
                      [-help|? ] [ -debug ]
 
 # DESCRIPTION
@@ -46,13 +46,13 @@ Fault target ( VDB name, target host name)
 Start time for faults list. Format "YYYY-MM-DD \[HH24:MI:SS\]". Default value is "now - 7 days"
 - **-et timestamp**
 End time for faults list. Format "YYYY-MM-DD \[HH24:MI:SS\]"
-- **-format**                                                                                                                                            
+- **-format**
 Display output in csv or json format
 If not specified pretty formatting is used.
-- **-outdir path**                                                                                                                                            
+- **-outdir path**
 Write output into a directory specified by path.
 Files names will include a timestamp and type name
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging

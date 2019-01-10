@@ -1,12 +1,12 @@
 # SYNOPSIS
 
-    dx_get_cpu -d [ -engine|d <delphix identifier> | -all ] [ -configfile file ] 
-                  [ -w <warning % used>  ] 
+    dx_get_cpu -d [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
+                  [ -w <warning % used>  ]
                   [ -c <critical % used> ]
-                  [ -raw ] 
-                  [ -st "YYYY-MM-DD [HH24:MI:SS]" ] 
-                  [ -et "YYYY-MM-DD [HH24:MI:SS]" ] 
-                  [ -debug ] 
+                  [ -raw ]
+                  [ -st "YYYY-MM-DD [HH24:MI:SS]" ]
+                  [ -et "YYYY-MM-DD [HH24:MI:SS]" ]
+                  [ -debug ]
                   [ -help|-? ]
 
 # ARGUMENTS
@@ -38,9 +38,9 @@ Warning level in milliseconds (Integer, Default 75)
 Critical level in milliseconds (Integer, Default 95)
 - **-raw**
 Show Raw Data, instead of average
-- **-help**          
+- **-help**
 Print this screen
-- **-debug**          
+- **-debug**
 Turn on debugging
 
 # EXAMPLES
@@ -54,7 +54,6 @@ Average CPU utilization for a last 5 minutes using 1-second sample with warning 
 
     dx_get_cpu -d Landshark5 -w 20
     WARNING: Landshark5 cpu utilization 21.50
-    
 
 Average CPU utilization for a 20th April 2016 using 1-minutes data
 
@@ -63,7 +62,7 @@ Average CPU utilization for a 20th April 2016 using 1-minutes data
 
 Raw CPU data for a last 5 minutes using 60-second sample
 
-    dx_get_cpu -d Landshark5 -raw -i 60 
+    dx_get_cpu -d Landshark5 -raw -i 60
     #timestamp,util
     2016-04-21 09:22:00,26.20
     2016-04-21 09:23:00,23.77

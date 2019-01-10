@@ -75,7 +75,7 @@ A config file search order is as follow:
 ## VDB arguments
 
 - **-type type**
-Type (oracle|mssql|sybase|vFiles)
+Type (oracle|mssql|sybase|db2|vFiles)
 - **-group name**
 Group Name
 - **-creategroup**
@@ -239,28 +239,31 @@ Provision a Sybase VDB using a snapshot name "@2015-09-08T08:46:47.000" (to list
     0 - 11 - 15 - 63 - 100
     Job JOB-158153 finised with state: COMPLETED VDB created.
 
-Privision a vFiles using a latest snapshot
+Provision a vFiles using a latest snapshot
 
     dx_provision_vdb -d Landshark43 -group Analytics -sourcename "files" -targetname autofs -path /mnt/provision/home/delphix -environment LINUXTARGET -type vFiles
     Starting provisioning job - JOB-798
     0 - 7 - 11 - 75 - 100
     Job JOB-798 finised with state: COMPLETED VDB created.
 
-Privision a empty vFiles
+Provision a empty vFiles
 
     dx_provision_vdb -d Landshark5 -type vFiles -group "Test" -creategroup -empty -targetname "vFiles" -dbname "/home/delphix/de_mount" -environment "LINUXTARGET" -envinst "Unstructured Files"  -envUser "delphix"
     Starting provisioning job - JOB-900
     0 - 7 - 11 - 75 - 100
     Job JOB-900 finised with state: COMPLETED VDB created.
 
-Privision a MS SQL using a latest snapshot
+Provision a DB2 VDB using a latest snapshot
+ dx\_provision\_vdb -group "test" -sourcename employees -targetname v\_employees -dbname v\_employees -environment "db2-target-host" -type db2 -envinst "db2inst1 - 10.5.0.8 - db2ese"
+
+Provision a MS SQL using a latest snapshot
 
     dx_provision_vdb -d Landshark -group Analytics -sourcename AdventureWorksLT2008R2 -targetname autotest - dbname autotest -environment WINDOWSTARGET -type mssql -envinst MSSQLSERVER
     Starting provisioning job - JOB-158159
     0 - 3 - 11 - 18 - 75 - 100
     Job JOB-158159 finised with state: COMPLETED VDB created.
 
-Privision a MS SQL using a snapshot from "2015-09-23 10:23"
+Provision a MS SQL using a snapshot from "2015-09-23 10:23"
 
     dx_provision_vdb -d Landshark -group Analytics -sourcename AdventureWorksLT2008R2 -targetname autotest - dbname autotest -environment WINDOWSTARGET -type mssql -envinst MSSQLSERVER -timestamp "2015-09-23 10:23"
     Starting provisioning job - JOB-158167

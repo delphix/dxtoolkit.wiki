@@ -1,9 +1,9 @@
 # SYNOPSIS
 
-    dx_get_instance  [-engine|d <delphix identifier> | -all ] 
-                     [-group group_name | -name db_name | -host host_name | -type dsource|vdb ]  
-                     [-format csv|json ]  
-                     [-help|? ] 
+    dx_get_instance  [-engine|d <delphix identifier> | -all ]
+                     [-group group_name | -name db_name | -host host_name | -type dsource|vdb ]
+                     [-format csv|json ]
+                     [-help|? ]
                      [-debug ]
 
 # DESCRIPTION
@@ -42,10 +42,10 @@ Environment name
 
 # OPTIONS
 
-- **-format**                                                                                                                                            
+- **-format**
 Display output in csv or json format
 If not specified pretty formatting is used.
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging
@@ -64,4 +64,3 @@ Display a Oracle instance status
     Landshark4 racattack            192.168.1.62                   Analytics       racd                           racd2      VDB      down
     Landshark4 LINUXTARGET          172.16.180.251                 Analytics       test1                          test1      VDB      down
     Landshark4 LINUXSOURCE          172.16.180.250                 Sources         Employee Oracle 11G DB         orcl       dSource  up
-    

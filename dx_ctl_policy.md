@@ -1,6 +1,6 @@
 # SYNOPSIS
 
-    dx_ctl_policy   [ -engine|d <delphix identifier> | -all ] [ -configfile file ]-import | -update | -mapping mapping_file [ -filename filename | -indir dir]  [ -help|? ] [ -debug ] 
+    dx_ctl_policy   [ -engine|d <delphix identifier> | -all ] [ -configfile file ]-import | -update | -mapping mapping_file [ -filename filename | -indir dir]  [ -help|? ] [ -debug ]
 
 # DESCRIPTION
 
@@ -20,20 +20,20 @@ A config file search order is as follow:
 - configfile parameter
 - DXTOOLKIT\_CONF variable
 - dxtools.conf from dxtoolkit location
-- **-import**                                                                                                                                            
+- **-import**
 Import policy from file or directory
-- **-update**                                                                                                                                            
+- **-update**
 Update policy from file or directory
-- **-mapping mapping\_file**                                                                                                                                            
+- **-mapping mapping\_file**
 Apply policy to databases / groups using mapping file mapping\_file
 
 # OPTIONS
 
 - **-filename**
 Template filename
-- **-indir**                                                                                                                                            
+- **-indir**
 Location of imported templates files
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging
@@ -65,7 +65,7 @@ Apply polices to Delphix Engine objects using a mapping file
 
     dx_ctl_policy -d Landshark43 -mapping /tmp/policy/mapping.Landshark Database Masking in group Analytics doesn't exist. Skipping Database Masking in group Analytics doesn't exist. Skipping Database racdb in group Sources doesn't exist. Skipping
     Database racdb in group Sources doesn't exist. Skipping
-    Applying policy Default Retention to database Employee Oracle 11G DB 
-    Apply completed 
-    Applying policy Default SnapSync to database Employee Oracle 11G DB 
+    Applying policy Default Retention to database Employee Oracle 11G DB
+    Apply completed
+    Applying policy Default SnapSync to database Employee Oracle 11G DB
     Apply completed

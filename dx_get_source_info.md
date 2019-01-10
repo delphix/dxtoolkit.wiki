@@ -1,9 +1,9 @@
 # SYNOPSIS
 
     dx_get_source_info    [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
-                          [ -group group_name | -name db_name | -host host_name ] 
-                          [ -format csv|json ]  
-                          [ -help|? ] 
+                          [ -group group_name | -name db_name | -host host_name ]
+                          [ -format csv|json ]
+                          [ -help|? ]
                           [ -debug ]
 
 # DESCRIPTION
@@ -40,10 +40,10 @@ Environment name
 
 # OPTIONS
 
-- **-format**                                                                                                                                            
+- **-format**
 Display output in csv or json format
 If not specified pretty formatting is used.
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging

@@ -1,15 +1,15 @@
 # SYNOPSIS
 
     dx_get_disk_throughput [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
-                           [-w <warning millisec>] 
-                           [-i time_interval] 
+                           [-w <warning millisec>]
+                           [-i time_interval]
                            [-c <critical millisec>]
-                           [-opname operation] 
-                           [-read | -write] 
-                           [-raw ] 
-                           [-st "YYYY-MM-DD [HH24:MI:SS]" ] 
-                           [-et "YYYY-MM-DD [HH24:MI:SS]" ] 
-                           [ -debug ] 
+                           [-opname operation]
+                           [-read | -write]
+                           [-raw ]
+                           [-st "YYYY-MM-DD [HH24:MI:SS]" ]
+                           [-et "YYYY-MM-DD [HH24:MI:SS]" ]
+                           [ -debug ]
                            [ -help|-? ]
 
 # ARGUMENTS
@@ -45,9 +45,9 @@ Warning level in MB/s (Integer, Default 100)
 Critical level in MB/s (Integer, Default 300)
 - **-raw**
 Show Raw Data, instead of average
-- **-help**          
+- **-help**
 Print this screen
-- **-debug**          
+- **-debug**
 Turn on debugging
 
 # EXAMPLES

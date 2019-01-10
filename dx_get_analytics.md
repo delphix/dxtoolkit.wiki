@@ -3,8 +3,8 @@
     dx_get_analytics      [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
                           -type <cpu|disk|nfs|iscsi|network|nfs-by-client|nfs-all|all|standard|comma separated names>
                           -outdir <output dir>
-                          [-i interval ] 
-                          [-st <start_time> ]  
+                          [-i interval ]
+                          [-st <start_time> ]
                           [-et <end_time> ]
                           -format csv|json
                           -debug
@@ -46,27 +46,27 @@ Output directory
 
 # OPTIONS
 
-- **-format**                                                                                                                                            
+- **-format**
 Display output in csv or json format
 If not specified csv formatting is used.
-- **-help**          
+- **-help**
 Print this screen
-- **-debug**          
+- **-debug**
 Turn on debugging
 
 # EXAMPLES
 
 Export 1 hour data for all collectors for last 7 days into /tmp directory
 
-    dx_get_analytics -d Landshark -i 3600 -t standard -outdir /tmp 
+    dx_get_analytics -d Landshark -i 3600 -t standard -outdir /tmp
     Connected to Delphix Engine Landshark (IP delphix42)
     Generating cpu raw report file /tmp/Landshark-analytics-cpu-raw.csv
-    Generating cpu aggregated report file /tmp/Landshark-analytics-cpu-aggregated.csv 
+    Generating cpu aggregated report file /tmp/Landshark-analytics-cpu-aggregated.csv
     Generating disk raw report file /tmp/Landshark-analytics-disk-raw.csv
-    Generating disk aggregated report file /tmp/Landshark-analytics-disk-aggregated.csv 
+    Generating disk aggregated report file /tmp/Landshark-analytics-disk-aggregated.csv
     Generating iscsi raw report file /tmp/Landshark-analytics-iscsi-raw.csv
-    Generating iscsi aggregated report file /tmp/Landshark-analytics-iscsi-aggregated.csv 
+    Generating iscsi aggregated report file /tmp/Landshark-analytics-iscsi-aggregated.csv
     Generating network raw report file /tmp/Landshark-analytics-network-raw.csv
-    Generating network aggregated report file /tmp/Landshark-analytics-network-aggregated.csv 
+    Generating network aggregated report file /tmp/Landshark-analytics-network-aggregated.csv
     Generating nfs raw report file /tmp/Landshark-analytics-nfs-raw.csv
-    Generating nfs aggregated report file /tmp/Landshark-analytics-nfs-aggregated.csv 
+    Generating nfs aggregated report file /tmp/Landshark-analytics-nfs-aggregated.csv

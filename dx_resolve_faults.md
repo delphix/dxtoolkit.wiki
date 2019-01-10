@@ -1,14 +1,14 @@
 # SYNOPSIS
 
     dx_resolve_faults [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
-                      [ -fault FAULTREF | all] 
-                      [ -st timestamp] 
-                      [ -et timestamp] 
-                      [ -severity severity] 
-                      [ -status status] 
+                      [ -fault FAULTREF | all]
+                      [ -st timestamp]
+                      [ -et timestamp]
+                      [ -severity severity]
+                      [ -status status]
                       [ -target target]
-                      [ -format csv|json ]  
-                      [ -help|? ] 
+                      [ -format csv|json ]
+                      [ -help|? ]
                       [ -debug ]
 
 # DESCRIPTION
@@ -43,11 +43,11 @@ Fault target ( VDB name, target host name)
 - **-st timestamp**
 Start time for faults list - default value is 7 days
 - **-et timestamp**
-End time for faults list 
-- **-format**                                                                                                                                            
+End time for faults list
+- **-format**
 Display output in csv or json format
 If not specified pretty formatting is used.
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging
@@ -58,8 +58,8 @@ Turn off header output
 
 Resolve fault with reference FAULT-130
 
-    dx_resolve_faults -d Landshark -fault FAULT-130 
-    
+    dx_resolve_faults -d Landshark -fault FAULT-130
+
     Appliance            Fault ref            Resolved
     -------------------- -------------------- ----------
     Landshark            FAULT-130            RESOLVED
@@ -67,7 +67,7 @@ Resolve fault with reference FAULT-130
 Resolve all faults
 
     dx_resolve_faults -d Landshark -fault all
-    
+
     Appliance            Fault ref            Resolved
     -------------------- -------------------- ----------
     Landshark            FAULT-128            RESOLVED
@@ -77,7 +77,7 @@ Resolve all faults
 Resolve faults for target "Employee Oracle DB" since 2015-08-01
 
     dx_resolve_faults -d Landshark -fault all -target "Employee Oracle DB" -st "2015-08-01"
-    
+
     Appliance            Fault ref            Resolved
     -------------------- -------------------- ----------
     Landshark            FAULT-125            RESOLVED

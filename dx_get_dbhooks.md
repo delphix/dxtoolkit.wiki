@@ -1,14 +1,14 @@
 # SYNOPSIS
 
     dx_get_dbhooks    [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
-                      [ -hookname hook_name ] 
+                      [ -hookname hook_name ]
                       [ -dbname dbname | -group group | -host host | -type type ]
                       [ -outdir dir]
                       [ -save ]
                       [ -exportDBHooks ]
-                      [ -format csv|json ]  
-                      [ -help|? ] 
-                      [ -debug ] 
+                      [ -format csv|json ]
+                      [ -help|? ]
+                      [ -debug ]
 
 # DESCRIPTION
 
@@ -44,18 +44,18 @@ Type (dsource|vdb)
 
 # OPTIONS
 
-- **-exportDBHooks**                                                                                                                                            
+- **-exportDBHooks**
 Export database (specified by database filters) hooks in Delphix Engine JSON format into a outdir directory
-This file(s) can by used by dx\_provision\_vdb or dx\_ctl\_dbhooks script
+This file(s) can by used by dx\_provision\_vdb
 - **-save**
 Save a hook(s) as file(s) into a directory structure started by -outdir
 Output structure is defined as follow: OUTDIR/DBNAME/HOOKTYPE/hookname
-- **-outdir**                                                                                                                                            
+- **-outdir**
 Location of exported operation templates files
-- **-format**                                                                                                                                            
+- **-format**
 Display output in csv or json format
 If not specified pretty formatting is used.
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging
@@ -65,19 +65,19 @@ Turn on debugging
 Display all hooks from datasets on Delphix Engine
 
     dx_get_dbhooks -d Landshark51
-    
+
     dbname               hook type            name                 type            command
     -------------------- -------------------- -------------------- --------------- ----------------------------------------------------------------------------------------------------
     autofs               preRollback          savestate            BASH            cp /home/save /tmp
     autotest             postRefresh          changepassword       BASH            sqlplus / as sysdba <<EOF<cr>alter user app identified by app;<cr>EOF
 
-Save hooks into file under outdir folder
+Save hooks into file under outdir folder. Hook can be loaded using dx\_ctl\_dbhooks using load action
 
-    dx_get_dbhooks.pl -d Landshark51 -save -outdir /tmp
+    dx_get_dbhooks -d Landshark51 -save -outdir /tmp
     Saving hook to file /tmp/autofs/preRollback/savestate
     Saving hook to file /tmp/autotest/postRefresh/changepassword
 
 Export hooks using Delphix Engine JSON format for other dxtoolkit scripts
 
-    dx_get_dbhooks.pl -d Landshark51 -exportDBHooks -outdir /tmp -dbname autotest
+    dx_get_dbhooks -d Landshark51 -exportDBHooks -outdir /tmp -dbname autotest
     Exporting database autotest hooks into  /tmp/autotest.dbhooks

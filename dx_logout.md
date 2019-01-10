@@ -21,7 +21,7 @@ A config file search order is as follow:
 
 # OPTIONS
 
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging

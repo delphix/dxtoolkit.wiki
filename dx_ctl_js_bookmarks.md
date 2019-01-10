@@ -3,12 +3,12 @@
     dx_ctl_js_bookmarks    [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
                             -action create | remove
                             -template_name template_name
-                            -container_name container_name 
-                            -bookmark_name bookmark_name 
+                            -container_name container_name
+                            -bookmark_name bookmark_name
                            [-bookmark_time "YYYY-MM-DD HH24:MI:SS" | first | latest ]
                            [-snapshots first | last | both | all]
                            [-source source_name]
-                           [-container_name container_name]  
+                           [-container_name container_name]
                            [-expireat timestamp ]
                            [ --help|? ] [ -debug ]
 
@@ -34,7 +34,7 @@ A config file search order is as follow:
 ## Options
 
 - **-action action\_name**
-Action name. Allowed values are : 
+Action name. Allowed values are :
 
     create - to create bookmark
 
@@ -68,15 +68,15 @@ or "YYYY-MM-DD HH24:MI:SS"
 
 # OPTIONS
 
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging
 
 # EXAMPLES
 
-Create template bookmarks for all snapshots for template "template"" and source "oracle", bookmarks name starts with prefix "pre" 
-plus time of snapshot, 
+Create template bookmarks for all snapshots for template "template"" and source "oracle", bookmarks name starts with prefix "pre"
+plus time of snapshot,
 
     dx_ctl_js_bookmarks -d Landshark5 -bookmark_name "pre" -template_name template -snapshots all -source oracle -action create
     Starting job JOB-7623 for bookmark pre-2016-10-12 12:02:31.
@@ -90,7 +90,7 @@ Create template bookmark for a first snapshot of source "oracle" taken after tem
     5 - 100
     Job JOB-7625 finished with state: COMPLETED
 
-Create template bookmark for particular time 
+Create template bookmark for particular time
 
     dx_ctl_js_bookmarks -d Landshark5 -bookmark_name "fixeddate" -template_name template -bookmark_time "2016-10-12 13:05:02" -branch_name master -action create
     Starting job JOB-7626 for bookmark fixeddate.

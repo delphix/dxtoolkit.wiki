@@ -1,6 +1,6 @@
 # SYNOPSIS
 
-    dx_ctl_dbhooks    [ -engine|d <delphix identifier> | -all ] [ -configfile file ] 
+    dx_ctl_dbhooks    [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
                       <-action delete|set|load>
                       [ -hookname hook_name ]
                       [ -hooktype configureClone|preRefresh|postRefresh|preRollback|postRollback|preSnapshot|postSnapshot|preStart|postStart|preStop|postStop ]
@@ -34,7 +34,7 @@ Hook name
 - **-hooktype**
 Hook type - configureClone,preRefresh,postRefresh,preRollback,postRollback,preSnapshot,postSnapshot,preStart,postStart,preStop,postStop
 - **-hook**
-Hook definition. 
+Hook definition.
 File name is a path to a file with a hook body on machine
 with dxtoolkit.
 Template name is an operational template name
@@ -55,12 +55,12 @@ Database Name
 Host Name
 - **-type**
 Type (dsource|vdb)
-- **-indir dir**                                                                                                                                            
+- **-indir dir**
 Location of directory with hook files
-- **-format**                                                                                                                                            
+- **-format**
 Display output in csv or json format
 If not specified pretty formatting is used.
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging
@@ -72,7 +72,6 @@ Adding a ConfigureClone hook for database autotest with hook name hook1, defined
     dx_ctl_dbhooks -d Landshark51 -action set -hook hook1,./hook1,BASH -hooktype configureclone -dbname autotest
     Waiting for all actions to complete. Parent action is ACTION-12767
     Hook added
-    
 
 Delete a ConfigureClone hook for database autotest with hook name hook1
 

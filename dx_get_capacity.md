@@ -1,12 +1,13 @@
 # SYNOPSIS
 
-    dx_get_capacity    [-engine|d <delphix identifier> | -all ] 
-                       [-group group_name | -name db_name | -host host_name | -type dsource|vdb | -dsource name ] 
-                       [-details [all]] 
+    dx_get_capacity    [-engine|d <delphix identifier> | -all ]
+                       [-group group_name | -name db_name | -host host_name | -type dsource|vdb | -dsource name ]
+                       [-details [all]]
                        [-sortby size ]
-                       [-format csv|json ] 
-                       [-unvirt] 
-                       [-help|? ] 
+                       [-format csv|json ]
+                       [-forcerefresh]
+                       [-unvirt]
+                       [-help|? ]
                        [-debug ]
 
 # DESCRIPTION
@@ -45,6 +46,8 @@ Name of dsource
 
 # OPTIONS
 
+- **-forcerefresh**
+Force refresh of capacity data (in >= 5.2 )
 - **-details \[all\]**
 Display breakdown of usage.
 If all is specified, breakdown snapshot usage into individual snapshots
@@ -53,10 +56,10 @@ Sort output by size of VDB - can't be mixed with -details flag
 By default ourput is sorted by group name and db name
 - **-unvirt**
 Display a information about unvirtualized size of object - can't be mixed with -details flag
-- **-format**                                                                                                                                            
+- **-format**
 Display output in csv or json format
 If not specified pretty formatting is used.
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging
@@ -87,7 +90,7 @@ Display a size of databases on Delphix Engine
     Landshark5                     Sources              test_src                       NO        0.00
     Landshark5                     Test                 vFiles                         NO        0.00
 
-Display a size of databases from group Analytics with details 
+Display a size of databases from group Analytics with details
 
     dx_get_capacity -d Landshark5 -details -group Analytics
 
@@ -101,7 +104,7 @@ Display a size of databases from group Analytics with details
                                                                                                       Current copy               0.02
                                                                                                       DB Logs                    0.00
                                                                                                       Snapshots total            0.00
-    Landshark5                     Analytics            test                           NO        0.01 
+    Landshark5                     Analytics            test                           NO        0.01
                                                                                                       Current copy               0.01
                                                                                                       DB Logs                    0.00
                                                                                                       Snapshots total            0.00

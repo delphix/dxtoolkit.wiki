@@ -1,15 +1,15 @@
 # SYNOPSIS
 
-    dx_get_disk_latency [ -engine|d <delphix identifier> | -all ] [ -configfile file ] 
-                        [-w <warning millisec>] 
-                        [-i time_interval] 
+    dx_get_disk_latency [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
+                        [-w <warning millisec>]
+                        [-i time_interval]
                         [-c <critical millisec>]
-                        [-opname operation] 
-                        [-read | -write] 
-                        [-raw ] 
-                        [-st "YYYY-MM-DD [HH24:MI:SS]" ] 
-                        [-et "YYYY-MM-DD [HH24:MI:SS]" ] 
-                        [ -debug ] 
+                        [-opname operation]
+                        [-read | -write]
+                        [-raw ]
+                        [-st "YYYY-MM-DD [HH24:MI:SS]" ]
+                        [-et "YYYY-MM-DD [HH24:MI:SS]" ]
+                        [ -debug ]
                         [ -help|-? ]
 
 # ARGUMENTS
@@ -45,9 +45,9 @@ Warning level in milliseconds (Integer, Default 10)
 Critical level in milliseconds (Integer, Default 50)
 - **-raw**
 Show Raw Data, instead of average
-- **-help**          
+- **-help**
 Print this screen
-- **-debug**          
+- **-debug**
 Turn on debugging
 
 # EXAMPLES
@@ -57,7 +57,7 @@ Average disk read and write latency for a last 5 minutes using 1-second sample
     dx_get_disk_latency -d DE1
     OK:DE1 disk latency milliseconds  0.29
 
-Average disk write latency for a last 5 minutes using 1-second sample 
+Average disk write latency for a last 5 minutes using 1-second sample
 
-    dx_get_disk_latency -d DE1 -opname w 
+    dx_get_disk_latency -d DE1 -opname w
     OK: DE1 disk latency milliseconds  0.25

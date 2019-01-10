@@ -1,8 +1,8 @@
 # SYNOPSIS
 
-dx\_get\_appliance \[-d &lt;delphix identifier> | -all \] 
-                 \[-format csv|json \] 
-                 \[-nohead \] 
+dx\_get\_appliance \[-d &lt;delphix identifier> | -all \]
+                 \[-format csv|json \]
+                 \[-nohead \]
                  \[-details \]
                  \[-help|? \]
 
@@ -29,8 +29,8 @@ Display vCPU and vMemory
 Display output in csv or json format
 If not specified pretty formatting is used.
 - **-nohead**
-Turn off header 
-- **-help**          
+Turn off header
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging

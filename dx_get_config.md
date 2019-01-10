@@ -1,8 +1,8 @@
 # SYNOPSIS
 
-    dx_get_config [-engine|d <delphix identifier> | -all ] 
-                  [-format csv|json]  
-                  [-help|? ] 
+    dx_get_config [-engine|d <delphix identifier> | -all ]
+                  [-format csv|json]
+                  [-help|? ]
                   [-debug ]
 
 # DESCRIPTION

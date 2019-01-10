@@ -1,10 +1,10 @@
 # SYNOPSIS
 
     dx_rewind_db  [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
-                  < -group group_name | -name db_name | -host host_name | -type dsource|vdb > 
-                  [ -timestamp timestamp] 
-                  [ -help|? ] 
-                  [ -debug ] 
+                  < -group group_name | -name db_name | -host host_name | -type dsource|vdb >
+                  [ -timestamp timestamp]
+                  [ -help|? ]
+                  [ -debug ]
                   [-parallel p]
 
 # DESCRIPTION
@@ -45,8 +45,8 @@ Dsource name
 Time stamp for export format (YYYY-MM-DD HH24:MI:SS in VBD timezone) or LATEST\_POINT or LATEST\_SNAPSHOT or bookmark name
 Default is LATEST\_SNAPSHOT
 - **-location**
-Point in time defined by SCN for Oracle and LSN for MS SQL 
-- **-help**          
+Point in time defined by SCN for Oracle and LSN for MS SQL
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging

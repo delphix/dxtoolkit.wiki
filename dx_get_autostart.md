@@ -1,13 +1,13 @@
 # SYNOPSIS
 
     dx_get_autostart [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
-                     [ -group group_name | -dbname db_name | -host host_name ]  
-                     [ -help|? ] 
+                     [ -group group_name | -dbname db_name | -host host_name ]
+                     [ -help|? ]
                      [ -debug ]
 
 # DESCRIPTION
 
-Get status of VDB auto start 
+Get status of VDB auto start
 
 # ARGUMENTS
 
@@ -26,7 +26,7 @@ Host Name
 
 # OPTIONS
 
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging
@@ -36,7 +36,7 @@ Turn on debugging
 Displaying status for all VDB's
 
     dx_get_autostart -d Landshark51
-    
+
     Appliance            Database name                  Group name                     Autostart
     -------------------- ------------------------------ ------------------------------ ----------
     Landshark51          test1                          Analytics                      yes

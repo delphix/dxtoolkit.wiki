@@ -14,16 +14,16 @@ Delphix Engine selection - if not specified a default host(s) from dxtools.conf 
 Specify Delphix Engine name from dxtools.conf file
 - **-all**
 Run script on all engines
-- **-envname name** 
+- **-envname name**
 Specify an environment name
 - **-username user**
 Specify a user
 - **-password pass**
-Specify a password 
+Specify a password
 
 # OPTIONS
 
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging

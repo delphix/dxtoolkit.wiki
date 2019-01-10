@@ -1,10 +1,10 @@
 # SYNOPSIS
 
-    dx_get_hierarchy [-engine|d <delphix identifier> | -all ] 
-                     [-group group_name | -name db_name | -host host_name | -type dsource|vdb | -instancename instname] 
+    dx_get_hierarchy [-engine|d <delphix identifier> | -all ]
+                     [-group group_name | -name db_name | -host host_name | -type dsource|vdb | -instancename instname]
                      [-parent_engine <delphix identifier>]
                      [-printhierarchy [c2p|p2c]]
-                     [-format csv|json ] 
+                     [-format csv|json ]
                      [-help|? ] [ -debug ]
 
 # DESCRIPTION
@@ -43,7 +43,7 @@ Environment name
 - **-dsource dsourcename**
 Dsource name
 - **-instancename instname**
-Instance name 
+Instance name
 
 ### Instance option
 
@@ -58,7 +58,7 @@ Instance number
 When replication between engines is configured, specify a parent engine to the engine from -d parameter.
 - **-printhierarchy**
 Display a hierarchy of databases (from VDB to dSource) or (from dSource to VDB)
-c2p represents "child to parent". 
+c2p represents "child to parent".
 p2c represents "parent to child"
 If no value is provided this "child to parent" (c2p) is used.
 - **-format**
@@ -74,8 +74,8 @@ Turn off header output
 # Output columns
 
 dS snapshot - time of dSource snapshot used to create/refresh a VDB. If there is a chain of VDB's it's a snapshot used to create first one
-Physical DB - name of physical database used to create dSource                   
-First child DB - name of first VDB in chain. 
+Physical DB - name of physical database used to create dSource
+First child DB - name of first VDB in chain.
 
 # EXAMPLES
 
@@ -91,7 +91,7 @@ Print database hierarchy on single engine
     Landshark5 racdba                         Sources         dSource                                 N/A                                 racdba                         N/A
     Landshark5 Sybase dsource                 Sources         dSource                                 N/A                                 pubs3                          N/A
 
-Print database hierarchy on replication target engine 
+Print database hierarchy on replication target engine
 
     dx_get_hierarchy -d Delphix33
 
@@ -129,7 +129,7 @@ Print database hierarchy chain starting with VDB up to dSource (c2p)
     Delphix33 : mask1clone --> mask1@delphix32-4
     Delphix33 : maskclone
     Delphix33 : Vracdb_70C --> racdb@delphix32-2
-    
+
     Print database hierarchy chain starting with dSource up to VDB (p2c)
 
     dx_get_hierarchy -d Delphix33 -parent_engine Delphix32 -printhierarchy p2c

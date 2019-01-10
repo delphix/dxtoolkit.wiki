@@ -1,10 +1,10 @@
 # SYNOPSIS
 
     dx_remove_env [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
-               -name env_name | -reference reference   
+               -name env_name | -reference reference
                [-skip]
                [-parallel no]
-               [-help|? ] 
+               [-help|? ]
                [-debug ]
 
 # DESCRIPTION
@@ -30,14 +30,14 @@ A config file search order is as follow:
 Environment Name(s). Use "," to separate names.
 - **-skip**
 Skip confirmation
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging
 
 # EXAMPLES
 
-Remove environment 
+Remove environment
 
     dx_remove_env -d Landshark51 -name LINUXSOURCE
     Going to delete environment - LINUXSOURCE

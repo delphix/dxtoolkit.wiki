@@ -1,14 +1,14 @@
 # SYNOPSIS
 
-    dx_get_db_env    [-engine|d <delphix identifier> | -all ] 
-                     [-group group_name | -name db_name | -host host_name | -type dsource|vdb | -instancename instname] 
+    dx_get_db_env    [-engine|d <delphix identifier> | -all ]
+                     [-group group_name | -name db_name | -host host_name | -type dsource|vdb | -instancename instname | -olderthan date]
                      [-save]
                      [-masking]
-                     [-parentlast l|p] 
+                     [-parentlast l|p]
                      [-config]
-                     [-backup path] 
-                     [-hostenv h|e] 
-                     [-format csv|json ] 
+                     [-backup path]
+                     [-hostenv h|e]
+                     [-format csv|json ]
                      [-help|? ] [ -debug ]
 
 # DESCRIPTION
@@ -47,7 +47,7 @@ Environment name
 - **-dsource dsourcename**
 Dsource name
 - **-instancename instname**
-Instance name 
+Instance name
 
 ### Instance option
 
@@ -90,11 +90,11 @@ Turn off header output
 Columns description
 
 - **Appliance** - Delphix Engine name from dxtools.conf file
-- **Hostname** - Delphix environment hostname or IP address 
+- **Hostname** - Delphix environment hostname or IP address
 - **Env. name** - Delphix environment name
 - **Database** - Database name ( dSource or VDB )
-- **Group** - Group name 
-- **Type** - Database type
+- **Group** - Group name
+- **Type** - Database type: dSource | VDB | CDB (Oracle Container) | vCDB ( Oracle Virtual Container )
 - **SourceDB** - Parent name for VDB
 - **Parent snapshot** - Parent snapshot time for VDB
 - **Last snapshot** - Last snapshot time for VDB or dSource
@@ -117,7 +117,7 @@ List all databases known to Delphix Engine
     Landshark5 linuxsource          Oracle dsource                 Sources         dSource                                 N/A                                 0.64       RUNNING    enabled      orcl
     Landshark5 linuxsource          Sybase dsource                 Sources         dSource                                 N/A                                 0.00       RUNNING    enabled      N/A
 
-List databases from group "Analytics" and display last snapshot time 
+List databases from group "Analytics" and display last snapshot time
 
     dx_get_db_env -d Landshark51 -group Analytics -parentlast l
 
@@ -156,15 +156,13 @@ List databases from group "Analytics" with configuration
     Landshark5 LINUXTARGET          autotest                       Analytics       VDB      Oracle dsource                 /u01/app/oracle/11.2.0.4/db1        oracle     11.2.0.4.0 -redoGroup 3,-redoSize 100,-archivelog=yes,-mntpoint "/mnt/provision",-instname autotest,-uniqname a
     Landshark5 LINUXTARGET          testsybase                     Analytics       VDB      Sybase dsource                 LINUXTARGET                         sybase     15.7 SP101
 
-Generate backup of databases metadata from group "Analytics" into directory /tmp 
+Generate backup of databases metadata from group "Analytics" into directory /tmp
 
     dx_get_db_env -d Landshark51 -group "Analytics" -backup /tmp
     Exporting database autotest hooks into  /tmp/autotest.dbhooks
     Exporting database testsybase hooks into  /tmp/testsybase.dbhooks
     Backup exported into /tmp/backup_metadata_dsource.txt
     Backup exported into /tmp/backup_metadata_vdb.txt
-    
-    
 
 List masking status and jobs
 
@@ -176,5 +174,3 @@ List masking status and jobs
     Delphix32  CLUSTER              racdb                          Sources         dSource                                 NO
     Delphix32  10.0.0.152           test1                          Sources         dSource                                 NO
     Delphix32  10.0.0.152           maskvdb                        Test            VDB      test1                          YES        SCOTT_JOB
-
-    

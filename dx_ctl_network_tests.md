@@ -1,12 +1,12 @@
 # SYNOPSIS
 
-    dx_ctl_network_tests    [-engine|d <delphix identifier> | -all ] 
+    dx_ctl_network_tests    [-engine|d <delphix identifier> | -all ]
                             -type latency|throughput|dsp
-                            [-remoteaddr env_ip|all|env_ip1,env_ip2 ] 
-                            [-size bytes]  
+                            [-remoteaddr env_ip|all|env_ip1,env_ip2 ]
+                            [-size bytes]
                             [-duration sec]
                             [-direction both|transmit|receive]
-                            [-numconn no_of_connections]  
+                            [-numconn no_of_connections]
                             [-help|? ] [ -debug ]
 
 # DESCRIPTION

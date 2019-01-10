@@ -1,18 +1,19 @@
 # SYNOPSIS
 
     dx_get_snapshots    [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
-                        [ -group group_name | -name db_name | -host host_name | -type dsource|vdb | -dsource name ] 
-                        [ -timeloc t|l] 
+                        [ -group group_name | -name db_name | -host host_name | -type dsource|vdb | -dsource name ]
+                        [ -timeloc t|l]
                         [ -startDate startDate]
                         [ -endDate endDate]
                         [ -snapshotname snapshotname]
-                        [ -format csv|json ]  
+                        [ -format csv|json ]
+                        [ -notime ]
                         [ -help|? ] [ -debug ]
-                        
+
     dx_get_snapshots    [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
                         -size [ asc | desc ]
-                        [ -group group_name | -name db_name | -host host_name | -type dsource|vdb | -dsource name ] 
-                        [ -format csv|json ]  
+                        [ -group group_name | -name db_name | -host host_name | -type dsource|vdb | -dsource name ]
+                        [ -format csv|json ]
                         [ -help|? ] [ -debug ]
 
 # DESCRIPTION
@@ -47,7 +48,7 @@ Host Name
 - **-type**
 Type (dsource|vdb)
 - **-dsource name**
-Name of dSource 
+Name of dSource
 - **-startDate startDate**
 Display snapshot created after startDate
 - **-endDate endDate**
@@ -62,16 +63,18 @@ Display snapshot size with depended objects list.
 To sort by size add asc or desc to -size option.
 Depended objects are displayed in the following format
 groupname/vdbname/timeflow status
+- **-notime**
+Don't check start and end time to all snapshots. Useful to check if there was snapshot done but we are not interested in provisioning times
 - **-timeloc t|l**
 Display snapshot range using a time stamps or location (ex. SCN)
 - **-timeflow a|c**
 Display current fimeflow - c (default value), or display all timeflows
 - **-details**
 Display more details about snapshot - version and retention time in days
-- **-format**                                                                                                                                            
+- **-format**
 Display output in csv or json format
 If not specified pretty formatting is used.
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging
@@ -114,9 +117,8 @@ List all snapshots for database VDBA
     de01loca                       DB                   VDBA                           @2016-11-27T23:30:20.903Z      2016-11-28 00:30:24 CET   2016-11-28 00:30:28 CET
     de01loca                       DB                   VDBA                           @2016-11-28T23:30:17.095Z      2016-11-29 00:30:22 CET   2016-11-29 00:30:31 CET
     de01loca                       DB                   VDBA                           @2016-11-29T23:30:15.738Z      2016-11-30 00:30:25 CET   2016-11-30 17:03:23 CET
-    
 
-List all snapshots for database VDBR from all timeflows with details 
+List all snapshots for database VDBR from all timeflows with details
 
     dx_get_snapshots -d de01loca -name VDBR -details -timeflow a
 
@@ -133,7 +135,7 @@ List all snapshots for database VDBR from all timeflows with details
     de01loca             DB                   VDBR                 @2016-11-30T08:30:01.636Z      2016-11-30 03:30:02 EST   2016-11-30 08:42:24 EST   2016-11-30 03:30:01 EST   current    Policy   11.2
     de01loca             DB                   VDBR                 @2016-11-30T13:42:23.915Z      2016-11-30 08:42:24 EST   2016-11-30 11:14:55 EST   2016-11-30 08:42:23 EST   current    Policy   12.1
 
-List size of all snapshots in descending order 
+List size of all snapshots in descending order
 
     dx_get_snapshots -d dc -size desc
 
@@ -156,4 +158,3 @@ List size of all snapshots in descending order
     dc                             Sources              cdbkate                        @2017-10-10T13:46:32.118Z      2017-10-10 06:46:32 PDT           0.00000                     group1/vcdb/current tf
     dc                             Sources              marina                         @2017-10-10T12:05:21.936Z      2017-10-10 05:05:21 PDT           0.00000                     group1/test/current tf
     dc                             Sources              PDBKATE                        @2017-10-10T13:47:21.166Z      2017-10-10 06:47:21 PDT           0.00000                     group1/vpdb/current tf
-    

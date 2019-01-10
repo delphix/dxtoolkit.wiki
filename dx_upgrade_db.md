@@ -1,9 +1,9 @@
 # SYNOPSIS
 
-    dx_upgrade_db  [ -engine|d <delphix identifier> | -all ] [ -configfile file ] 
+    dx_upgrade_db  [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
                    < -envinst OracleHome/MSSQLinstance >
                    < -group group_name | -name db_name | -host host_name | -type dsource|vdb | -envname name >
-                   [ -help] 
+                   [ -help]
                    [ -debug]
 
 # DESCRIPTION
@@ -42,7 +42,7 @@ Environment name
 
 # OPTIONS
 
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging
@@ -66,4 +66,4 @@ Upgrade of MS SQL ( including enabling and disabling VDB)
     Enabling database autotest.
     Starting job JOB-831 for database autotest.
     0 - 25 - 75 - 100
-    Job JOB-831 finised with state: COMPLETED 
+    Job JOB-831 finised with state: COMPLETED

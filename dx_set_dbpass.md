@@ -25,13 +25,13 @@ Type (dsource|vdb)
 - **-username user**
 Specify a user
 - **-password pass**
-Specify a password 
+Specify a password
 
 # OPTIONS
 
-- **-force**          
+- **-force**
 Skip credential validation. Credentials are verified by update API for all Oracle objects
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging
@@ -43,7 +43,7 @@ Setting new password
     dx_set_dbpass -d Landshark5 -dbname "Oracle dsource" -username delphixdb -password newpass
     Password has been set.
 
-Trying to set a wrong password 
+Trying to set a wrong password
 
     dx_set_dbpass -d Landshark5 -dbname "Oracle dsource" -username delphixdb -password fake
     Password check failed.

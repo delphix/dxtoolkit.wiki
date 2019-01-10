@@ -1,9 +1,9 @@
 # SYNOPSIS
 
     dx_get_network_tests    [ -engine|d <delphix identifier> | -all ] [ -configfile file ]-type latency|throughput
-                            [ -remoteaddr env_ip ] 
-                            [ -last]  
-                            [ -format csv|json ]  
+                            [ -remoteaddr env_ip ]
+                            [ -last]
+                            [ -format csv|json ]
                             [ -help|? ] [ -debug ]
 
 # DESCRIPTION
@@ -46,7 +46,7 @@ Turn on debugging
 Display a latency test results for all targets
 
     dx_get_network_tests -d Landshark -type latency
-    
+
     engine               name                                remote host     VDB found  state           average    minimum    maximum    stddev     count      size       loss
     -------------------- ----------------------------------- --------------- ---------- --------------- ---------- ---------- ---------- ---------- ---------- ---------- ----------
     Landshark            192.168.166.11-2016-11-11T14:42:55. 192.168.166.11  NO         COMPLETED       424        288        549        51         60         8192       0
@@ -87,7 +87,7 @@ Display a throughput tests results for all hosts
 Display a last throughput test results for all hosts
 
     dx_get_network_tests -d DE001 -type throughput -remoteaddr all -last
-    
+
     engine               name                                remote host     VDB found  state           direction       no of conn throughput block size
     -------------------- ----------------------------------- --------------- ---------- --------------- --------------- ---------- ---------- ----------
     DE001                192.168.166.24-2016-11-07T14:42:40. 192.168.166.24  YES        COMPLETED       TRANSMIT        1             9391.31 131072

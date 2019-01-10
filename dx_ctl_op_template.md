@@ -1,7 +1,7 @@
 # SYNOPSIS
 
-    dx_ctl_op_template    [ -engine|d <delphix identifier> | -all ] [ -configfile file ] 
-                          [ -name operation_template_name ] 
+    dx_ctl_op_template    [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
+                          [ -name operation_template_name ]
                           [ -importHook ]
                           [ -updateHook ]
                           [ -importHookScript filename ]
@@ -34,20 +34,20 @@ Operation Template name
 
 # OPTIONS
 
-- **-importHook**                                                                                                                                            
+- **-importHook**
 Import operation template from file or directory
-- **-updateHook**                                                                                                                                            
+- **-updateHook**
 Update operation template from file or directory
-- **-importHookScript filename**   
-Import script body from filename into operation template 
-- **-filename name**                                                                                                                                            
+- **-importHookScript filename**
+Import script body from filename into operation template
+- **-filename name**
 Location of file with operation template
-- **-indir dir**                                                                                                                                            
+- **-indir dir**
 Location of directory with operation templates files
-- **-format**                                                                                                                                            
+- **-format**
 Display output in csv or json format
 If not specified pretty formatting is used.
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging
@@ -57,12 +57,11 @@ Turn on debugging
 Import operation templates from directory where they were exported by dx\_get\_hooks
 
     dx_ctl_op_template -d Landshark5 -importHook -indir /tmp/a
-    Importing operation template from file /tmp/a/after.opertemp. 
+    Importing operation template from file /tmp/a/after.opertemp.
     Import completed Operation template test1 from file /tmp/a/test1.opertemp already exist.
-    
 
 Update an operation template test1 with a new script
 
     dx_ctl_op_template -d Landshark5 -name test1 -importHookScript /tmp/test_new.sh
-    Updating operation template test1 command from file /tmp/test_new.sh. 
+    Updating operation template test1 command from file /tmp/test_new.sh.
     Update completed

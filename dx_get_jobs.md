@@ -1,17 +1,17 @@
 # SYNOPSIS
 
     dx_get_jobs    [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
-                   [-jobref ref] 
-                   [-st timestamp] 
-                   [-et timestamp] 
+                   [-jobref ref]
+                   [-st timestamp]
+                   [-et timestamp]
                    [-dbname name]
                    [-group group]
                    [-host hostname]
                    [-type VDB|dSource]
                    [-dSource name]
-                   [-state state] 
+                   [-state state]
                    [-errDetails]
-                   [-format csv|json ]  
+                   [-format csv|json ]
                    [-outdir path]
                    [-help|? ] [ -debug ]
 
@@ -48,7 +48,7 @@ Job reference
 - **-st timestamp**
 Start time for faults list - default value is 7 days
 - **-et timestamp**
-End time for faults list 
+End time for faults list
 - **-group group**
 Database group Name
 - **-dbname name**
@@ -61,13 +61,13 @@ Type (dsource|vdb)
 Name of dSource
 - **-errDetails**
 Display an error details for a failed jobs
-- **-format**                                                                                                                                            
+- **-format**
 Display output in csv or json format
 If not specified pretty formatting is used.
-- **-outdir path**                                                                                                                                            
+- **-outdir path**
 Write output into a directory specified by path.
 Files names will include a timestamp and type name
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging

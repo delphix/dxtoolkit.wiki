@@ -1,11 +1,10 @@
 # SYNOPSIS
 
     dx_get_maskingjob  [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
-                       [ -name maskingjob_name ] 
-                       [ -format csv|json ]  
-                       [ -help|? ] 
-                       [ -debug ] 
-                       
+                       [ -name maskingjob_name ]
+                       [ -format csv|json ]
+                       [ -help|? ]
+                       [ -debug ]
 
 # DESCRIPTION
 
@@ -33,10 +32,10 @@ Masking job name
 
 # OPTIONS
 
-- **-format**                                                                                                                                            
+- **-format**
 Display output in csv or json format
 If not specified pretty formatting is used.
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging

@@ -21,7 +21,7 @@ A config file search order is as follow:
 - DXTOOLKIT\_CONF variable
 - dxtools.conf from dxtoolkit location
 - **-policy type**
-Choose policy type to display - RETENTION | SNAPSYNC | SNAPSHOT  | REFRESH 
+Choose policy type to display - RETENTION | SNAPSYNC | SNAPSHOT  | REFRESH
 
 ## Filters
 
@@ -42,17 +42,17 @@ Environment name
 
 # OPTIONS
 
-- **-export**                                                                                                                                            
+- **-export**
 Export all polices or policy selected by policyname
-- **-outdir dir**                                                                                                                                            
+- **-outdir dir**
 Direcotry where policies will be exported
-- **-mapping filename**                                                                                                                                            
+- **-mapping filename**
 Export mapping between policies and database / groups into filename.
 Use a database filters like name, group, etc to limit mapping export to the particular objects
-- **-format**                                                                                                                                            
+- **-format**
 Display output in csv or json format
 If not specified pretty formatting is used.
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging
@@ -75,7 +75,7 @@ Display a retention policy
     DE001                                Vvas_DA3                       * Default Retention            Logs 1 day(s), snapshots 1 week(s)
     DE001                                installs                       * Default Retention            Logs 1 day(s), snapshots 1 week(s)
 
-Export polices and mapping into files 
+Export polices and mapping into files
 
     dx_get_policy -d Landshark -export -outdir /tmp/policy -mapping /tmp/policy/mapping.Landshark
     Exporting policy into file /tmp/policy/Default Retention.policy
