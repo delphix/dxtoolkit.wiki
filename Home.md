@@ -110,8 +110,31 @@ Dxtoolkit commands can be dived into three different groups. First group contain
 adding a dSource, provisioning a VDB, refreshing a VDB, etc. Second group contains scripts to create and control a Self Service objects from a command line. The last group is a set of commands working on the engine level. This group contains scripts to create or delete users, gather performance statistics, etc.
 
 Dataset commands:
-* [_dx_get_db_env_](https://github.com/delphix/dxtoolkit/wiki/dx_get_db_env) - allows to list dSources and VDB's from engine(s) using filters
-* [_dx_ctl_dsource_](https://github.com/delphix/dxtoolkit/wiki/dx_ctl_dsource) - allows to control dSource operations
-* [_dx_provision_vdb_](https://github.com/delphix/dxtoolkit/wiki/dx_provision_vdb) - allows to provision a new VDB
+* [_dx_get_db_env_](https://github.com/delphix/dxtoolkit/wiki/dx_get_db_env) - to list dSources and VDB's from engine(s) using filters
+* [_dx_ctl_dsource_](https://github.com/delphix/dxtoolkit/wiki/dx_ctl_dsource) - to control dSource operations
+* [_dx_get_dsourcesize_](https://github.com/delphix/dxtoolkit/wiki/dx_get_dsourcesize) - list a size of dSources without Delphix compression ( can be used for ingestion model license check )
+* [_dx_provision_vdb_](https://github.com/delphix/dxtoolkit/wiki/dx_provision_vdb) - to provision a new VDB
+* [_dx_refrsh_db_](https://github.com/delphix/dxtoolkit/wiki/dx_refresh_db) - to refresh a VDB using snapshot or point in time
+* [_dx_rewind_db_](https://github.com/delphix/dxtoolkit/wiki/dx_rewind_db) - to rewind a VDB using snapshot or point in time
+* [_dx_get_hierarchy_](https://github.com/delphix/dxtoolkit/wiki/dx_get_hierarchy) - to list hierarchy dependency between VDB's and dSource on single engine or between primary and replica engines 
+* [_dx_get_dbhooks_](https://github.com/delphix/dxtoolkit/wiki/dx_get_dbhooks) - to list or save hooks from dSource or VDB
+* [_dx_ctl_dbhooks_](https://github.com/delphix/dxtoolkit/wiki/dx_ctl_dbhooks) - to create or change hooks on dSource or VDB
+
+
+Self service commands:
+* [_dx_get_js_bookmarks_](https://github.com/delphix/dxtoolkit/wiki/dx_get_js_bookmarks) - to list a list of Self Service bookmarks
+* [_dx_ctl_js_bookmarks_](https://github.com/delphix/dxtoolkit/wiki/dx_ctl_js_bookmarks) - to add or remove Self Service bookmarks
+* [_dx_get_js_snapshots_](https://github.com/delphix/dxtoolkit/wiki/dx_get_js_snapshots) - to list space consumed by Self Service bookmarks and operations like restore/branch/refresh
+* [_dx_get_js_containers_](https://github.com/delphix/dxtoolkit/wiki/dx_get_js_containers) - to list Self Service containers
+* [_dx_ctl_js_containers_](https://github.com/delphix/dxtoolkit/wiki/dx_get_js_containers) - to create, remove, refresh or recover Self Service containers
+
+
+Engine commands:
+* [_dx_get_analytics_](https://github.com/delphix/dxtoolkit/wiki/dx_get_analytics) - to export an analytis from Delphix Engine into csv file
+* [_dx_ctl_analytics_](https://github.com/delphix/dxtoolkit/wiki/dx_ctl_analytics) - to restart analytics collectors and create collector for NFS per IP
+* [_dx_get_jobs_](https://github.com/delphix/dxtoolkit/wiki/dx_get_jobs) - to list jobs from engine
+* [_dx_get_replication_](https://github.com/delphix/dxtoolkit/wiki/dx_get_replication) - to list replication specification from engine
+
+
 
 A full list of DxToolkit command can be found [here](https://github.com/delphix/dxtoolkit/wiki/dxtoolkit_list)
