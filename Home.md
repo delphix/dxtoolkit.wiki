@@ -1,7 +1,50 @@
 ## Overview
-DxToolkit is a set of scripts, which are delivered by Delphix professional services team. DxToolkit scripts look and feel like UNIX executables, following the typical conventions of using flags for arguments. DxToolkit is written in Perl, but no knowledge of Perl is required unless you want to extend it. In fact, no programming experience whatsoever is required to use the DxToolkit.
+DxToolkit is a set of scripts, which are delivered by the Delphix professional services team. DxToolkit scripts look and feel like UNIX executables, following the typical conventions of using flags for arguments. DxToolkit is written in Perl, but no knowledge of Perl is required unless you want to extend it. In fact, no programming experience whatsoever is required to use the DxToolkit.
 
 ## Working with DxToolkit
+
+[Installation](###Instalation)
+[Configuration](###Configuration)
+
+### Installation
+
+Dxtoolkit is provided as an archive package of precompiled scripts or as a source code.
+
+#### Compiled version
+
+**Prerequisites**
+* OpenSSL 1.0 library is required for Solaris Sparc, Solaris x64, Red Hat 6 and Red Hat 7
+* OpenSSL 0.98 library is required for Red Hat 5
+
+If you don't have required version of OpenSSL library download a version with -openssl- in name, where
+those libraries are embedded. All Windows version include OpenSSL library.
+
+Archive packages for most popular operating systems can be downloaded from a [releases  page](https://github.com/delphix/dxtoolkit/releases).
+
+#### Source version
+
+**Prerequisites**
+
+Perl version 5.16 or higher
+
+**Required packages**
+- JSON
+- Date::Manip
+- DateTime::Event::Cron::Quartz
+- DateTime::Format::DateParse
+- Crypt::CBC
+- Crypt::Blowfish
+- Text::CSV
+- Try::Tiny
+- LWP::UserAgent
+- Net::SSLeay
+- IO::Socket::SSL
+- LWP::Protocol::https
+- Term::ReadKey
+- Log::Syslog::Fast
+
+Source code can be downloaded from a main page of [dxtoolkit](https://github.com/delphix/dxtoolkit)
+
 ### Configuration
 DxToolkit reads the configuration file in JSON format.
 By default it's looking for _dxtools.conf_ file in location of dxtoolkit script.
@@ -48,7 +91,7 @@ Example
     		"hostname" : "Delphix32",
     		"ip_address" : "192.168.1.32",
     		"username" : "delphix_admin",
-    		"password" : "818bd243bee573105b258c36489f351b806ee890eeba928ddb4d704f6e797bb6c1ac057e84c851f2,
+    		"password" : "818bd243bee573105b258c36489f351b806ee111eeba928ddb4d704f6e797bb6c1ac057e84c851f2",
     		"port" : "80",
     		"default" : "true",
     		"encrypted" : "true"
@@ -116,7 +159,7 @@ Dataset commands:
 * [_dx_provision_vdb_](https://github.com/delphix/dxtoolkit/wiki/dx_provision_vdb) - to provision a new VDB
 * [_dx_refrsh_db_](https://github.com/delphix/dxtoolkit/wiki/dx_refresh_db) - to refresh a VDB using snapshot or point in time
 * [_dx_rewind_db_](https://github.com/delphix/dxtoolkit/wiki/dx_rewind_db) - to rewind a VDB using snapshot or point in time
-* [_dx_get_hierarchy_](https://github.com/delphix/dxtoolkit/wiki/dx_get_hierarchy) - to list hierarchy dependency between VDB's and dSource on single engine or between primary and replica engines 
+* [_dx_get_hierarchy_](https://github.com/delphix/dxtoolkit/wiki/dx_get_hierarchy) - to list hierarchy dependency between VDB's and dSource on single engine or between primary and replica engines
 * [_dx_get_dbhooks_](https://github.com/delphix/dxtoolkit/wiki/dx_get_dbhooks) - to list or save hooks from dSource or VDB
 * [_dx_ctl_dbhooks_](https://github.com/delphix/dxtoolkit/wiki/dx_ctl_dbhooks) - to create or change hooks on dSource or VDB
 
