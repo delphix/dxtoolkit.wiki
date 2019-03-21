@@ -6,6 +6,7 @@
                             -container_name container_name
                             -bookmark_name bookmark_name
                            [-bookmark_time "YYYY-MM-DD HH24:MI:SS" | first | latest ]
+                           [-bookmark_branchname bookmark_branch_name]
                            [-snapshots first | last | both | all]
                            [-source source_name]
                            [-container_name container_name]
@@ -54,6 +55,16 @@ Set bookmark time. Allowed values:
     \- first - use a branch creation time for bookmark (for template or container)
 
     \- latest - use latest possible time from container or template (now)
+
+- **-bookmark\_branchname bookmark\_branch\_name**
+If bookmark name is used and bookmark name is not unique, this option allows to specify a branch name
+which will unequally identify bookmark.
+
+    Full name format for template bookmarks is:
+    templatename/master
+
+    Full name format for container bookmarks is:
+    templatename/containername/branchname
 
 - **-source source\_name**
 Set source name used for snapshot based bookmark creation

@@ -1,14 +1,19 @@
 # SYNOPSIS
 
-    dx_create_env [ -engine|d <delphix identifier> | -all ] [ -configfile file ] -envname environmentname -envtype unix | windows -host hostname
-                      -toolkitdir toolkit_directory | -proxy proxy
-                      -username user_name -authtype password | systemkey [ -password password ]
-                      [-clustername name]
-                      [-clusterloc loc]
-                      [-sshport port]
-                      [-asedbuser user]
-                      [-asedbpass password]
-                      [ -version ] [ -help ] [ -debug ]
+     dx_create_env [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
+                   -envname environmentname
+                   -envtype unix | windows | rac | wincluster
+                   -host hostname
+                   -toolkitdir toolkit_directory | -proxy proxy
+                   -username user_name -authtype password | systemkey [ -password password ]
+                   [-clustername name]
+                   [-clusterloc loc]
+                   [-port port]
+                   [-asedbuser user]
+                   [-asedbpass password]
+                   [-version ]
+                   [-help ]
+                   [-debug ]
 
 # DESCRIPTION
 
@@ -30,15 +35,22 @@ A config file search order is as follow:
 - dxtools.conf from dxtoolkit location
 - **-envname environmentname**
 Environment name
-- **-envtype type**
-Environment type - windows or unix
+- **-envtype unix|rac|windows|wincluster**
+Environment types:
+
+        - unix - for Unix/Linux
+        - rac - for Oracle RAC
+        - windows - for Windows
+        - wincluster - for Windows Clusters
+
 - **-host hostname**
-Host name / IP of server being added to Delphix Engine
+Host name / IP of server being added to Delphix Engine.
+Cluster IP for windows clusters
 - **-toolkitdir toolkit\_directory**
 Location for toolkit directory for Unix/Linux
 or location of Delphix Connector directory for Windows
 - **-proxy proxy**
-Proxy server used to access dSource
+Connector host used for dSource or windows cluster
 - **-username user\_name**
 Server user name
 - **-authtype password | systemkey**
@@ -49,8 +61,9 @@ If password is specified as authtype - a user password has to be specified
 Cluser name (CRS name for RAC)
 - **-clusterloc loc**
 Cluser location (CRS home for RAC)
-- **-sshport port**
-SSH port
+- **-port port**
+SSH port for Unix based environments or connector port for Windows ones
+Default is 22 for Unix and 9100 for Windows environments
 - **-asedbuser user**
 ASE DB user for source detection
 - **-asedbpass password**

@@ -2,6 +2,7 @@
 
     dx_get_db_env    [-engine|d <delphix identifier> | -all ]
                      [-group group_name | -name db_name | -host host_name | -type dsource|vdb | -instancename instname | -olderthan date]
+                     [-rdbms oracle|sybase|db2|mssql|vFiles ]
                      [-save]
                      [-masking]
                      [-parentlast l|p]
@@ -48,6 +49,8 @@ Environment name
 Dsource name
 - **-instancename instname**
 Instance name
+- **-rdbms oracle|sybase|db2|mssql|vFiles**
+Filter by RDBMS type - this filter is implemented only in dx\_get\_db\_env
 
 ### Instance option
 

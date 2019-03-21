@@ -50,7 +50,10 @@ A config file search order is as follow:
 - **-type**
 Type (oracle|sybase|mssql|db2|vfiles)
 - **-action**
-Action - create, attach, detach
+Action - create, attach, detach, update
+
+    Update action can change a backup path and validated sync mode for MS SQL and Sybase dsources
+
 - **-group**
 Source Group Name
 - **-sourcename**
@@ -74,7 +77,8 @@ Staging database environment
 - **-stage\_os\_user staging\_osuser**
 Staging database os user
 - **-backup\_dir backup\_dir**
-Backup location
+Backup location. From Delphix 5.2.3 multiple backup locations with comma separation can be specified
+for MS SQL dSource.
 - **-logsync yes/no**
 Enable or no LogSync for dSource. Default LogSync is disabled.
 - **-dumppwd password**
@@ -82,8 +86,14 @@ Password for backup used to create dsource
 - **-mountbase mountpoint**
 For Sybase only - mount point for staging server
 - **-validatedsync mode**
-Set validated sync mode for MS SQL. Allowed values
-TRANSACTION\_LOG, FULL, FULL\_OR\_DIFFERENTIAL
+Set validated sync mode.
+
+    Allowed values for MS SQL:
+    TRANSACTION\_LOG, FULL, FULL\_OR\_DIFFERENTIAL, NONE
+
+    Allowed values for Sybase:
+    NONE, ENABLED
+
 - **-delphixmanaged yes/no**
 Use Delphix Manage backup mode for MS SQL
 - **-cdbcont container**
@@ -183,3 +193,15 @@ Adding a DB2 dSource with HADR
                           -hadr "hadrPrimarySVC:50001,hadrPrimaryHostname:marcindb2src.dcenter,hadrStandbySVC:50011,hadrTargetList:marcindb2src.dcenter:50001"
     Waiting for all actions to complete. Parent action is ACTION-1879
     Action completed with success
+
+Updating a backup path and validated sync mode for Sybase
+
+    dx_ctl_dsource -d Landshark5 -action update -validatedsync ENABLED -backup_dir "/u02/sybase_back" -dsourcename pubs3
+    Waiting for all actions to complete. Parent action is ACTION-20194
+    Action completed with success
+
+    Updating a backup path and validated sync mode for MS SQL
+
+     dx_ctl_dsource -d Landshark5 -action update -validatedsync FULL -backup_dir "\\\\172.16.180.10\\loc1,\\\\172.16.180.10\\loc2" -dsourcename AdventureWorks2012
+     Waiting for all actions to complete. Parent action is ACTION-20190
+     Action completed with success

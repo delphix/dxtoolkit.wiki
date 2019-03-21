@@ -17,6 +17,8 @@
                      [-uniqname db_unique_name]
                      [-mntpoint mount_point ]
                      [-cdb container_name]
+                     [-cdbuser username]
+                     [-cdbpass password]
                      [-noopen]
                      [-truncateLogOnCheckpoint]
                      [-archivelog yes/no]
@@ -120,6 +122,10 @@ Target VDB db\_unique\_name (for Oracle)
 Set a mount point for VDB (for Oracle and Sybase)
 - **-cdb container\_name**
 Set a target container database for vPDB
+- **-cdbuser username**
+User to discover CDB container in Delphix - it should be c## user
+- **-cdbpass pass**
+Password for cdbuser to discover CDB container 
 - **-vcdbname name**
 Set a virtual CDB name for vPDB
 - **-vcdbdbname name**

@@ -16,10 +16,12 @@ dx\_encrypt -plainconfig dxtools.conf.plain -encryptedconfig dxtools.conf
 Non encrypted config file
 - **-encryptedconfig|e file**
 Encrypted config file
+- **-shared**
+Encryption is done without hostname - config file can be shared between different hosts
 
 # OPTIONS
 
-- **-help**          
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging
@@ -28,23 +30,24 @@ Turn on debugging
 
 Encrypt password in dxtools.conf.plain file and generate encrypted file dxtools.conf.enc
 
-    $ cat dxtools.conf.plain 
+    $ cat dxtools.conf.plain
       {
          "data" : [ {
-                     "protocol" : "http", 
-                                                                           "hostname" : "Landshark2", 
+                     "protocol" : "http",
+                                                                           "hostname" : "Landshark2",
                      "default" : "true",
                      "port" : "80",
-                     "username" : "delphix_admin", 
-                     "encrypted" : "true", 
+                     "username" : "delphix_admin",
+                     "encrypted" : "true",
                      "password" : "password",
                      "ip_address" : "delphix02"
          } ]
       }
-            
-    dx_encrypt -plainconfig dxtools.conf.plain -encryptedconfig dxtools.conf.enc New config file dxtools.conf.enc created.
 
-    $ cat dxtools.conf 
+    dx_encrypt -plainconfig dxtools.conf.plain -encryptedconfig dxtools.conf.enc
+    New config file dxtools.conf.enc created.
+
+    $ cat dxtools.conf
       {
          "data" : [ {
                      "protocol" : "http",
@@ -53,8 +56,13 @@ Encrypt password in dxtools.conf.plain file and generate encrypted file dxtools.
                      "port" : "80",
                      "username" : "delphix_admin",
                      "encrypted" : "true",
-                     "password" : "#dde3243453531432f015dwadw301fe7aba75", 
+                     "password" : "818bd243bee573105b258c36489f351b806ee890eeba928ddb4d704f6e797bb6c1ac057e84c851f2",
                      "ip_address" : "delphix02"
          }]
       }
-            
+
+
+    Encrypt password in dxtools.conf.plain file and generate encrypted file dxtools.conf.enc for shared config file
+
+    dx_encrypt -plainconfig dxtools.conf.plain -encryptedconfig dxtools.conf -shared
+    New config file dxtools.conf created.

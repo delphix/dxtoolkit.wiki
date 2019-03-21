@@ -2,7 +2,10 @@
 
     dx_ctl_users    [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
                     [-action import] <-file filename | -profile filename >
-                    -action lock|unlock|password -username name [-password password]
+                    -action lock|unlock|password|timeout
+                    -username name|all
+                    [-password password]
+                    [-timeout timeout]
                     [-help|?]
                     [-debug]
 
@@ -35,15 +38,19 @@ Actions:
         - lock - disable (lock) user account
         - unlock - enable (unlock) user account
         - password - change user password
+        - timeout - change user timeout
 
-- **-username user**
-Username for action
+- **-username user|all**
+Username for particular action.
+If word 'all' is specified action will run for all users from same domain as username defined in configuration file
 - **-password pass**
 New password for user. If not specified prompt will be displayed.
+- **-timeout time**
+Update a timeout for an user. Timeout is set in minutes
 - **-file filename**
 CSV file name with user definition and actions. Field list as follow:
 
-    command, username, firstname, lastname, email, workphone, homephone, mobilephone, authtype, principal, password, is\_admin
+    command, username, firstname, lastname, email, workphone, homephone, mobilephone, authtype, principal, password, admin\_priv, js\_user, timeout
 
     Allowed command values:
 
@@ -52,6 +59,17 @@ CSV file name with user definition and actions. Field list as follow:
         U - update user
         L - lock user
         E - enable user
+
+    Allowed admin\_priv values:
+
+        Y - Delphix admin user
+        N - Standard User
+        S - Sysadmin user
+
+    Allowed js\_user values:
+
+        Y - Self service (Jet Stream) user
+        N - Standard User
 
 - **-profile filename**
 CSV file name with user profile definition. It can be generated using dx\_get\_users profile option.
@@ -134,8 +152,30 @@ Example csv profile file:
      dx_ctl_users -d Landshark5 -action unlock -username testuser
      User testuser unlocked(enabled).
 
-     Change user password
+Change user password
 
-     dx_ctl_users -d Landshark5 -action password -username testuser
-     Password:
-     User testuser updated. Password for user testuser updated.
+    dx_ctl_users -d Landshark5 -action password -username testuser
+    Password:
+    User testuser updated. Password for user testuser updated.
+
+Setting timeout for all users
+
+    dx_ctl_users -d Landshark5 -action timeout -username all -timeout 30
+    User delphix_admin updated.
+    User dev updated.
+    User user updated.
+    User testuser updated.
+    User js updated.
+
+Force delete example - JS user own container
+
+    dx_ctl_users -d Landshark5 -file /tmp/js.csv
+    Cannot delete user "js" because that user is the owner of a Jet Stream data container.
+    Problem with delete.
+    User js exist. Skipping
+
+    dx_ctl_users -d Landshark5 -file /tmp/js.csv -force
+    Waiting for all actions to complete. Parent action is ACTION-20156
+    Owner js removed
+    User js deleted.
+    User js created.

@@ -7,13 +7,15 @@
                            [-container_owner username]
                            [-template_name template_name]
                            [-timestamp timestamp]
+                           [-bookmark_branchname bookmark_branch_name]
+                           [-branch_name branch_name]
                            [-dropvdb yes|no]
                            [-dontrefresh]
                            [ -help|? ] [ -debug ]
 
 # DESCRIPTION
 
-Run a action on the JetStream container
+Run a action on the JetStream container. If branch is not specified
 
 # ARGUMENTS
 
@@ -47,6 +49,8 @@ Run a action on the container
 Name of container to run action on
 - **-template\_name template\_name**
 Name of container's templates
+- **-branch\_name branch\_name**
+Container branch name for action - default branch name is "default"
 
 # OPTIONS
 
@@ -58,6 +62,17 @@ Specify a container owner
 This parameter can be repeated if more than one owner is required.
 - **-timestamp "YYYY-MM-DD HH24:MI:SS" or bookmark name **
 Use timestamp or bookmark name to restore container
+- **-bookmark\_branchname bookmark\_branch\_name**
+If bookmark name is used as timestamp for restore action,
+and bookmark name is not unique, this option allows to specify a branch name
+which will unequally identify bookmark.
+
+    Full name format for template bookmarks is:
+    templatename/master
+
+    Full name format for container bookmarks is:
+    templatename/containername/branchname
+
 - **-dropvdb yes|no**
 Drop VDB when deleteing container
 - **-fromtemplate**

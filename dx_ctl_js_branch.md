@@ -37,6 +37,8 @@ Run a action on the branch
 Name of container to run action on
 - **-template\_name template\_name**
 Name of container's templates
+- **-branch\_name branch\_name**
+Name of new branch
 
 # OPTIONS
 

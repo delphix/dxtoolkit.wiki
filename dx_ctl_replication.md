@@ -31,7 +31,7 @@ Specify a profile name to run
 # OPTIONS
 
 - **-nowait**
-Don't wait for a replication job to complete. Job will be running in backgroud.
+Don't wait for a replication job to complete. Job will be running in background.
 - **-safe**
 Enable "safe" replication. If there was a VDB/dSource deletion operation
 on primary engine, replication job won't be started
