@@ -1,5 +1,5 @@
-[test](##test)
-[test1](##testowy-test)
+[test](#test)
+[test1](#testowy-test)
 
 
 ## test
