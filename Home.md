@@ -10,14 +10,15 @@ variable DXTOOLKIT_CONF.
 
 Field description
 
-* _hostname_ Delphix identifier
-* _ip__address_ Delphi appliance IP address or hostname
-* _username_ Delphix username
-* _password_ Delphix username password [ if password is blank or not specified script will ask for it and create a session ]
-* _port_ Delphix port no
-* _default_ true|false <default delphix identified reference for toolkit>
-* _encrypted_ true|false <true – encrypted password in dxtools.conf>
-* _protocol_ http|https 
+* _hostname_ - Delphix identifier
+* _ip__address_ - Delphi appliance IP address or hostname
+* _username_ - Delphix username
+* _password_ - Delphix username password [ if password is blank or not specified script will ask for it and create a session ]
+* _port_ - Delphix Engine port number
+* _default_ - is this Delphix Engine, a default one - true | false
+* _encrypted_ - is password encrypted - true | false
+* _protocol_ - what protocol will be used for communication - http|https
+* _timeout_ - API call timeout - default 60 sec
 
 Example
 
@@ -47,7 +48,7 @@ Example
     		"hostname" : "Delphix32",
     		"ip_address" : "192.168.1.32",
     		"username" : "delphix_admin",
-    		"password" : "#papapaewiru32472931u12",
+    		"password" : "818bd243bee573105b258c36489f351b806ee890eeba928ddb4d704f6e797bb6c1ac057e84c851f2,
     		"port" : "80",
     		"default" : "true",
     		"encrypted" : "true"
@@ -55,14 +56,39 @@ Example
     	]
     }
 
+### Password encryption procedure
+
+Password encryption is based on an encryption key build as combination of user name, Delphix Engine IP
+and from version 2.4.X a host name where dxtoolkit is installed. If dxtoolkit configuration file will be shared
+between different host, password should be encrypted with _-shared_ option and in that case a host name of dxtoolkit installation
+is excluded from encryption key.
+
+To encrypt a password inside a configuration file the following steps have to be executed:
+* create a configuration file with plain text password and set a flag encrypted to true
+* run a _dx_encrypt_ command to generate a configuration file with an encrypted password.
+* delete a configuration file with a plain passwords
+
+Example of encryption command:
+
+    dx_encrypt -plainconfig dxtools.conf.plain -encryptedconfig dxtools.conf
+    New config file dxtools.conf created.
+
+Example of encryption command with a shared key
+
+    dx_encrypt -plainconfig dxtools.conf.plain -encryptedconfig dxtools.conf -shared
+    New config file dxtools.conf created.
+
+
 ### Connecting to Delphix engines
 
 DxToolkit can run an operation on one or all engines configured in configuration file. After successful
-connection to the Delphix Engine a session is saved for a future usage. Default expired time for a session is set to 30 min and it's a Delphix Engine not a DxToolkit parameter. An existing user session can be destroyed using dx_logout command. 
+connection to the Delphix Engine a session is saved for a future usage. Default expired time for a session is set to 30 min and it's a Delphix Engine not a DxToolkit parameter. An existing user session can be destroyed using dx_logout command.
+
+If there is no _-d_ nor _-all_ option specified dxtoolkit command will connect to all engines defined with _default=true_ in configuration file.
 
 * _-d name_ or _–engine name_ Run command for one Delphix Engine specified by _name_
 * _-all_ Run command for all Delphix Engines defined in configuration file
-* _-dever_ Set version of API to particular Delphix Engine version. Supported values are 4.1, 4.2, 4.3, 5.0
+* _-dever_ Set version of API to particular Delphix Engine version. Supported values are 4.1, 4.2, 4.3, 5.0, 5.1, 5.2, 5.3
 
 ### Common parameters
 
@@ -73,11 +99,19 @@ connection to the Delphix Engine a session is saved for a future usage. Default 
 * _-format_ Format ( [pretty] | csv | json )
 * _-nohead_ Turns off header
 
-
-## DxToolkit commands
-
-List of DxToolkit command can be found [here](https://github.com/delphix/dxtoolkit/wiki/dxtoolkit_list)
-## Examples
+## Usage examples
 
 * [Delphix replication – copy additional metadata from the source to the target engine](https://github.com/delphix/dxtoolkit/wiki/delphix_replication)
 * [Delphix metadata backup](https://github.com/delphix/dxtoolkit/wiki/Backup-Delphix-Engine-metadata)
+
+## DxToolkit commands
+
+Dxtoolkit commands can be dived into three different groups. First group contains scripts to perform actions on the datasets levels. Examples are:
+adding a dSource, provisioning a VDB, refreshing a VDB, etc. Second group contains scripts to create and control a Self Service objects from a command line. The last group is a set of commands working on the engine level. This group contains scripts to create or delete users, gather performance statistics, etc.
+
+Dataset commands:
+* [_dx_get_db_env_](https://github.com/delphix/dxtoolkit/wiki/dx_get_db_env) - allows to list dSources and VDB's from engine(s) using filters
+* [_dx_ctl_dsource_](https://github.com/delphix/dxtoolkit/wiki/dx_ctl_dsource) - allows to control dSource operations
+* [_dx_provision_vdb_](https://github.com/delphix/dxtoolkit/wiki/dx_provision_vdb) - allows to provision a new VDB
+
+A full list of DxToolkit command can be found [here](https://github.com/delphix/dxtoolkit/wiki/dxtoolkit_list)
