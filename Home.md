@@ -3,10 +3,15 @@ DxToolkit is a set of scripts, which are delivered by the Delphix professional s
 
 ## Working with DxToolkit
 
-[Installation](###Instalation)
-[Configuration](###Configuration)
+- [Installation](#instalation)
+- [Configuration](#configuration)
+- [Password encryption procedure](#password-encryption-procedure)
+- [Connecting to Delphix engines](#connecting-to-delphix-engines)
+- [DxToolkit commands](#dxtoolkit-commands)
+- [Usage examples](#usage-examples)
 
-###Installation
+
+### Installation
 
 Dxtoolkit is provided as an archive package of precompiled scripts or as a source code.
 
@@ -142,12 +147,12 @@ If there is no _-d_ nor _-all_ option specified dxtoolkit command will connect t
 * _-format_ Format ( [pretty] | csv | json )
 * _-nohead_ Turns off header
 
-## Usage examples
+### Usage examples
 
 * [Delphix replication – copy additional metadata from the source to the target engine](https://github.com/delphix/dxtoolkit/wiki/delphix_replication)
 * [Delphix metadata backup](https://github.com/delphix/dxtoolkit/wiki/Backup-Delphix-Engine-metadata)
 
-## DxToolkit commands
+### DxToolkit commands
 
 Dxtoolkit commands can be dived into three different groups. First group contains scripts to perform actions on the datasets levels. Examples are:
 adding a dSource, provisioning a VDB, refreshing a VDB, etc. Second group contains scripts to create and control a Self Service objects from a command line. The last group is a set of commands working on the engine level. This group contains scripts to create or delete users, gather performance statistics, etc.
