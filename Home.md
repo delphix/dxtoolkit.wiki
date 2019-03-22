@@ -3,7 +3,7 @@ DxToolkit is a set of scripts, which are delivered by the Delphix professional s
 
 ## Working with DxToolkit
 
-- [Installation](#instalation)
+- [Installation](#Installation)
 - [Configuration](#configuration)
 - [Password encryption procedure](#password-encryption-procedure)
 - [Connecting to Delphix engines](#connecting-to-delphix-engines)
@@ -50,7 +50,7 @@ Perl version 5.16 or higher
 
 Source code can be downloaded from a main page of [dxtoolkit](https://github.com/delphix/dxtoolkit)
 
-###Configuration
+### Configuration
 DxToolkit reads the configuration file in JSON format.
 By default it's looking for _dxtools.conf_ file in location of dxtoolkit script.
 Configuration file location can specified by _-configfile_ parameter or value of environment
