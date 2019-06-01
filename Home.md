@@ -174,7 +174,7 @@ Self service commands:
 * [_dx_ctl_js_bookmarks_](https://github.com/delphix/dxtoolkit/wiki/dx_ctl_js_bookmarks) - to add or remove Self Service bookmarks
 * [_dx_get_js_snapshots_](https://github.com/delphix/dxtoolkit/wiki/dx_get_js_snapshots) - to list space consumed by Self Service bookmarks and operations like restore/branch/refresh
 * [_dx_get_js_containers_](https://github.com/delphix/dxtoolkit/wiki/dx_get_js_containers) - to list Self Service containers
-* [_dx_ctl_js_containers_](https://github.com/delphix/dxtoolkit/wiki/dx_ctl_js_containers) - to create, remove, refresh or recover Self Service containers
+* [_dx_ctl_js_container_](https://github.com/delphix/dxtoolkit/wiki/dx_ctl_js_container) - to create, remove, refresh or recover Self Service containers
 
 
 Engine commands:
