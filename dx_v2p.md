@@ -7,6 +7,7 @@
                -type oracle|mssql|sybase
                -envinst OracleHome/MSSQLinstance/SybaseInstance
              [ -targetDirectory target_directory ]
+             [-envUser username]
              [ -timestamp LATEST_SNAPSHOT|LATEST_POINT|time_stamp ]
              [ -template template_name ]
              [ -mapfile mapping_file ]
@@ -59,6 +60,8 @@ Time stamp for export format (YYYY-MM-DD HH24:MI:SS) or LATEST\_POINT or LATEST\
 Default is LATEST\_SNAPSHOT
 - **-environment**
 Target environment name
+- **-envUser username**
+Use an environment user "username" for provisioning database
 - **-envinst**
 Target environment Oracle Home or MS SQL server instance
 - **-template**

@@ -125,7 +125,7 @@ Set a target container database for vPDB
 - **-cdbuser username**
 User to discover CDB container in Delphix - it should be c## user
 - **-cdbpass pass**
-Password for cdbuser to discover CDB container 
+Password for cdbuser to discover CDB container
 - **-vcdbname name**
 Set a virtual CDB name for vPDB
 - **-vcdbdbname name**
