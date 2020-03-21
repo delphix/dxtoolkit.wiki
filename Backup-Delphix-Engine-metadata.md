@@ -4,6 +4,7 @@ Please note that passwords are not exported and are set to default values like:
 * password for Delphix users
 * ChangeMe for Environment users 
 * ChangeMeDB for Database users
+* Change_Me for Oracle multi-tenant container users
 
 Metadata backup steps:
 
