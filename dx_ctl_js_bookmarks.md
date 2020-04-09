@@ -1,7 +1,7 @@
 # SYNOPSIS
 
     dx_ctl_js_bookmarks    [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
-                            -action create | remove
+                            -action create | remove | share | unshare
                             -template_name template_name
                             -container_name container_name
                             -bookmark_name bookmark_name
@@ -40,6 +40,10 @@ Action name. Allowed values are :
     create - to create bookmark
 
     remove - to delete bookmark ( be aware that without bookmark\_name - all bookmarks from template or container will be deleted)
+
+    share - to mark bookmark as shared
+
+    unshare - to mark bookmark as unshared
 
 - **-template\_name template\_name**
 Set templare for bookmark using template name
@@ -121,3 +125,13 @@ Deleting bookmark for template
     Starting job JOB-7629 for bookmark firstsnap-2016-10-12 12:02:31.
     0 - 100
     Job JOB-7629 finished with state: COMPLETED
+
+Shareing bookmark "cont\_now"
+
+    dx_ctl_js_bookmarks -bookmark_name cont_now -action share
+    Bookmark cont_now shared
+
+Unsharing bookmark "cont\_now"
+
+    dx_ctl_js_bookmarks -bookmark_name cont_now -action unshare
+    Bookmark cont_now unshared

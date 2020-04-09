@@ -1,7 +1,13 @@
 # SYNOPSIS
 
-    dx_get_js_templates    [ -engine|d <delphix identifier> | -all ] [ -configfile file ][-template_name template_name] [-properties] [-property_name property_name]
-                           [ -format csv|json ]  [ --help|? ] [ -debug ]
+    dx_get_js_templates    [ -engine|d <delphix identifier> | -all ]
+                           [ -configfile file ]
+                           [-template_name template_name]
+                           [-properties]
+                           [-property_name property_name]
+                           [-backup path]
+                           [ -format csv|json ]
+                           [ --help|? ] [ -debug ]
 
 # DESCRIPTION
 
@@ -30,9 +36,8 @@ Display template with a template\_name
 Display properties from templates
 - **-property\_name property\_name**
 Display property property\_name from template
-
-# OPTIONS
-
+- **-backup path**
+Gnerate a dxToolkit commands to recreate templates
 - **-format**
 Display output in csv or json format
 If not specified pretty formatting is used.
@@ -60,3 +65,8 @@ List templates with properties
     Appliance            Template name        Property name        Property value
     -------------------- -------------------- -------------------- --------------------
     Landshark5           test                 prop1                value
+
+    Backup templates configuration
+
+     dx_get_js_containers -d marcindlpx -backup /tmp
+     Backup exported into /tmp/backup_selfservice_templates.txt

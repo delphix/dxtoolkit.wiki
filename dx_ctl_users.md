@@ -2,10 +2,11 @@
 
     dx_ctl_users    [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
                     [-action import] <-file filename | -profile filename >
-                    -action lock|unlock|password|timeout
+                    -action lock|unlock|password|timeout|sshkey
                     -username name|all
                     [-password password]
                     [-timeout timeout]
+                    [-sshkeyfile filename]
                     [-help|?]
                     [-debug]
 
@@ -30,7 +31,7 @@ A config file search order is as follow:
 
 ## Options
 
-- **-action import|lock|unlock|password**
+- **-action import|lock|unlock|password|sshkey**
 Action for a particular user or file
 Actions:
 
@@ -39,6 +40,7 @@ Actions:
         - unlock - enable (unlock) user account
         - password - change user password
         - timeout - change user timeout
+        - sshkey - set a user SSH key
 
 - **-username user|all**
 Username for particular action.
@@ -47,10 +49,12 @@ If word 'all' is specified action will run for all users from same domain as use
 New password for user. If not specified prompt will be displayed.
 - **-timeout time**
 Update a timeout for an user. Timeout is set in minutes
+- **-sshkeyfile filename**
+File with one or more SSH public key to set for user
 - **-file filename**
 CSV file name with user definition and actions. Field list as follow:
 
-    command, username, firstname, lastname, email, workphone, homephone, mobilephone, authtype, principal, password, admin\_priv, js\_user, timeout
+    command, username, firstname, lastname, email, workphone, homephone, mobilephone, authtype, principal, password, admin\_priv, js\_user, timeout, apiUser
 
     Allowed command values:
 
@@ -70,6 +74,11 @@ CSV file name with user definition and actions. Field list as follow:
 
         Y - Self service (Jet Stream) user
         N - Standard User
+
+    Allowed apiUser values:
+
+        Y - User can login with local user/password if SSO is enabled
+        N - User can't login with local user/password
 
 - **-profile filename**
 CSV file name with user profile definition. It can be generated using dx\_get\_users profile option.
@@ -179,3 +188,8 @@ Force delete example - JS user own container
     Owner js removed
     User js deleted.
     User js created.
+
+Setting a SSH key for user
+
+    dx_ctl_users -d 53 -action sshkey -username admin -sshkeyfile /tmp/id_rsa.pub
+    SSH key for admin set.

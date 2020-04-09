@@ -22,17 +22,17 @@
                      [-noopen]
                      [-truncateLogOnCheckpoint]
                      [-archivelog yes/no]
-                     [-configureclone pathtoscript | operation_template_name ]
-                     [-prerefresh  pathtoscript | operation_template_name ]
-                     [-postrefresh pathtoscript | operation_template_name ]
-                     [-prerewind pathtoscript | operation_template_name ]
-                     [-postrewind pathtoscript | operation_template_name ]
-                     [-presnapshot pathtoscript | operation_template_name ]
-                     [-postsnapshot pathtoscript | operation_template_name ]
-                     [-prestart pathtoscript | operation_template_name ]
-                     [-poststart pathtoscript | operation_template_name ]
-                     [-prestop pathtoscript | operation_template_name ]
-                     [-poststop pathtoscript | operation_template_name ]
+                     [-configureclone [hookname,]template|filename[,OS_shell] ]
+                     [-prerefresh  [hookname,]template|filename[,OS_shell] ]
+                     [-postrefresh [hookname,]template|filename[,OS_shell] ]
+                     [-prerewind [hookname,]template|filename[,OS_shell] ]
+                     [-postrewind [hookname,]template|filename[,OS_shell] ]
+                     [-presnapshot [hookname,]template|filename[,OS_shell] ]
+                     [-postsnapshot [hookname,]template|filename[,OS_shell] ]
+                     [-prestart [hookname,]template|filename[,OS_shell] ]
+                     [-poststart [hookname,]template|filename[,OS_shell] ]
+                     [-prestop [hookname,]template|filename[,OS_shell] ]
+                     [-poststop [hookname,]template|filename[,OS_shell] ]
                      [-prescript pathtoscript ]
                      [-postscript pathtoscript ]
                      [-recoveryModel model ]
@@ -46,6 +46,7 @@
                      [-hooks path_to_hooks]
                      [-envUser username]
                      [-maskingjob jobname]
+                     [-maskedbyscript]
                      [-autostart yes]
                      [-vcdbname name]
                      [-vcdbgroup groupname]
@@ -53,6 +54,7 @@
                      [-vcdbuniqname vcdb_unique_name]
                      [-vcdbinstname vcdb_instance_name]
                      [-vcdbtemplate vcdb_template_name]
+                     [-vcdbrac_instance env_node,instance_name,instance_no]
                      [-help] [-debug]
 
 # DESCRIPTION
@@ -140,34 +142,18 @@ If not set, it will be equal to vcdbdbname
 Set a virtual CDB groupname
 - **-vcdbtemplate vcdb\_template\_name**
 Set a virtual CDB template
+- **-vcdbrac\_instance env\_node,instance\_name,instance\_no**
+Comma separated information about node name, instance name and instance number for a RAC vCDB provisioning
+Repeat option if you want to provide information for more nodes
+
+    ex. -vcdbrac\_instance node1,vCBD1,1 -vcdbrac\_instance node2,vCBD2,2
+
 - **-noopen**
 Don't open database after provision (for Oracle)
 - **-archivelog yes/no**
 Create VDB in archivelog (yes - default) or noarchielog (no) (for Oracle)
 - **-truncateLogOnCheckpoint**
 Truncate a log on checkpoint. Set this parameter to enable truncate operation (for Sybase)
-- **-configureclone pathtoscript | operation\_template\_name**
-Configure Clone hook
-- **-prerefresh pathtoscript | operation\_template\_name**
-Pre refresh hook
-- **-postrefresh pathtoscript | operation\_template\_name**
-Post refresh hook
-- **-prerewind pathtoscript | operation\_template\_name**
-Pre rewind hook
-- **-postrewind pathtoscript | operation\_template\_name**
-Post rewind hook
-- **-presnapshot pathtoscript | operation\_template\_name**
-Pre snapshot hook
-- **-postsnapshot pathtoscript | operation\_template\_name**
-Post snapshot hook
-- **-prestart pathtoscript | operation\_template\_name**
-Pre start hook
-- **-poststart pathtoscript | operation\_template\_name**
-Post start hook
-- **-prestop pathtoscript | operation\_template\_name**
-Pre stop hook
-- **-poststop pathtoscript | operation\_template\_name**
-Post stop hook
 - **-prescript  pathtoscript**
 Path to prescript on Windows target
 - **-postscript  pathtoscript**
@@ -176,6 +162,9 @@ Path to postscript on Windows target
 Snapshot policy name for VDB
 - **-maskingjob jobname**
 Name of masking job to use during VDB provisioning
+- **-maskedbyscript**
+Database will be created as masked VDB but user is responsible
+to provide hooks with script to run custom masking
 - **-retentionpolicy retention\_policy**
 Retention policy name for VDB
 - **-recoveryModel model**
@@ -205,6 +194,52 @@ Import hooks exported using dx\_get\_hooks
 Use an environment user "username" for provisioning database
 - **-autostart yes**
 Set VDB autostart flag to yes. Default is no
+
+## Hooks
+
+Hook definition.
+
+File name is a path to a file with a hook body on machine
+with dxtoolkit.
+
+Template name is an operational template name
+
+Allowed combinations:
+
+    - hookname,template_name,OS_shell
+
+    - hookname,filename,OS_shell
+
+    - hookname,template_name
+
+    - hookname,filename
+
+    - template_name
+
+    - filename
+
+- **-configureclone \[hookname,\]template|filename\[,OS\_shell\]**
+Configure Clone hook
+- **-prerefresh \[hookname,\]template|filename\[,OS\_shell\]**
+Pre refresh hook
+- **-postrefresh \[hookname,\]template|filename\[,OS\_shell\]**
+Post refresh hook
+- **-prerewind \[hookname,\]template|filename\[,OS\_shell\]**
+Pre rewind hook
+- **-postrewind \[hookname,\]template|filename\[,OS\_shell\]**
+Post rewind hook
+- **-presnapshot \[hookname,\]template|filename\[,OS\_shell\]**
+Pre snapshot hook
+- **-postsnapshot \[hookname,\]template|filename\[,OS\_shell\]**
+Post snapshot hook
+- **-prestart \[hookname,\]template|filename\[,OS\_shell\]**
+Pre start hook
+- **-poststart \[hookname,\]template|filename\[,OS\_shell\]**
+Post start hook
+- **-prestop \[hookname,\]template|filename\[,OS\_shell\]**
+Pre stop hook
+- **-poststop \[hookname,\]template|filename\[,OS\_shell\]**
+Post stop hook
 
 # OPTIONS
 
@@ -275,3 +310,11 @@ Provision a MS SQL using a snapshot from "2015-09-23 10:23"
     Starting provisioning job - JOB-158167
     0 - 3 - 11 - 18 - 67 - 75 - 100
     Job JOB-158167 finised with state: COMPLETED VDB created.
+
+# POD ERRORS
+
+Hey! **The above document had some coding errors, which are explained below:**
+
+- Around line 929:
+
+    '=item' outside of any '=over'

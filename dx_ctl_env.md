@@ -2,7 +2,8 @@
 
     dx_ctl_env [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
                [ -name env_name | -reference reference ]
-               -acton <enable|disable|refresh|adduser|addrepo|adddatabase|addlistener|deleteuser|deleterepo|deletedatabase|deletelistener>
+               -acton <enable|disable|refresh|adduser|addrepo|adddatabase|addlistener
+                      |deleteuser|deleterepo|deletedatabase|deletelistener|updatehost>
                [-dbname dbname]
                [-instancename instancename]
                [-uniquename db_unique_name]
@@ -12,8 +13,11 @@
                [-username name]
                [-authtype password|systemkey]
                [-password password]
-               [-repotype oracle|vfiles]
+               [-repotype oracle|vfiles|db2|postgresql|plugin]
                [-repopath ORACLE_HOME]
+               [-plugin_params JSON_parameters]
+               [-host name/ip of existing host to update]
+               [-newhost new name/ip of the host]
                [-help|? ]
                [-debug ]
 
@@ -38,7 +42,7 @@ A config file search order is as follow:
 
 ## Actions
 
-- **-action** &lt;enable|disable|refresh|adduser|addrepo|adddatabase|addlistener|deleteuser|deleterepo|deletedatabase|deletelistener>
+- **-action** &lt;enable|disable|refresh|adduser|addrepo|adddatabase|addlistener|deleteuser|deleterepo|deletedatabase|deletelistener|updatehost>
 Run an action specified for environments selected by filter or all environments deployed on Delphix Engine
 
 ## Filters
@@ -66,16 +70,24 @@ Username to add (use with adduser)
 Authentication type for user (use with adduser)
 - **-password password**
 Password for user (use with adduser)
-- **-repotype oracle|vfiles**
-Repository type to add (only Oracle and vFiles support for now - use with addrepo or adddatabase)
+- **-repotype oracle|vfiles|db2|postgresql|plugin**
+Repository type.
+The following types oracle and vfiles can be used to add repository manually.
 - **-repopath ORACLE\_HOME**
-Oracle Home to add (use with addrepo)
+Repository name (Oracle Home, plugin name, vfiles directory)
 - **-bits 32|64**
 Oracle Home binary bit version (32/64)
 - **-ohversion x.x.x.x**
 Oracle Home version ex. 11.2.0.4 or 12.1.0.2
 - **-oraclebase path**
 Oracle Base path
+- **-host hostname/IP**
+Host name or IP from an environment to be updated.
+Not required if environment name is specified
+- **-newhost hostname/IP**
+New Host name or IP of host being updated
+- **-plugin\_params JSON\_parameters**
+New Host name or IP of host being updated
 - **-help**
 Print this screen
 - **-debug**
@@ -163,3 +175,36 @@ Delete a vfiles from environment
     dx_ctl_env -d Landshark51 -name LINUXSOURCE -action deletedatabase -dbname swingbench -repotype vfiles
     Deleting vfiles swingbench from environment LINUXSOURCE
     Database swingbench deleted from Unstructured Files
+
+Chaging an IP of the environment
+
+    dx_ctl_env -d 53 -name linuxsource -newhost 172.16.200.130 -action updatehost
+    Checking environment for host update linuxsource Starting job JOB-2850 for environment linuxsource.
+    0 - 30 - 40 - 80 - 100
+    Job JOB-2850 finished with state: COMPLETED
+
+Chaging an IP of particular host
+
+    dx_ctl_env -d 53 -host 172.16.200.130 -newhost 172.16.180.129 -action updatehost
+    Checking environment for host update racattack121 Host with IP 172.16.200.130 not found
+    Checking environment for host update racattack Host with IP 172.16.200.130 not found
+    Checking environment for host update oracle18tgt Host with IP 172.16.200.130 not found
+    Checking environment for host update oracle18 Host with IP 172.16.200.130 not found
+    Checking environment for host update linuxsource Starting job JOB-2852 for environment linuxsource.
+    0 - 30 - 40 - 80 - 100
+    Job JOB-2852 finished with state: COMPLETED
+    Checking environment for host update linuxtarget Host with IP 172.16.200.130 not found
+
+Adding the Postgresql database posttest into environment
+
+    dx_ctl_env -d 53 -name linuxsource -action adddatabase -dbname posttest -repotype postgresql -repopath "Postgres vFiles (9.6)"
+    Adding database posttest into Postgres vFiles (9.6) on environment linuxsource
+    Postgresql posttest added into environment linuxsource
+
+Adding the MySQL database using EDSI plugin
+
+    dx_ctl_env -d 53 -action adddatabase -repotype plugin -repopath "/usr/sbin (MySQL Community Server (GPL)) 5.6.29" \
+                     -dbname testmysql -name linuxtarget \
+                     -plugin_params  '{ "dbName": "testmysql", "baseDir":"/usr/sbin" }'
+    Adding database testmysql into /usr/sbin (MySQL Community Server (GPL)) 5.6.29 on environment linuxtarget
+    Plugin database testmysql added into environment linuxtarget

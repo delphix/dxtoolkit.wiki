@@ -1,8 +1,10 @@
 # SYNOPSIS
 
-    dx_ctl_bundle     [ -d <delphix identifier> | -all ] 
-                      -action download|upload  
-                      [-dirname dirname ] 
+    dx_ctl_bundle     [ -d <delphix identifier> | -all ]
+                      -action download|upload
+                      [-dirname dirname ]
+                      [-type ALL|PHONEHOME|MDS|OS|CORE|LOG|PLUGIN_LOG|DROPBOX|STORAGE_TEST|MASKING]
+                      [-analytics]
                       [-case number]
                       [-debug]
                       [ -help|? ]
@@ -26,12 +28,16 @@ A config file search order is as follow:
 
 - **-action download|upload**
 Action for support bundle
-Download to local host or upload into Delphix Cloud 
+Download to local host or upload into Delphix Cloud
 - **-dirname name**
 Directory where downloaded bundle will be saved
 - **-case number**
 Support case number for upload
-- **-help**          
+- **-type ALL|PHONEHOME|MDS|OS|CORE|LOG|PLUGIN\_LOG|DROPBOX|STORAGE\_TEST|MASKING**
+Support bundle type. Default ALL
+- **-analytics**
+Specify this flag to add analytics data to support bundle
+- **-help**
 Print this screen
 - **-debug**
 Turn on debugging

@@ -6,6 +6,7 @@
                           [-i interval ]
                           [-st <start_time> ]
                           [-et <end_time> ]
+                          [-stoponinvalid ]
                           -format csv|json
                           -debug
 
@@ -46,6 +47,10 @@ Output directory
 
 # OPTIONS
 
+- **-stoponinvalid**
+Stop on the invalid analytic and exit processing.
+Invalid analytics are skipped by default. Return code will be not 0 
+if there were any skipped analytics.
 - **-format**
 Display output in csv or json format
 If not specified csv formatting is used.

@@ -8,6 +8,7 @@
                    -username user_name -authtype password | systemkey [ -password password ]
                    [-clustername name]
                    [-clusterloc loc]
+                   [-nfsaddresses nfs_ip,...]
                    [-port port]
                    [-asedbuser user]
                    [-asedbpass password]
@@ -51,6 +52,8 @@ Location for toolkit directory for Unix/Linux
 or location of Delphix Connector directory for Windows
 - **-proxy proxy**
 Connector host used for dSource or windows cluster
+- **-nfsaddresses nfs\_ip,...**
+Comma separated list of NFS IP's added to an environment
 - **-username user\_name**
 Server user name
 - **-authtype password | systemkey**

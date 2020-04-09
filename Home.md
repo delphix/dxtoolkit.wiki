@@ -67,6 +67,8 @@ Field description
 * _encrypted_ - is password encrypted - true | false
 * _protocol_ - what protocol will be used for communication - http|https
 * _timeout_ - API call timeout - default 60 sec
+* _clientid_ - API access client id - default ''
+* _clientsecret_ - API access client secret - default ''
 
 Example
 
@@ -100,7 +102,17 @@ Example
     		"port" : "80",
     		"default" : "true",
     		"encrypted" : "true"
-    	}
+    	},
+      {
+              "hostname" : "marcinapi",
+              "ip_address" : "192.168.1.32",
+              "clientid" : "0oa6rs0js1f1zrueye",
+              "clientsecret" : "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+              "port" : "80",
+              "default" : "true",
+              "encrypted" : "false",
+              "timeout" : "60"
+      }
     	]
     }
 
@@ -126,11 +138,21 @@ Example of encryption command with a shared key
     dx_encrypt -plainconfig dxtools.conf.plain -encryptedconfig dxtools.conf -shared
     New config file dxtools.conf created.
 
+### Access using API keys
+
+Customers using a Central Management can use API keys to access Delphix Engine.
+Details how to generate clientid and clientsecret can be found here [Using API Keys](https://docs.delphix.com/docs/central-management/using-api-keys#overview)
+
+Delphix is using this URL "https://delphix.okta.com/oauth2/default/v1/token" to generate an access token and dxtoolkit commands need access to this URL
+to be able to use API keys.
 
 ### Connecting to Delphix engines
 
 DxToolkit can run an operation on one or all engines configured in configuration file. After successful
-connection to the Delphix Engine a session is saved for a future usage. Default expired time for a session is set to 30 min and it's a Delphix Engine not a DxToolkit parameter. An existing user session can be destroyed using dx_logout command.
+connection using username and password to the Delphix Engine a session is saved for a future usage.
+Default expired time for a session is set to 30 min and it's a Delphix Engine not a DxToolkit parameter. An existing user session can be destroyed using dx_logout command.
+
+If access to Delphix Engine is controlled by API keys, session is not saved and keys are validated for each run of any dxtoolkit script.
 
 If there is no _-d_ nor _-all_ option specified dxtoolkit command will connect to all engines defined with _default=true_ in configuration file.
 
