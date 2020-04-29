@@ -1,6 +1,6 @@
 Backup of Delphix Engine metadata include only metadata related to objects and not Delphix Engine configuration itself. Dxtoolkit can backup users, polices, templates and operation templates and can generate a scripts to recreate other objects like environments, dSources and VDB’s. 
 
-Please note that passwords are not exported and are set to default values as, xxxxxxxx
+Please note that passwords are not exported and are set to default values as, `xxxxxxxx`
 * for Delphix users
 * for Environment users 
 * for Database users
