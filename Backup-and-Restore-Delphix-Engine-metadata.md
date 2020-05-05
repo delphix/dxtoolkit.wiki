@@ -16,9 +16,9 @@ Limitations:
 
 Backup and restore can be done manually or automatically.
 
-For manual backup and restore, follow the instructions [HERE](https://github.com/delphix/dxtoolkit/wiki/Backup-Restore-of-metadata-manually)
+For manual backup and restore, follow the instructions [HERE](https://github.com/delphix/dxtoolkit/wiki/Backup-and-Restore-of-metadata-manually)
 
-For automated backup and restore, follow the instructions [HERE](https://github.com/delphix/dxtoolkit/wiki/Backup-Restore-of-metadata-automatically)
+For automated backup and restore, follow the instructions [HERE](https://github.com/delphix/dxtoolkit/wiki/Backup-and-Restore-of-metadata-automatically)
 
 Note: Passwords are not exposed and are set to default value `xxxxxxxx`
 * for Delphix users
