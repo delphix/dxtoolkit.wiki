@@ -1,1 +1,0 @@
-Backup and Restore of Delphix Engine Metadata can be automated by using metadata DR scripts
