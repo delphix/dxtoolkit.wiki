@@ -172,7 +172,7 @@ If there is no _-d_ nor _-all_ option specified dxtoolkit command will connect t
 ### Usage examples
 
 * [Delphix replication – copy additional metadata from the source to the target engine](https://github.com/delphix/dxtoolkit/wiki/delphix_replication)
-* [Delphix metadata backup](https://github.com/delphix/dxtoolkit/wiki/Backup-Delphix-Engine-metadata)
+* [Delphix metadata backup](https://github.com/delphix/dxtoolkit/wiki/Backup-and-Restore-Delphix-Engine-metadata)
 
 ### DxToolkit commands
 
