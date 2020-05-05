@@ -16,7 +16,7 @@ Limitations:
 
 Backup and restore can be done manually or automatically.
 
-For manual backup and restore, follow the instructions HERE
+For manual backup and restore, follow the instructions [ HERE ] (https://github.com/delphix/dxtoolkit/wiki/Backup-Restore-of-metadata-manually)
 
 For automated backup and restore, follow the instructions HERE
 
