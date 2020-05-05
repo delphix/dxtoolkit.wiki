@@ -1,6 +1,6 @@
 Backup and restore of Delphix Engine metadata can be done automatically using scripts-
-1. backup_dlpx_metadata.sh
-2. restore_dlpx_metadata.sh
+1. [backup_dlpx_metadata.sh](https://github.com/delphix/dxtoolkit/blob/master/scripts/backup_dlpx_metadata.sh)
+2. [restore_dlpx_metadata.sh](https://github.com/delphix/dxtoolkit/blob/master/scripts/restore_dlpx_metadata.sh)
 
 **Metadata Backup**
 
@@ -43,4 +43,4 @@ configuration templates.
 8. Read policies directory in backup directory and create, assign and update policies.
 9. Read ss_objects directory in the backup directory and create the self-service objects, templates, and containers.
 
-Detailed documentation about automated backup and restore process is available HERE.
+Detailed documentation about automated backup and restore process is available [HERE](https://github.com/delphix/dxtoolkit/blob/master/scripts/Delphix_DR_Playbook.pdf)
