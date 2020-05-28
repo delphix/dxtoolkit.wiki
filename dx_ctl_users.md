@@ -151,12 +151,12 @@ Example csv profile file:
     testusr,databases,Employee Oracle DB,data
 
 
-    Lock user
+Lock user
 
      dx_ctl_users -d Landshark5 -action lock -username testuser
      User testuser locked(disabled)
 
-    Unlock user
+Unlock user
 
      dx_ctl_users -d Landshark5 -action unlock -username testuser
      User testuser unlocked(enabled).
