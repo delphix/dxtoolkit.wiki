@@ -24,19 +24,18 @@ A config file search order is as follow:
 - configfile parameter
 - DXTOOLKIT\_CONF variable
 - dxtools.conf from dxtoolkit location
-    - **-type|t** Type: cpu|disk|nfs|iscsi|network|nfs-by-client|nfs-all|all|standard|comma separated names
+- **-type|t** Type: cpu|disk|nfs|iscsi|network|nfs-by-client|nfs-all|all|standard|comma separated names
 
-        ex.
+    ex.
 
-        - **-type all** - for all analytics
-        - **-type standard** - for cpu,disk,network and nfs analytics
-        - **-t cpu,disk** - for cpu and disk
+- **-type all** - for all analytics
+- **-type standard** - for cpu,disk,network and nfs analytics
+- **-t cpu,disk** - for cpu and disk
+- **-action start|stop|restart|display|create|delete**
 
-    - **-action start|stop|restart|display|create|delete**
+    Choose action on selected analytic type
 
-        Choose action on selected analytic type
-
-        Custom analytics can be created or deleted using create or delete operation and following types: nfs-by-client, nfs-all
+    Custom analytics can be created or deleted using create or delete operation and following types: nfs-by-client, nfs-all
 
 # OPTIONS
 
@@ -90,11 +89,3 @@ Display collectors specified as a comma separated list
     Landshark5     cpu        RUNNING  idle,user,kernel
     Landshark5     disk       RUNNING  latency,avgLatency,throughput,count,op
     Landshark5     nfs        RUNNING  latency,throughput,count,op
-
-# POD ERRORS
-
-Hey! **The above document had some coding errors, which are explained below:**
-
-- Around line 266:
-
-    You forgot a '=back' before '=head1'

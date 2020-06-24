@@ -21,6 +21,7 @@
      [-mountbase mountpoint ]
      [-validatedsync mode ]
      [-delphixmanaged yes/no ]
+     [-dbusertype database|environment|domain]
      [-cdbcont container -cdbuser user -cdbpass password]
      [-debug ]
      [-version ]
@@ -92,7 +93,7 @@ Set validated sync mode.
     TRANSACTION\_LOG, FULL, FULL\_OR\_DIFFERENTIAL, NONE
 
     Allowed values for Sybase:
-    NONE, ENABLED
+    DISABLED, ENABLED
 
 - **-delphixmanaged yes/no**
 Use Delphix Manage backup mode for MS SQL
@@ -104,6 +105,8 @@ Oracle only - CDB user for a PDB dSource
 Oracle only - CDB password for a PDB dSource
 - **-creategroup**
 Create a Delphix group if it doesn't exist
+- **-dbusertype database|environment|domain**
+Specify a database user type for MS SQL. Default value is database.
 - **-hadr hadrPrimarySVC:XXX,hadrPrimaryHostname:hostname,hadrStandbySVC:YYY**
 Add DB2 dSource with HADR support
 Parameter hadrTargetList is optional.

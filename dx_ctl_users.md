@@ -129,15 +129,15 @@ Add user to one engine using users file and profile file
 
 Example csv user file:
 
-    # operation,username,first_name,last_name,email address,work_phone,home_phone,cell_phone,type(NATIVE|LDAP),principal_credential,password,admin_priv,js_user,timeout,apiUser
-    # comment - create a new Admin user with Delphix authentication
-    C,testuser,Test,User,test.user@test.mail.com,,555-222-222,,NATIVE,,password,Y,N,15,Y
-    # comment - create a new Admin user with LDAP
-    C,testuser2,Test,User2,test.user@test.mail.com,555-111-111,555-222-222,555-333- 333,LDAP,"testuser@test.domain.com",,Y,N,15,Y
+    # operation,username,first_name,last_name,email address,work_phone,home_phone,cell_phone,type(NATIVE|LDAP),principal_credential,password,admin_priv,js_user
+    # comment - create a new user with Delphix authentication
+    C,testuser,Test,User,test.user@test.mail.com,,555-222-222,,NATIVE,,password,Y
+    # comment - create a new user with LDAP
+    C,testuser2,Test,User2,test.user@test.mail.com,555-111-111,555-222-222,555-333- 333,LDAP,"testuser@test.domain.com",,Y
     # update existing user - non-empty values will be updated, password can't be modified in this version
-    U,testuser,Test,User,test.user@test.com,,555-222-333,,NATIVE,,password,Y,N,15,Y
+    U,user11,FirstName,LastName,newemail@test.com,,,,,,, U,testuser,Test,User,test.user@test.com,,555-222-333,,NATIVE,,password,Y
     # delete user
-    D,testuser2,,,,,,,,,,,,,
+    D,testuser2,,,,,,,,,,
 
 Example csv profile file:
 
@@ -151,12 +151,12 @@ Example csv profile file:
     testusr,databases,Employee Oracle DB,data
 
 
-Lock user
+    Lock user
 
      dx_ctl_users -d Landshark5 -action lock -username testuser
      User testuser locked(disabled)
 
-Unlock user
+    Unlock user
 
      dx_ctl_users -d Landshark5 -action unlock -username testuser
      User testuser unlocked(enabled).

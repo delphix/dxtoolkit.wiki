@@ -20,6 +20,7 @@
                      [-cdbuser username]
                      [-cdbpass password]
                      [-noopen]
+                     [-newdbid]
                      [-truncateLogOnCheckpoint]
                      [-archivelog yes/no]
                      [-configureclone [hookname,]template|filename[,OS_shell] ]
@@ -150,6 +151,8 @@ Repeat option if you want to provide information for more nodes
 
 - **-noopen**
 Don't open database after provision (for Oracle)
+- **-newdbid**
+Generate a new DBID for a VDB (for Oracle)
 - **-archivelog yes/no**
 Create VDB in archivelog (yes - default) or noarchielog (no) (for Oracle)
 - **-truncateLogOnCheckpoint**
@@ -310,11 +313,3 @@ Provision a MS SQL using a snapshot from "2015-09-23 10:23"
     Starting provisioning job - JOB-158167
     0 - 3 - 11 - 18 - 67 - 75 - 100
     Job JOB-158167 finised with state: COMPLETED VDB created.
-
-# POD ERRORS
-
-Hey! **The above document had some coding errors, which are explained below:**
-
-- Around line 929:
-
-    '=item' outside of any '=over'
