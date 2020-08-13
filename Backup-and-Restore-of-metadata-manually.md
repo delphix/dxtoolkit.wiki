@@ -12,7 +12,7 @@ To backup and restore the Delphix Engine metadata manually, execute the dxtoolki
 
 2. Backup policy
 
-        dx_get_policy.pl -d <SourceEngine> -export -outdir /backupdir -mapping /backupdir/policy.mapping
+        dx_get_policy -d <SourceEngine> -export -outdir /backupdir -mapping /backupdir/policy.mapping
 
     Above command will generate multiple files, one for each policy with suffix `.policy`. Will also generate another file as `policy.mapping` which contains policy to object mapping.
 
