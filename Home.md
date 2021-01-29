@@ -141,7 +141,7 @@ Example of encryption command with a shared key
 ### Access using API keys
 
 Customers using a Central Management can use API keys to access Delphix Engine.
-Details how to generate clientid and clientsecret can be found here [Using API Keys](https://docs.delphix.com/docs/central-management/using-api-keys#overview)
+Details how to generate clientid and clientsecret can be found here [Using API Keys](https://docs.delphix.com/cm/using-api-keys)
 
 Delphix is using this URL "https://delphix.okta.com/oauth2/default/v1/token" to generate an access token and dxtoolkit commands need access to this URL
 to be able to use API keys.
