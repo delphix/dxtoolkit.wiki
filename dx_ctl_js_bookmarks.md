@@ -11,6 +11,7 @@
                            [-source source_name]
                            [-container_name container_name]
                            [-expireat timestamp ]
+                           [-usefullname]
                            [ --help|? ] [ -debug ]
 
 # DESCRIPTION
@@ -50,7 +51,17 @@ Set templare for bookmark using template name
 - **-container\_name container\_name**
 Set container for bookmark using container name
 - **-bookmark\_name bookmark\_name**
-Set bookmark name
+Set bookmark name if bookmark is created using bookmark\_time.
+When bookmarks are created using snapshot option,
+names will be generated using bookmark name as a prefix
+and snapshot time.
+
+    This behaviour can be modified using usefullname flag
+
+- **-usefullname**
+If bookmarks are created using a snapshot last or snapshot first
+option, this flag will force a bookmark name to be set without
+adding a time of the snapshot
 - **-bookmark\_time time**
 Set bookmark time. Allowed values:
 
@@ -74,9 +85,20 @@ which will unequally identify bookmark.
 Set source name used for snapshot based bookmark creation
 - **-snapshots snapshot**
 Use snapshot from source to create bookmarks. Allowed values:
-    - **-all** - create bookmarks for all snapshot of source created after template was created
+
+    - **-all** - create bookmarks for all snapshot of source created after template was created.
+    Bookmark names will be generated using this pattern: bookname\_name-YYYY-MM-DDTHH:MI:SS.SSSZ
     - **-first** - create bookmark for a first snapshot of source after template was created
+    Bookmark name will be generated using this pattern: bookname\_name-YYYY-MM-DDTHH:MI:SS.SSSZ
+    If the -usefullname parameter is used, bookmark name will be created without adding a snapshot time
     - **-last**  - create bookmark for a last snapshot of source after template was created
+    Bookmark name will be generated using this pattern: bookname\_name-YYYY-MM-DDTHH:MI:SS.SSSZ
+    If the -usefullname parameter is used, bookmark name will be created without adding a snapshot time
+    - **-both**  - create bookmark for a first and last snapshot of source after template was created
+    Bookmark names will be generated using this pattern: bookname\_name-YYYY-MM-DDTHH:MI:SS.SSSZ
+
+    Bookmark will be created with a name following this pattern:
+
 - **-expireat timestamp**
 Set a bookmark expiration time using format "YYYY-MM-DD"
 or "YYYY-MM-DD HH24:MI:SS"

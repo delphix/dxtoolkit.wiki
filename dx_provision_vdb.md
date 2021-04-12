@@ -56,6 +56,8 @@
                      [-vcdbinstname vcdb_instance_name]
                      [-vcdbtemplate vcdb_template_name]
                      [-vcdbrac_instance env_node,instance_name,instance_no]
+                     [-customerenvfile path_to_env_file[,nodename]]
+                     [-customerenvpair key,value[,nodename]]
                      [-help] [-debug]
 
 # DESCRIPTION
@@ -197,6 +199,14 @@ Import hooks exported using dx\_get\_hooks
 Use an environment user "username" for provisioning database
 - **-autostart yes**
 Set VDB autostart flag to yes. Default is no
+- **-customerenvfile path\_to\_env\_file\[,nodename\]**
+Set a customer environment file. Path\_to\_env\_file is a path on the target server.
+In the cluster environment, nodename is a name of node there this environment file is placed.
+If there is no nodename in cluster environment, it will be implemented to all nodes.
+- **-customerenvpair key,value\[,nodename\]**
+Set a customer environment key:value pair.
+In the cluster environment, nodename is a name of node there this environment file is placed.
+If there is no nodename in cluster environment, it will be implemented to all nodes.
 
 ## Hooks
 
@@ -220,6 +230,12 @@ Allowed combinations:
     - template_name
 
     - filename
+
+OS sheel allowed:
+\- BASH - to force bash
+\- SHELL - to use default OS user shell
+\- PS - to force PowerShell 2
+\- PSD - to use default PowerShell 
 
 - **-configureclone \[hookname,\]template|filename\[,OS\_shell\]**
 Configure Clone hook

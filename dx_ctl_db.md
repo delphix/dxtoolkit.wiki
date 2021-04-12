@@ -1,11 +1,12 @@
 # SYNOPSIS
 
     dx_ctl_db    [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
-                 [ -group group_name | -name db_name | -host host_name | -type dsource|vdb | -instancename instname |  -olderthan date]
+                 [ -group group_name | -name db_name | -host host_name | -type dsource|vdb | -instancename instname | -olderthan date | -dsource dsource_name | -envname env_name]
                  [-instance inst_no]
                  <-action start|stop|enable|disable>
                  [-restore filename]
                  [-force false|onfailure|only]
+                 [-parallel n]
                  [-help|? ]
                  [-debug ]
 
@@ -40,10 +41,14 @@ Database Name
 Host Name
 - **-type**
 Type (dsource|vdb)
+- **-instancename**
+Instance name - ( can be used only for Oracle RAC )
+- **-dsource**
+dSource Name - Action will be taken against children of specified dSource.
 - **-envname**
 Environment name
-- **-instancename instname**
-Instance name ( can be used only for Oracle RAC )
+- **-olderthan**
+Date - Filter based on objects older than given date
 
 ### Instance option
 

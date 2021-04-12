@@ -208,3 +208,19 @@ Updating a backup path and validated sync mode for Sybase
      dx_ctl_dsource -d Landshark5 -action update -validatedsync FULL -backup_dir "\\\\172.16.180.10\\loc1,\\\\172.16.180.10\\loc2" -dsourcename AdventureWorks2012
      Waiting for all actions to complete. Parent action is ACTION-20190
      Action completed with success
+
+Update a staging server and instace for Sybase or MS SQL
+
+    dx_ctl_dsource -d Landshark5 -action update -dsourcename pubs3 -backup_dir /u02/sybase_backup -stageinst LINUXTARGET -stageenv linuxtarget
+    Waiting for all actions to complete. Parent action is ACTION-8576
+    Action completed with success
+    Waiting for all actions to complete. Parent action is ACTION-8577
+    Action completed with success
+
+Update a staging server and instace for Sybase or MS SQL based on group
+
+    dx_ctl_dsource -d Landshark5 -action update -group SybaseSource -backup_dir /u02/sybase_backup -stageinst LINUXTARGET -stageenv linuxtarget
+    Waiting for all actions to complete. Parent action is ACTION-8593
+    Action completed with success
+    Waiting for all actions to complete. Parent action is ACTION-8594
+    Action completed with success

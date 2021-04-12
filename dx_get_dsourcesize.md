@@ -8,7 +8,12 @@
 
 # DESCRIPTION
 
-Get the information about dSource sizes for ingestion model reporting.
+Get the information about dSource sizes. If you want to use those data for ingestion model reporting
+please use -license option of the script.
+
+Delphix can automatically calculate the usage for Oracle, SQL Server and ASE databases for each Delphix Engine.
+For other databases, and before the source is connected to the Delphix Engine,
+you will need to run a query on the source system for the relevant data.
 
 # ARGUMENTS
 

@@ -59,6 +59,8 @@ For MS SQL only - UUID of backup to ingest
 For Oracle only - Force full an Oracle backup
 - **-doublesync**
 For Oracle only - Enable double sync
+- **-resync**
+For plugins supporting resync
 - **-help**
 Print this screen
 - **-debug**
