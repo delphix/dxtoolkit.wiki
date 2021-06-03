@@ -28,7 +28,7 @@ Variable _ENGINE2PASS_ will be used to find a password for Engine2
               "port" : "80",
               "default" : "true",
               "encrypted" : "false"
-          },
+          }
         ]
     }
 
@@ -67,7 +67,7 @@ Example config file:
               "port" : "80",
               "default" : "true",
               "encrypted" : "false"
-          },
+          }
         ]
     }
 
