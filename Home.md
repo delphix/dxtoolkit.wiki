@@ -69,52 +69,77 @@ Field description
 * _timeout_ - API call timeout - default 60 sec
 * _clientid_ - API access client id - default ''
 * _clientsecret_ - API access client secret - default ''
+* _passwordvar_ - Environment variable with password (see [External password support](https://github.com/delphix/dxtoolkit/wiki/external_password))
+* _passwordscript_ - Script name to retrieve password (see [External password support](https://github.com/delphix/dxtoolkit/wiki/external_password))
+* _additionalopt_ - Additional parameters for external script
+* _prevalidate_ - Flag to control when environment variable or password script is checked (see [External password support](https://github.com/delphix/dxtoolkit/wiki/external_password))
+
 
 Example
 
-    {
-    	"data":[
-    	{
-    		"hostname" : "Landshark",
-    		"ip_address" : "delphix01",
-    		"username" : "delphix_admin",
-    		"password" : "delphix",
-    		"port" : "80",
-    		"default" : "false",
-    		"encrypted" : "false",
-    		"timeout" : "60"
-    	},
-    	{
-    		"hostname" : "Landshark2",
-    		"ip_address" : "delphix02",
-    		"username" : "delphix_admin",
-    		"password" : "delphix",
-    		"port" : "443",
-    		"default" : "true",
-    		"protocol" : "https",
-    		"encrypted" : "false"
-    	},
-    	{
-    		"hostname" : "Delphix32",
-    		"ip_address" : "192.168.1.32",
-    		"username" : "delphix_admin",
-    		"password" : "818bd243bee573105b258c36489f351b806ee111eeba928ddb4d704f6e797bb6c1ac057e84c851f2",
-    		"port" : "80",
-    		"default" : "true",
-    		"encrypted" : "true"
-    	},
-      {
-              "hostname" : "marcinapi",
-              "ip_address" : "192.168.1.32",
-              "clientid" : "0oa6rs0js1f1zrueye",
-              "clientsecret" : "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-              "port" : "80",
-              "default" : "true",
-              "encrypted" : "false",
-              "timeout" : "60"
-      }
-    	]
-    }
+        {
+        	"data":[
+        		{
+        			"hostname" : "Landshark",
+        			"ip_address" : "delphix01",
+        			"username" : "admin",
+        			"password" : "delphix",
+        			"port" : "80",
+        			"default" : "false",
+        			"encrypted" : "false",
+        			"timeout" : "60"
+        		},
+        		{
+        			"hostname" : "Landshark2",
+        			"ip_address" : "delphix02",
+        			"username" : "admin",
+        			"password" : "delphix",
+        			"port" : "443",
+        			"default" : "true",
+        			"encrypted" : "false",
+        			"protocol" : "https"
+        		},
+        		{
+        			"hostname" : "Delphix32",
+        			"ip_address" : "192.168.1.32",
+        			"username" : "admin",
+        			"password" : "#papapaewiru32472931u12",
+        			"port" : "80",
+        			"default" : "true",
+        			"encrypted" : "true"
+        		},
+        		{
+        			"hostname" : "Delphix32",
+        			"ip_address" : "192.168.1.32",
+        			"username" : "admin",
+        			"passwordvar" : "DELPASS",
+        			"port" : "80",
+        			"default" : "true",
+        			"encrypted" : "false"
+        		},
+        		{
+        			"hostname" : "Delphix32",
+        			"ip_address" : "192.168.1.32",
+        			"username" : "admin",
+        			"passwordscript" : "/home/delphix/givemepass.sh",
+        			"additionalopt" : "safefordelphix32",
+        			"prevalidate" : "false",
+        			"port" : "80",
+        			"default" : "true",
+        			"encrypted" : "false"
+        		},
+        		{
+        			"hostname" : "marcinapi",
+        			"ip_address" : "192.168.1.32",
+        			"clientid" : "0oa6rs0js1f1zrueye",
+        			"clientsecret" : "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        			"port" : "80",
+        			"default" : "true",
+        			"encrypted" : "false",
+        			"timeout" : "60"
+        	  }
+        	]
+        }
 
 ### Password encryption procedure
 
@@ -145,6 +170,7 @@ Details how to generate clientid and clientsecret can be found here [Using API K
 
 Delphix is using this URL "https://delphix.okta.com/oauth2/default/v1/token" to generate an access token and dxtoolkit commands need access to this URL
 to be able to use API keys.
+
 
 ### Connecting to Delphix engines
 
