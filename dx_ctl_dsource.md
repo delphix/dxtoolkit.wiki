@@ -13,6 +13,7 @@
      -source_os_user osusername
      [-creategroup]
      [-logsync yes/no ]
+     [-logsyncmode redo|arch]
      [-stageinst staging_inst ]
      [-stageenv staging_env ]
      [-stage_os_user staging_osuser ]
@@ -23,6 +24,7 @@
      [-delphixmanaged yes/no ]
      [-dbusertype database|environment|domain]
      [-cdbcont container -cdbuser user -cdbpass password]
+     [-exclude path]
      [-debug ]
      [-version ]
      [-help|? ]
@@ -82,12 +84,15 @@ Backup location. From Delphix 5.2.3 multiple backup locations with comma separat
 for MS SQL dSource.
 - **-logsync yes/no**
 Enable or no LogSync for dSource. Default LogSync is disabled.
+- **-logsyncmode redo|arch**
+LogSync mode for Oracle only - allowed values redo to use redo/archivlog logsync
+or arch for Archive log only
 - **-dumppwd password**
 Password for backup used to create dsource
 - **-mountbase mountpoint**
 For Sybase only - mount point for staging server
 - **-validatedsync mode**
-Set validated sync mode.
+Set validated sync mode for MS SQL and Sybase
 
     Allowed values for MS SQL:
     TRANSACTION\_LOG, FULL, FULL\_OR\_DIFFERENTIAL, NONE
@@ -113,6 +118,9 @@ Parameter hadrTargetList is optional.
 
     ex.
     hadrPrimarySVC:50001,hadrPrimaryHostname:marcindb2src.dcenter,hadrStandbySVC:50011,hadrTargetList:marcindb2src.dcenter:50001
+
+- **-exclude path**
+Exclude path for vFiles dSources
 
 # OPTIONS
 
@@ -195,6 +203,13 @@ Adding a DB2 dSource with HADR
                           -sourcename R74D105E  -dsourcename R74D105E -group Untitled -backup_dir "/db2backup" \
                           -hadr "hadrPrimarySVC:50001,hadrPrimaryHostname:marcindb2src.dcenter,hadrStandbySVC:50011,hadrTargetList:marcindb2src.dcenter:50001"
     Waiting for all actions to complete. Parent action is ACTION-1879
+    Action completed with success
+
+Adding a vFiles dSource
+
+    dx_ctl_dsource -d test -action create -group "Untitled" -creategroup -dsourcename "vtest"  -type vFiles -sourcename "vtest" -sourceinst "Unstructured Files" \
+                   -sourceenv "marcintgt" -source_os_user "delphix" -exclude "dir1/dir2" -exclude "dir3"
+    Waiting for all actions to complete. Parent action is ACTION-2919
     Action completed with success
 
 Updating a backup path and validated sync mode for Sybase
