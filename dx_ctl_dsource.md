@@ -24,6 +24,9 @@
      [-delphixmanaged yes/no ]
      [-dbusertype database|environment|domain]
      [-cdbcont container -cdbuser user -cdbpass password]
+     [-commserver Commvault servername]
+     [-commsourceclient Commvault client name]
+     [-commstagingclient Commvault staging name]
      [-exclude path]
      [-debug ]
      [-version ]
@@ -112,6 +115,12 @@ Oracle only - CDB password for a PDB dSource
 Create a Delphix group if it doesn't exist
 - **-dbusertype database|environment|domain**
 Specify a database user type for MS SQL. Default value is database.
+- **-commserver Commvault servername**
+Commvault server name
+- **-commsourceclient Commvault client name**
+Commvault client name
+- **-commstagingclient Commvault staging name**
+Commvault staging name
 - **-hadr hadrPrimarySVC:XXX,hadrPrimaryHostname:hostname,hadrStandbySVC:YYY**
 Add DB2 dSource with HADR support
 Parameter hadrTargetList is optional.

@@ -23,6 +23,8 @@ Group Name
 Database Name
 - **-host**
 Host Name
+- **-reponame name**
+Filter using reponame
 
 # OPTIONS
 

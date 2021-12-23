@@ -39,6 +39,8 @@ Host Name
 Type (dsource|vdb)
 - **-envname name**
 Environment name
+- **-reponame name**
+Filter using reponame
 
 # OPTIONS
 

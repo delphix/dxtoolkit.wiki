@@ -2,7 +2,7 @@
 
     dx_get_db_env    [-engine|d <delphix identifier> | -all ]
                      [-group group_name | -name db_name | -host host_name | -type dsource|vdb | -instancename instname | -olderthan date]
-                     [-rdbms oracle|sybase|db2|mssql|vFiles ]
+                     [-rdbms oracle|sybase|db2|mssql|vFiles | -reponame repository_name]
                      [-save]
                      [-masking]
                      [-parentlast l|p]
@@ -49,9 +49,11 @@ Environment name
 - **-dsource dsourcename**
 Dsource name
 - **-instancename instname**
-Instance name
+Instance name (Oracle)
 - **-rdbms oracle|sybase|db2|mssql|vFiles**
 Filter by RDBMS type - this filter is implemented only in dx\_get\_db\_env
+- **-reponame repository\_name**
+Filter using repository\_name ( Oracle Home, MS SQL instance, etc)
 
 ### Instance option
 
@@ -79,6 +81,11 @@ p - parent snapshot for VDB
 Change a hostname/env column to display :
 h - target host name (default)
 e - target environment name
+- **-snappervdb**
+By default snapshots for all objects are read to avoid an API call per VDB.
+This behaviour is not efficient for engine with many snapshots and this parameter
+is switching logic to read one snapshot per VDB. It should be used for Engines
+with many (1000's) snapshots
 - **-format**
 Display output in csv or json format
 If not specified pretty formatting is used.

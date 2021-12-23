@@ -13,18 +13,23 @@ DxToolkit is a set of scripts, which are delivered by the Delphix professional s
 
 ### Installation
 
-Dxtoolkit is provided as an archive package of precompiled scripts or as a source code.
+Dxtoolkit is provided as an archive package of precompiled scripts, Docker container or as a source code.
 
 #### Compiled version
 
-**Prerequisites**
-* OpenSSL 1.0 library is required for Solaris Sparc, Solaris x64, Red Hat 6 and Red Hat 7
-* OpenSSL 0.98 library is required for Red Hat 5
-
-If you don't have required version of OpenSSL library download a version with -openssl- in name, where
-those libraries are embedded. All Windows version include OpenSSL library.
-
 Archive packages for most popular operating systems can be downloaded from a [releases  page](https://github.com/delphix/dxtoolkit/releases).
+
+### Docker image
+
+Run dxtoolkit using a docker image:
+1. Create configuration file *dxtools.conf* based on dxtools.conf.example or a Wiki page.
+2. Run a docker image with the following parameters:
+  * path redirection: `-v /path/to/your/configfile:/config`
+  * image name: `pioro/dxtoolkit:develop`
+  * `dxtoolkit_command dxtoolkit_command_params`
+
+
+   ex: `docker run -v /configdir:/config pioro/dxtoolkit:latest dx_get_appliance -d myengine`
 
 #### Source version
 

@@ -235,7 +235,7 @@ OS sheel allowed:
 \- BASH - to force bash
 \- SHELL - to use default OS user shell
 \- PS - to force PowerShell 2
-\- PSD - to use default PowerShell 
+\- PSD - to use default PowerShell
 
 - **-configureclone \[hookname,\]template|filename\[,OS\_shell\]**
 Configure Clone hook

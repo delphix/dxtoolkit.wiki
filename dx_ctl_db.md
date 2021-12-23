@@ -2,7 +2,7 @@
 
     dx_ctl_db    [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
                  [ -group group_name | -name db_name | -host host_name | -type dsource|vdb | -instancename instname | -olderthan date | -dsource dsource_name | -envname env_name]
-                 [-instance inst_no]
+                 [-instance inst_no][-reponame repository_name]
                  <-action start|stop|enable|disable>
                  [-restore filename]
                  [-force false|onfailure|only]
@@ -49,6 +49,8 @@ dSource Name - Action will be taken against children of specified dSource.
 Environment name
 - **-olderthan**
 Date - Filter based on objects older than given date
+- **-reponame repository\_name**
+Filter using repository\_name ( Oracle Home, MS SQL instance, etc)
 
 ### Instance option
 

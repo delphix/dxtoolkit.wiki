@@ -24,6 +24,8 @@ Group Name
 Database Name
 - **-host**
 Host Name
+- **-reponame name**
+Filter using reponame
 - **-autostart yes|no**
 Set autostart to yes or no value
 
