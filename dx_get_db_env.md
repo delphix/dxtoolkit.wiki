@@ -10,6 +10,7 @@
                      [-configtype s|d]
                      [-backup path]
                      [-hostenv h|e]
+                     [-offset]
                      [-format csv|json ]
                      [-help|? ] [ -debug ]
 
@@ -86,6 +87,13 @@ By default snapshots for all objects are read to avoid an API call per VDB.
 This behaviour is not efficient for engine with many snapshots and this parameter
 is switching logic to read one snapshot per VDB. It should be used for Engines
 with many (1000's) snapshots
+- **-timeflowparent**
+By default Parent Snapshot / Parent time will display a parent object snapshot used for provisioning
+or last refresh operation. With this flag set, dxtoolkit will use an old behaviour and
+display a timeflow parent snapshot which may be a parent database snapshot for provisioning / refresh
+or a current VDB snapshot if rollback operation was done.
+- **-offset**
+Print database timestamp with offset rather then timezone name
 - **-format**
 Display output in csv or json format
 If not specified pretty formatting is used.
@@ -116,6 +124,8 @@ Columns description
 - **Enabled** - Status of database
 - **Unique Name** - Oracle database unique name
 - **Parent time** - Parent time used for VDB provision (it can be snapshot time or exact time selected )
+- **VDB creation time** - VDB creation time
+- **VDB refresh time** - Last refresh time for VDB
 
 # EXAMPLES
 

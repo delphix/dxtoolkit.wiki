@@ -35,6 +35,23 @@ Print this screen
 - **-debug**
 Turn on debugging
 
+# COLUMNS
+
+Columns description
+
+- **Appliance** - Delphix Engine name from dxtools.conf file
+- **Status** - Status of Delphix Engine
+- **Version** - Version of Delphix Engine
+- **Total** - Total storage allocated to Delphix Engine
+- **Used** - Used space. Up to version 6.0.7 this is space used by data objects. Since 6.0.7 this include a reserved space as well.
+- **Free** - Free space on engine
+- **PctUsed** - Percent of used space
+- **dSource#** - Number of dSources on the engine
+- **VDBs#** - Number of VDBs on the engine
+- **Total Objects** - Total number of objects on the engine
+- **vCpu** - No of vCPU allocated to the engine
+- **vMem** - Size of memory allocated to the engine
+
 # EXAMPLES
 
 Display a Delphix Engine summary
@@ -44,3 +61,11 @@ Display a Delphix Engine summary
     Appliance            Status   Version  Total (GB) Used (GB)  Free (GB)  PctUsed(%) dSource# VDBs#    Total Ob
     -------------------- -------- -------- ---------- ---------- ---------- ---------- -------- -------- --------
     Landshark5           UP       5.0.5.1  28.82      5.20       23.62      0.18       8        4        12
+
+Display a Delphix Engine details 
+
+    dx_get_appliance.pl -d dxt1 -details
+
+    Appliance            Status   Version  Total (GB) Used (GB)  Free (GB)  PctUsed(%) dSource# VDBs#    Total Ob vCpu     vMem [GB] UUID
+    -------------------- -------- -------- ---------- ---------- ---------- ---------- -------- -------- -------- -------- --------- ----------------------------------------
+    dxt1                 UP       6.0.12.1 21.80      7.62       14.18      34.96      1        0        1        2            8.00  564d754d-eb0f-bb3e-15a2-f45c08d0ae24

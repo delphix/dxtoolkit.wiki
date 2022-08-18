@@ -58,6 +58,11 @@
                      [-vcdbrac_instance env_node,instance_name,instance_no]
                      [-customerenvfile path_to_env_file[,nodename]]
                      [-customerenvpair key,value[,nodename]]
+                     [-tdeparentpassword tde_parent_keystore_password
+                      -tdeparentpath tde_parent_keystore_path
+                      -tdeexportsecret tde_export_secret]
+                     [-tdekeyid tde_key_id]
+                     [-tdecdbpassword tde_cdb_keystore_password]
                      [-help] [-debug]
 
 # DESCRIPTION
@@ -207,6 +212,16 @@ If there is no nodename in cluster environment, it will be implemented to all no
 Set a customer environment key:value pair.
 In the cluster environment, nodename is a name of node there this environment file is placed.
 If there is no nodename in cluster environment, it will be implemented to all nodes.
+- **-tdeparentpassword tde\_parent\_keystore\_password**
+Password for parent keystore for Oracle TDE MT support
+- **-tdeparentpath tde\_parent\_keystore\_path**
+Path to parent keystore for Oracle TDE MT support
+- **-tdeexportsecret tde\_export\_secret**
+Secret to protect exported keys for Oracle TDE MT support
+- **-tdekeyid tde\_key\_id**
+Key id to use for Oracle TDE MT support (this is an optional parameter)
+- **-tdecdbpassword tde\_cdb\_keystore\_password**
+Password for an existing target CDB keystore (this is an optional parameter is password of the CDB is already set)
 
 ## Hooks
 
@@ -284,6 +299,8 @@ Provision an Oracle vPDB using a virtual vCDB
     0 - 11 - 15 - 75 - 100
     Job JOB-203 finished with state: COMPLETED
     VDB created..
+
+Provision an Oracle vPDB with TDE
 
 Provision a Sybase VDB using a latest snapshot
 

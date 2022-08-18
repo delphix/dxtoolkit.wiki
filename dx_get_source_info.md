@@ -3,6 +3,7 @@
     dx_get_source_info    [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
                           [ -group group_name | -name db_name | -host host_name ]
                           [ -format csv|json ]
+                          [ -details ]
                           [ -help|? ]
                           [ -debug ]
 
@@ -40,6 +41,8 @@ Environment name
 
 # OPTIONS
 
+- **-details**
+Display Validated Sync details
 - **-format**
 Display output in csv or json format
 If not specified pretty formatting is used.

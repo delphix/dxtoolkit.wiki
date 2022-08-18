@@ -3,6 +3,7 @@
     dx_get_dsourcesize  [-engine|d <delphix identifier> | -all ]
                         [-group group_name | -name db_name | -host host_name | -envname env_name ]
                         [-format csv|json ]
+                        [-license ]
                         [-help|? ]
                         [-debug ]
 
@@ -45,6 +46,8 @@ Environment name
 
 # OPTIONS
 
+- **-license**
+Use License API to display dSource sizes
 - **-format**
 Display output in csv or json format
 If not specified pretty formatting is used.
@@ -76,3 +79,18 @@ Display dSources sizes from all configured engines in csv format
     Landshark5,LINUXSOURCE,Sources,Oracle 121,6.46,UNKNOWN,disabled
     Landshark5,LINUXSOURCE,Sources,Oracle 122,7.30,UNKNOWN,disabled
     Landshark5,LINUXSOURCE,Sources,test121,7.49,RUNNING,enabled
+
+Display dSource sizes for license
+
+    dx_get_dsourcesize -d local -license
+    # Delphix can automatically calculate the usage for Oracle, SQL Server and ASE databases for each Delphix Engine.
+    # For other databases, and before the source is connected to the Delphix Engine
+    # you will need to run a query on the source system for the relevant data.
+    # No size for FS_ABC. Skipping
+
+    Appliance  Type                                     Database                                 Size [GB]                      Timestamp
+    ---------- ---------------------------------------- ---------------------------------------- ------------------------------ ------------------------------
+    613        MSSQL                                    AdventureWorks2012                             0.22                     2022-05-13 11:23:03
+    613        ORACLE                                   PDB19                                          0.78                     2022-05-13 11:23:03
+    613        ORACLE                                   test19                                         0.00                     2022-05-13 11:23:03
+    613        ORACLE                                   test19mt                                       1.97                     2022-05-13 11:23:03

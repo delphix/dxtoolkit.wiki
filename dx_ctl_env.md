@@ -3,7 +3,7 @@
     dx_ctl_env [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
                [ -name env_name | -reference reference ]
                -action <enable|disable|refresh|adduser|addrepo|adddatabase|addlistener
-                      |deleteuser|deleterepo|deletedatabase|deletelistener|updatehost>
+                      |deleteuser|deleterepo|deletedatabase|deletelistener|updatehost|settdepassword>
                [-dbname dbname]
                [-instancename instancename]
                [-uniquename db_unique_name]
@@ -16,6 +16,7 @@
                [-repotype oracle|vfiles|db2|postgresql|plugin]
                [-repopath ORACLE_HOME]
                [-plugin_params JSON_parameters]
+               [-tdecdbpassword password]
                [-host name/ip of existing host to update]
                [-newhost new name/ip of the host]
                [-help|? ]
@@ -42,7 +43,7 @@ A config file search order is as follow:
 
 ## Actions
 
-- **-action** &lt;enable|disable|refresh|adduser|addrepo|adddatabase|addlistener|deleteuser|deleterepo|deletedatabase|deletelistener|updatehost>
+- **-action** &lt;enable|disable|refresh|adduser|addrepo|adddatabase|addlistener|deleteuser|deleterepo|deletedatabase|deletelistener|updatehost|settdepassword>
 Run an action specified for environments selected by filter or all environments deployed on Delphix Engine
 
 ## Filters
@@ -88,6 +89,8 @@ Not required if environment name is specified
 New Host name or IP of host being updated
 - **-plugin\_params JSON\_parameters**
 New Host name or IP of host being updated
+- **-tdecdbpassword password**
+TDE CDB password
 - **-help**
 Print this screen
 - **-debug**
@@ -208,3 +211,10 @@ Adding the MySQL database using EDSI plugin
                      -plugin_params  '{ "dbName": "testmysql", "baseDir":"/usr/sbin" }'
     Adding database testmysql into /usr/sbin (MySQL Community Server (GPL)) 5.6.29 on environment linuxtarget
     Plugin database testmysql added into environment linuxtarget
+
+Setting TDE password for CDB
+
+    dx_ctl_env -d dxtest -action settdepassword -dbname CDOMLOTG2E25 -tdecdbpassword delphix -name marcinoratgt.dlpxdc.co
+    Setting TDE password for CDB CDOMLOTG2E25
+    Waiting for all actions to complete. Parent action is ACTION-470
+    Action completed with success
