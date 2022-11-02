@@ -43,20 +43,15 @@ Display a Delphix Engine configuration
 
     engine name                         parameter name                 value
     ----------------------------------- ------------------------------ ------------------------------
-    Landshark5sys                       DNS server                     172.16.180.2
-    Landshark5sys                       DNS Domain                     localdomain
-    Landshark5sys                       SNMP Status                    Disabled
-    Landshark5sys                       SNMP Servers
-    Landshark5sys                       SNMP Severity                  WARNING
-    Landshark5sys                       NTP Servers                    Europe.pool.ntp.org
-    Landshark5sys                       NTP Status                     Enabled
-    Landshark5sys                       SMTP Server                    N/A
-    Landshark5sys                       SMTP Status                    Disabled
-    Landshark5sys                       Syslog Status                  Disabled
-    Landshark5sys                       Syslog Servers
-    Landshark5sys                       Syslog severity                WARNING
-    Landshark5sys                       LDAP status                    Enabled
-    Landshark5sys                       LDAP server 1 name             1.2.3.4
-    Landshark5sys                       LDAP server 1 port             389
-    Landshark5sys                       LDAP server 1 use SSL          false
-    Landshark5sys                       LDAP server 1 authentication   SIMPLE
+    dxtestsys                           dns_dns_domain                 delphix.com
+    dxtestsys                           dns_dns_server                 172.16.105.2,172.16.101.11
+    dxtestsys                           ldap_status                    Disabled
+    dxtestsys                           snmp_snmp_servers
+    dxtestsys                           snmp_snmp_severity             WARNING
+    dxtestsys                           snmp_status                    Disabled
+    dxtestsys                           syslog_servers
+    dxtestsys                           syslog_severity                WARNING
+    dxtestsys                           syslog_status                  Disabled
+    dxtestsys                           time_ntp_server
+    dxtestsys                           time_ntp_status                Disabled
+    dxtestsys                           time_timezone                  US/Pacific

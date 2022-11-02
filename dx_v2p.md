@@ -7,7 +7,7 @@
                -type oracle|mssql|sybase
                -envinst OracleHome/MSSQLinstance/SybaseInstance
              [ -targetDirectory target_directory ]
-             [-envUser username]
+             [ -envUser username]
              [ -timestamp LATEST_SNAPSHOT|LATEST_POINT|time_stamp ]
              [ -template template_name ]
              [ -mapfile mapping_file ]
@@ -19,6 +19,7 @@
              [ -dataDirectory data_dir ]
              [ -externalDirectory external_dir ]
              [ -tempDirectory temp_dir ]
+             [ -useabsolute ]
              [ -dspconnections=n ]
              [ -dspusecompression ]
              [ -dspuseencryption ]
@@ -80,6 +81,8 @@ Datafiles directory
 External directory
 - **-temp**
 Temp directory
+- **-useabsolute**
+Use absolute paths
 - **-norecovery**
 Do not run recovery (for MS SQL and Sybase only)
 - **-noopen**

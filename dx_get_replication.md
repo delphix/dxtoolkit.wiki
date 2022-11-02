@@ -1,6 +1,12 @@
 # SYNOPSIS
 
-    dx_get_replication [ -engine|d <delphix identifier> | -all ] [ -configfile file ][-cron] [ -format csv|json ]  [ -help|? ] [ -debug ]
+    dx_get_replication [ -engine|d <delphix identifier> | -all ] 
+                       [ -profilename profile ]
+                       [ -configfile file ]
+                       [ -backup path ]
+                       [ -cron] 
+                       [ -format csv|json ]  
+                       [ -help|? ] [ -debug ]
 
 # DESCRIPTION
 
@@ -23,10 +29,14 @@ A config file search order is as follow:
 
 # OPTIONS
 
+- **-profilename profile**
+Limit output to single profile
 - **-list**
 Display list of replication profiles
 - **-last**
 Display last status of replication profile
+- **-backup path**
+Path to location where backup of the exiting replication profile(s) will be created
 - **-cron**
 Display schedule using a cron expression
 - **-format**                                                                                                                                            
@@ -65,3 +75,8 @@ List a replication profiles (>4.2)
     ---------- -------------------- -------------------- ---------
     Landshark5 DB1-Landshark5-rep   Landshark5-rep       ENABLED
     Landshark5 DB2-Landshark5-rep   Landshark5-rep       ENABLED
+
+Backup replication profiles
+
+    dx_get_replication -d DE -backup /tmp
+    Backup exported into /tmp/backup_replica.txt
