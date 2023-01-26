@@ -7,6 +7,7 @@
                      [-parent]
                      [-snapname]
                      [-forcerefresh]
+                     [-output_unit K|M|G|T]
                      [-format csv|json ]
                      [-nohead]
                      [-help|? ]
@@ -55,6 +56,9 @@ Filter using repository\_name ( Oracle Home, MS SQL instance, etc)
 
 ## Options
 
+- **-output\_unit K|M|G|T**
+Display usage using different unit. By default GB are used
+Use K for KiloBytes, G for GigaBytes and M for MegaBytes, T for TeraBytes
 - **-parent**
 Display a list of all timeflows with depended snapshots
 - **-format**

@@ -1,36 +1,39 @@
 # SYNOPSIS
 
     dx_ctl_dsource [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
-     -action create, attach, detach
-     -type dsourcetype
-     -sourcename name
-     -dsourcename dsourcename
-     -group groupname
-     -sourceinst source_instance
-     -sourceenv source_environment
-     -dbuser username
-     -password password
-     -source_os_user osusername
-     [-creategroup]
-     [-logsync yes/no ]
-     [-logsyncmode redo|arch]
-     [-stageinst staging_inst ]
-     [-stageenv staging_env ]
-     [-stage_os_user staging_osuser ]
-     [-backup_dir backup_dir ]
-     [-dumppwd password ]
-     [-mountbase mountpoint ]
-     [-validatedsync mode ]
-     [-delphixmanaged yes/no ]
-     [-dbusertype database|environment|domain]
-     [-cdbcont container -cdbuser user -cdbpass password]
-     [-commserver Commvault servername]
-     [-commsourceclient Commvault client name]
-     [-commstagingclient Commvault staging name]
-     [-exclude path]
-     [-debug ]
-     [-version ]
-     [-help|? ]
+                   -action create, attach, detach
+                   -type dsourcetype
+                   -sourcename name
+                   -dsourcename dsourcename
+                   -group groupname
+                   -sourceinst source_instance
+                   -sourceenv source_environment
+                   -dbuser username
+                   -password password
+                   -source_os_user osusername
+                   [-creategroup]
+                   [-logsync yes/no ]
+                   [-logsyncmode redo|arch]
+                   [-stageinst staging_inst ]
+                   [-stageenv staging_env ]
+                   [-stage_os_user staging_osuser ]
+                   [-backup_dir backup_dir ]
+                   [-dumppwd password ]
+                   [-mountbase mountpoint ]
+                   [-validatedsync mode ]
+                   [-delphixmanaged yes/no ]
+                   [-dbusertype database|environment|domain]
+                   [-cdbcont container -cdbuser user -cdbpass password]
+                   [-commserver Commvault servername]
+                   [-commsourceclient Commvault client name]
+                   [-commstagingclient Commvault staging name]
+                   [-exclude path]
+                   [-hooks path_to_hooks]
+                   [-presync [hookname,]template|filename[,OS_shell] ]
+                   [-postsync [hookname,]template|filename[,OS_shell] ]
+                   [-debug ]
+                   [-version ]
+                   [-help|? ]
 
 # DESCRIPTION
 
@@ -130,6 +133,42 @@ Parameter hadrTargetList is optional.
 
 - **-exclude path**
 Exclude path for vFiles dSources
+- **-hooks path\_to\_hooks**
+Import hooks exported using dx\_get\_hooks
+
+## Hooks
+
+Hook definition.
+
+File name is a path to a file with a hook body on machine
+with dxtoolkit.
+
+Template name is an operational template name
+
+Allowed combinations:
+
+    - hookname,template_name,OS_shell
+
+    - hookname,filename,OS_shell
+
+    - hookname,template_name
+
+    - hookname,filename
+
+    - template_name
+
+    - filename
+
+OS sheel allowed:
+\- BASH - to force bash
+\- SHELL - to use default OS user shell
+\- PS - to force PowerShell 2
+\- PSD - to use default PowerShell
+
+- **-presync \[hookname,\]template|filename\[,OS\_shell\]**
+PreSync hook
+- **-postsync \[hookname,\]template|filename\[,OS\_shell\]**
+PostSync hook
 
 # OPTIONS
 

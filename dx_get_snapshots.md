@@ -6,6 +6,7 @@
                         [ -startDate startDate]
                         [ -endDate endDate]
                         [ -snapshotname snapshotname]
+                        [-output_unit K|M|G|T]
                         [ -format csv|json ]
                         [ -notime ]
                         [ -help|? ] [ -debug ]
@@ -71,6 +72,9 @@ Display snapshot range using a time stamps or location (ex. SCN)
 Display current fimeflow - c (default value), or display all timeflows
 - **-details**
 Display more details about snapshot - version and retention time in days
+- **-output\_unit K|M|G|T**
+Display usage using different unit. By default GB are used
+Use K for KiloBytes, G for GigaBytes and M for MegaBytes, T for TeraBytes
 - **-format**
 Display output in csv or json format
 If not specified pretty formatting is used.
@@ -139,7 +143,7 @@ List size of all snapshots in descending order
 
     dx_get_snapshots -d dc -size desc
 
-    Engine                         Group                Database                       Snapshot name                  Creation time                  Size                           Depended objects
+    Engine                         Group                Database                       Snapshot name                  Creation time                  Size [GB]                      Depended objects
     ------------------------------ -------------------- ------------------------------ ------------------------------ ------------------------------ ------------------------------ ------------------------------------------------------------
     dc                             group1               vcdb2                          @2017-10-10T14:01:41.692Z      2017-10-10 07:01:41 PDT           0.00203
     dc                             Sources              marina                         @2017-10-10T11:06:21.139Z      2017-10-10 04:06:21 PDT           0.00125                     group1/test/previous tf

@@ -1,22 +1,16 @@
 # SYNOPSIS
 
-    dx_ctl_replication [-engine|d <delphix identifier> | -all ]
-                       -profilename profile
-                       -action create|delete|update|replicate
-                       [-enabled yes|no]
-                       [-schedule "* * * * *"]
-                       [-objects "Groupname/dbname"[,"Groupname"]]
-                       [-host hostname]
-                       [-user username]
-                       [-password password]
-                       [-safe]
-                       [-nowait]
+    dx_ctl_namespace   [-engine|d <delphix identifier> | -all ]
+                       -namespacename namespace
+                       -action delete|failover
+                       [-skip]
+                       [-smart yes|no]
                        [-help|?]
                        [-debug ]
 
 # DESCRIPTION
 
-Start an replication using a profile name
+Control a replicated namespace - delete or failover
 
 # ARGUMENTS
 
@@ -32,47 +26,21 @@ A config file search order is as follow:
 - configfile parameter
 - DXTOOLKIT\_CONF variable
 - dxtools.conf from dxtoolkit location
-- **-profilename profile**
-Specify a profile name to run
-- **-action create|delete|update|replicate**
-Specify an action to run with profile name
+- **-namespacename namespace**
+Specify a namespace name for action
+- **-action delete|failover**
+Specify an action to run with namespace name
 
-    \- create - to create a new profile
+    \- delete - to delete an existing namespace
 
-    \- delete - to delete an existing profile
-
-    \- update - to update an existing profile
-
-    \- replicate - to kick off replication
+    \- failover - to failover an existing namespace
 
 # OPTIONS
 
-- **-enabled yes|no**
-Enable automatic replication
-- **-schedule "\* \* \* \* \*"**
-Replication schedule using Quartz-cron expression
-
-    Ex:
-    "0 0 \*/4 ? \* \*" - run every 4 hour
-
-- **-objects "Groupname/dbname"\[,"Groupname"\]**
-Comma separated list of objects \[ dataset / group \] to replicate.
-Database has to be provided with a group name.
-
-    Ex:
-    PRD,TEST/test19 - group PRD and dataset test19 from group TEST will be added to replication
-
-- **-host hostname**
-Replica engine hostname / IP
-- **-user username**
-Replica engine username
-- **-password password**
-Replica engine password
-- **-nowait**
-Don't wait for a replication job to complete. Job will be running in background.
-- **-safe**
-Enable "safe" replication. If there was a VDB/dSource deletion operation
-on primary engine, replication job won't be started
+- **-skip**
+To skip confirmation - handle with care
+- **-smart yes|no**
+Use Delphix smart failover 
 - **-help**
 Print this screen
 - **-debug**
@@ -80,19 +48,30 @@ Turn on debugging
 
 # Example
 
-Replicate a profile called "backup"
+Failover namespace
 
-    dx_ctl_replication -d DelphixEngine -profilename backup -nowait
-    Replication job JOB-7425 started in background
+    dx_ctl_namespace -d replica -action failover -namespacename ip-10-110-215-98-1
+    Going to failover namespace - ip-10-110-215-98-1
+    Are you sure (y/(n)) - use -skip to skip this confirmation
+    y
+    Failing over replicated namespace ip-10-110-215-98-1
+    Waiting for all actions to complete. Parent action is ACTION-11
+    Namespace failed over
 
-Create a replica profile called newprof replicating group PRD and one VDB (test19) from group TEST every 2 hours
+Failover namespace skipping confirmation and using a smart failover option
 
-    dx_ctl_replication -d DE -action create -profilename newprof -objects PRD,TEST/test19 -host 10.0.0.1 -user admin -password xxxxxxxx -enabled yes -type replica  -schedule "0 0 */2 ? * *"
+    dx_ctl_namespace -d replica -action failover -namespacename ip-10-110-215-98-3 -skip -smart yes
+    Going to failover namespace - ip-10-110-215-98-3
+    Failing over replicated namespace ip-10-110-215-98-3
+    Waiting for all actions to complete. Parent action is ACTION-30
+    Namespace failed over
 
-Update an existing replica profile
+Deleting namespace
 
-    dx_ctl_replication -d DE -action update -profilename newprof -enabled no
-
-Delete an existing replica profile
-
-    dx_ctl_replication -d DE -action delete -profilename newprof 
+    dx_ctl_namespace -d replica -action delete -namespacename ip-10-110-215-98-3
+    Going to delete namespace - ip-10-110-215-98-3
+    Are you sure (y/(n)) - use -skip to skip this confirmation
+    y
+    Deleting replicated namespace ip-10-110-215-98-3
+    Waiting for all actions to complete. Parent action is ACTION-31
+    Namespace deleted

@@ -4,6 +4,7 @@
                        [-group group_name | -name db_name | -host host_name | -type dsource|vdb | -dsource name ]
                        [-details [all]]
                        [-sortby size ]
+                       [-output_unit K|M|G|T]
                        [-format csv|json ]
                        [-forcerefresh]
                        [-unvirt]
@@ -56,6 +57,9 @@ Sort output by size of VDB - can't be mixed with -details flag
 By default ourput is sorted by group name and db name
 - **-unvirt**
 Display a information about unvirtualized size of object - can't be mixed with -details flag
+- **-output\_unit K|M|G|T**
+Display usage using different unit. By default GB are used
+Use K for KiloBytes, G for GigaBytes and M for MegaBytes, T for TeraBytes
 - **-format**
 Display output in csv or json format
 If not specified pretty formatting is used.

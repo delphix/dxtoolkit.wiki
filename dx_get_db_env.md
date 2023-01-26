@@ -11,6 +11,7 @@
                      [-backup path]
                      [-hostenv h|e]
                      [-offset]
+                     [-output_unit K|M|G|T]
                      [-format csv|json ]
                      [-help|? ] [ -debug ]
 
@@ -94,6 +95,9 @@ display a timeflow parent snapshot which may be a parent database snapshot for p
 or a current VDB snapshot if rollback operation was done.
 - **-offset**
 Print database timestamp with offset rather then timezone name
+- **-output\_unit K|M|G|T**
+Display usage using different unit. By default GB are used
+Use K for KiloBytes, G for GigaBytes and M for MegaBytes, T for TeraBytes
 - **-format**
 Display output in csv or json format
 If not specified pretty formatting is used.

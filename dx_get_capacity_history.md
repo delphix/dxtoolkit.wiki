@@ -5,6 +5,7 @@
                             [-st "YYYY-MM-DD [HH24:MI:SS]" ]
                             [-et "YYYY-MM-DD [HH24:MI:SS]" ]
                             [-resolution d|h ]
+                            [-output_unit K|M|G|T]
                             [-format csv|json ]
                             [-help|? ]
                             [-debug ]
@@ -36,6 +37,9 @@ StartTime (format: YYYY-MM-DD \[HH24:MI:SS\]). Default is "now-7 days".
 EndTime (format: YYYY-MM-DD \[HH24:MI:SS\]). Default is "now"
 - **-details**
 Display breakdown of usage.
+- **-output\_unit K|M|G|T**
+Display usage using different unit. By default GB are used
+Use K for KiloBytes, G for GigaBytes and M for MegaBytes, T for TeraBytes
 - **-format**
 Display output in csv or json format
 If not specified pretty formatting is used.

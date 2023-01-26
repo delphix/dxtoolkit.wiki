@@ -1,10 +1,11 @@
 # SYNOPSIS
 
-dx\_get\_appliance \[-d &lt;delphix identifier> | -all \]
-                 \[-format csv|json \]
-                 \[-nohead \]
-                 \[-details \]
-                 \[-help|? \]
+    dx_get_appliance [-d <delphix identifier> | -all ]
+                     [-format csv|json ]
+                     [-output_unit K|M|G|T]
+                     [-nohead ]
+                     [-details ]
+                     [-help|? ]
 
 # ARGUMENTS
 
@@ -23,6 +24,9 @@ A config file search order is as follow:
 
 # OPTIONS
 
+- **-output\_unit K|M|G|T**
+Display usage using different unit. By default GB are used
+Use K for KiloBytes, G for GigaBytes and M for MegaBytes, T for TeraBytes
 - **-details**
 Display vCPU and vMemory
 - **-format**

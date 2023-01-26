@@ -3,6 +3,7 @@
     dx_get_js_snapshots    [-engine|d <delphix identifier> | -all ]
                            [-template_name template_name]
                            [-container_name container_name]
+                           [-output_unit K|M|G|T]
                            [-format csv|json ]
                            [-help|? ] [ -debug ]
 
@@ -34,6 +35,9 @@ A config file search order is as follow:
 Limit display to containers using a template template\_name
 - **-container\_name container\_name**
 Limit display to containers using container\_name
+- **-output\_unit K|M|G|T**
+Display usage using different unit. By default GB are used
+Use K for KiloBytes, G for GigaBytes and M for MegaBytes, T for TeraBytes
 - **-format**
 Display output in csv or json format
 If not specified pretty formatting is used.

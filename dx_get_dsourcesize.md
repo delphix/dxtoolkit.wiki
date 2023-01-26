@@ -2,6 +2,7 @@
 
     dx_get_dsourcesize  [-engine|d <delphix identifier> | -all ]
                         [-group group_name | -name db_name | -host host_name | -envname env_name ]
+                        [-output_unit K|M|G|T]
                         [-format csv|json ]
                         [-license ]
                         [-help|? ]
@@ -48,6 +49,9 @@ Environment name
 
 - **-license**
 Use License API to display dSource sizes
+- **-output\_unit K|M|G|T**
+Display usage using different unit. By default GB are used
+Use K for KiloBytes, G for GigaBytes and M for MegaBytes, T for TeraBytes
 - **-format**
 Display output in csv or json format
 If not specified pretty formatting is used.

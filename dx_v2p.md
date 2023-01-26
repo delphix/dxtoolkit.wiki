@@ -68,7 +68,20 @@ Target environment Oracle Home or MS SQL server instance
 - **-template**
 Target VDB template name (for Oracle)
 - **-mapfile**
-Target VDB mapping file (for Oracle)
+Target VDB mapping file. Use colon as separator for both MS SQL and Oracle
+Dxtoolkit will use a proper separator for API call. 
+
+    Oracle mapfile example:
+
+    \# this is comment
+    /u01:/u02
+
+    MS SQL mapfile example:
+
+    \# this is comment
+    Biscuit\_Data\_1.ndf : c:\\\\tmp\\\\los1\\\\slon\_Data\_1.ndf
+    Biscuit\_Bogus\_1\_data.ndf : c:\\\\tmp\\\\los2\\\\slon\_Bogus\_1\_data.ndf
+
 - **-instname**
 Target VDB instance name (for Oracle)
 - **-uniqname**
