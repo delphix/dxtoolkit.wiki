@@ -11,6 +11,7 @@
                      [-backup path]
                      [-hostenv h|e]
                      [-offset]
+                     [-cluster]
                      [-output_unit K|M|G|T]
                      [-format csv|json ]
                      [-help|? ] [ -debug ]
@@ -98,6 +99,11 @@ Print database timestamp with offset rather then timezone name
 - **-output\_unit K|M|G|T**
 Display usage using different unit. By default GB are used
 Use K for KiloBytes, G for GigaBytes and M for MegaBytes, T for TeraBytes
+- **-cluster**
+If hostenv is set to h (default)
+Print ; segrageted list of cluster nodes from the environment into hostname column
+If hostenc is set to e
+Print ; segrageted list of cluster nodes from the environment into a new column called Host list
 - **-format**
 Display output in csv or json format
 If not specified pretty formatting is used.
@@ -130,6 +136,7 @@ Columns description
 - **Parent time** - Parent time used for VDB provision (it can be snapshot time or exact time selected )
 - **VDB creation time** - VDB creation time
 - **VDB refresh time** - Last refresh time for VDB
+- **Host list** - List of hosts in the environment 
 
 # EXAMPLES
 
@@ -201,3 +208,23 @@ List masking status and jobs
     Delphix32  CLUSTER              racdb                          Sources         dSource                                 NO
     Delphix32  10.0.0.152           test1                          Sources         dSource                                 NO
     Delphix32  10.0.0.152           maskvdb                        Test            VDB      test1                          YES        SCOTT_JOB
+
+Print cluster nodes in the host mode
+
+    dx_get_db_env -d mssqlao -cluster
+
+    Appliance            Hostname             Database                       Group           Type     SourceDB                       Parent snapshot                     Used [GB]  Status     Enabled    Unique Name                    Parent time                         VDB creation time                   VDB refresh time
+    -------------------- -------------------- ------------------------------ --------------- -------- ------------------------------ ----------------------------------- ---------- ---------- ---------- ------------------------------ ----------------------------------- ----------------------------------- -----------------------------------
+    mssqlao              host1.co;host2.co    DBOMSR1C571E                   Sources         dSource                                 N/A                                       1.67 RUNNING    enabled    DBOMSR1C571E                   N/A                                 2024-01-29 13:34:08                 N/A
+    mssqlao              host1.co;host2.co    slon                           Sources         VDB      DBOMSR1C571E                   2024-01-29 07:35:06 EST                   1.37 INACTIVE   enabled    slon                           2024-01-29 07:35:06 EST             2024-01-29 13:37:25                 2024-01-29 13:37:33
+    mssqlao              10.43.81.230;10.43.8 SQL2019DB                      Untitled        dSource                                 N/A                                       0.01 UNKNOWN    enabled    N/A                            N/A                                 2023-12-21 02:30:12                 N/A
+
+Print cluster nodes in the environment mode
+
+    dx_get_db_env -d mssqlao -cluster -hostenv e
+
+    Appliance            Env. name            Database                       Group           Type     SourceDB                       Parent snapshot                     Used [GB]  Status     Enabled    Unique Name                    Parent time                         VDB creation time                   VDB refresh time                    Host list
+    -------------------- -------------------- ------------------------------ --------------- -------- ------------------------------ ----------------------------------- ---------- ---------- ---------- ------------------------------ ----------------------------------- ----------------------------------- ----------------------------------- -----------------------------------
+    mssqlao              dxrac                DBOMSR1C571E                   Sources         dSource                                 N/A                                       1.67 RUNNING    enabled    DBOMSR1C571E                   N/A                                 2024-01-29 13:34:08                 N/A                                 host1.co;host2.co
+    mssqlao              dxrac                slon                           Sources         VDB      DBOMSR1C571E                   2024-01-29 07:35:06 EST                   1.37 INACTIVE   enabled    slon                           2024-01-29 07:35:06 EST             2024-01-29 13:37:25                 2024-01-29 13:37:33                 host1.co;host2.co
+    mssqlao              win19fleet-src       SQL2019DB                      Untitled        dSource                                 N/A                                       0.01 UNKNOWN    enabled    N/A                            N/A                                 2023-12-21 02:30:12                 N/A                                 10.43.81.230;10.43.81.205

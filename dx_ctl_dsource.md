@@ -31,6 +31,19 @@
                    [-hooks path_to_hooks]
                    [-presync [hookname,]template|filename[,OS_shell] ]
                    [-postsync [hookname,]template|filename[,OS_shell] ]
+                   [-stagingpush]
+                   [-oracledbtype nonmt|cdb|pdb]
+                   [-customparameters (param_name=value)|(#param_name)]
+                   [-ingestiontype single|initalized|externalbackup ] 
+                   [-sourcehostname hostname ] 
+                   [-sourceport xxx]
+                   [-singledbname dbname]
+                   [-stagingport xxx ]
+                   [-dumpdir directory]
+                   [-restorejobs x]
+                   [-dumpjobs x]
+                   [-backup_dir_log directory]
+                   [-keepinsync yes|no]
                    [-debug ]
                    [-version ]
                    [-help|? ]
@@ -124,6 +137,15 @@ Commvault server name
 Commvault client name
 - **-commstagingclient Commvault staging name**
 Commvault staging name
+- **-stagingpush**
+Create dsource using staging push technology ( current support MS SQL )
+- **-oracledbtype nonmt|cdb|pdb**
+Oracle staging push database type:
+
+        - nonmt - for Oracle non multitenant
+        - cdb - for Oracle Container ( required before PDB )
+        - pdb - for Oracle Pluggable database
+
 - **-hadr hadrPrimarySVC:XXX,hadrPrimaryHostname:hostname,hadrStandbySVC:YYY**
 Add DB2 dSource with HADR support
 Parameter hadrTargetList is optional.
@@ -135,6 +157,29 @@ Parameter hadrTargetList is optional.
 Exclude path for vFiles dSources
 - **-hooks path\_to\_hooks**
 Import hooks exported using dx\_get\_hooks
+- **-customparameters (param\_name=value)|(#param\_name)**
+Provide a custom parameter for Postgresql. For more then one parameter, use -customparameters multiple times.
+To comment an existing variable inside Postgresql VDB, put a # sign before a parameter.
+- **-ingestiontype single|initalized|externalbackup **
+Postgresql dSource ingestion type
+- **-sourcehostname hostname**
+Postgresql dSource source host
+- **-sourceport xxx**
+Postgresql dSource source port
+- **-singledbname dbname**
+Postgresql dSource single database name
+- **-stagingport xxx**
+Postgresql dSource staging port
+- **-dumpdir directory**
+Postgresql dSource single database dump directory
+- **-restorejobs x**
+Postgresql dSource single database number of restore jobs
+- **-dumpjobs x**
+Postgresql dSource single database number of dump joba
+- **-backup\_dir\_log**
+Location of WAL logs for external Postgresql ingestion
+- **-keepinsync yes|no-**
+Keep a dSource in sync using Postgresql replication. If value set to yes, replication parameters are mandatory
 
 ## Hooks
 
@@ -230,6 +275,13 @@ Attach Oracle dsource
     Waiting for all actions to complete. Parent action is ACTION-12691
     Action completed with success
 
+Attach Oracle PDB dsource
+
+    dx_ctl_dsource -d Landshark5 -action attach -type oracle -sourcename PDB1 -source_os_user delphix  \
+                                 -group Sources -dsourcename "PDB1" -cdbcont CDOML_A
+    Waiting for all actions to complete. Parent action is ACTION-1023
+    Action completed with success
+
 Adding an Oracle PDB dSource
 
     dx_ctl_dsource -d Landshark5 -action create -sourcename PDB1 -type oracle -sourceinst /u01/app/oracle/12.2.0.1/db1 \
@@ -260,6 +312,26 @@ Adding a vFiles dSource
     Waiting for all actions to complete. Parent action is ACTION-2919
     Action completed with success
 
+Adding a Posgresql dSource using Delphix initialized backup
+
+    dx_ctl_dsource -d dxtest -action create -group "Untitled" -creategroup -dsourcename "postdsource"  -type postgresql -sourcename "postdsource" -stageinst "Postgres vFiles (15.2)" \
+                   -stageenv "POSTSTG" -stage_os_user "postgres" -mountbase "/mnt/provision/postdsource" -password xxxxxxxxx -stagingport 5433 -ingestiontype initiated \
+                   -dbuser "delphix" -sourcehostname "sourceserver" -sourceport 5432 -customparameters "deadlock_timeout=123s"
+    Waiting for all actions to complete. Parent action is ACTION-734
+    Action completed with success
+
+Adding a Posgresql dSource using single database ingestion
+
+dx\_ctl\_dsource -d dxtest -action create -group "Untitled" -creategroup -dsourcename "postdsource"  -type postgresql -sourcename "postdsource\_cluster" -stageinst "Postgres vFiles (15.2)" \\
+               -stageenv "POSTSTG" -mountbase "/mnt/provision/pioro" -dbuser "postgres" -password xxxxxxxxx -stagingport 5433 -sourcehostname "sourceserver" \\
+               -ingestiontype single  -sourceport 5432 -singledbname "singleDB" -dumpdir "/home/postgres" -restorejobs 2 -dumpjobs 2
+
+Adding a Postgresql dSource using external backup
+
+    dx_ctl_dsource -d dxtest -action create -group "Untitled" -creategroup -dsourcename "extbac" -type postgresql -sourcename "extbac" -stageinst "Postgres vFiles (15.2)" \
+                   -stageenv "POSTSTG"  -mountbase "/mnt/provision/extbac" -stagingport 5434 -ingestiontype externalbackup \
+                   -backup_dir "/home/postgres/backup" -backup_dir_log "/home/postgres/backup" -keepinsync no
+
 Updating a backup path and validated sync mode for Sybase
 
     dx_ctl_dsource -d Landshark5 -action update -validatedsync ENABLED -backup_dir "/u02/sybase_back" -dsourcename pubs3
@@ -272,7 +344,7 @@ Updating a backup path and validated sync mode for Sybase
      Waiting for all actions to complete. Parent action is ACTION-20190
      Action completed with success
 
-Update a staging server and instace for Sybase or MS SQL
+Update a staging server and instance for Sybase or MS SQL
 
     dx_ctl_dsource -d Landshark5 -action update -dsourcename pubs3 -backup_dir /u02/sybase_backup -stageinst LINUXTARGET -stageenv linuxtarget
     Waiting for all actions to complete. Parent action is ACTION-8576
@@ -280,7 +352,7 @@ Update a staging server and instace for Sybase or MS SQL
     Waiting for all actions to complete. Parent action is ACTION-8577
     Action completed with success
 
-Update a staging server and instace for Sybase or MS SQL based on group
+Update a staging server and instance for Sybase or MS SQL based on group
 
     dx_ctl_dsource -d Landshark5 -action update -group SybaseSource -backup_dir /u02/sybase_backup -stageinst LINUXTARGET -stageenv linuxtarget
     Waiting for all actions to complete. Parent action is ACTION-8593

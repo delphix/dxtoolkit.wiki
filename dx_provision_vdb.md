@@ -6,8 +6,8 @@
                      -targetname targ_name
                      -dbname db_name | -path vfiles_mountpoint
                      -environment environment_name
-                     -type oracle|mssql|sybase|vFiles
-                     -envinst OracleHome/MSSQLinstance/SybaseServer
+                     -type oracle|mssql|sybase|vFiles|postgresql
+                     -envinst OracleHome/MSSQLinstance/SybaseServer|Postgresql
                      [-creategroup]
                      [-srcgroup Source group]
                      [-timestamp LATEST_SNAPSHOT|LATEST_POINT|time_stamp]
@@ -56,6 +56,8 @@
                      [-vcdbinstname vcdb_instance_name]
                      [-vcdbtemplate vcdb_template_name]
                      [-vcdbrac_instance env_node,instance_name,instance_no]
+                     [-vdbtdepassword vcdb_TDE_keystore_password]
+                     [-vcdbtdekeystore vcdb_TDE_keystore_location]
                      [-customerenvfile path_to_env_file[,nodename]]
                      [-customerenvpair key,value[,nodename]]
                      [-tdeparentpassword tde_parent_keystore_password
@@ -63,13 +65,15 @@
                       -tdeexportsecret tde_export_secret]
                      [-tdekeyid tde_key_id]
                      [-tdecdbpassword tde_cdb_keystore_password]
+                     [-customparameters (param_name=value)|(#param_name)]
+                     [-datapatch no|yes]
                      [-help] [-debug]
 
 # DESCRIPTION
 
 Provision VDB from a defined source on the defined target environment.
-
-# ARGUMENTS
+dx\_provision\_vdb.pl -d dxtest -type postgresql -group "Untitled" -creategroup -sourcename "pioro"  -srcgroup "Untitled" -targetname "postvdb"  -dbname "postvdb" -environment "marcinposttgt.dlpxdc.co"  -envinst "Postgres vFiles (15.2)"  -envUser "postgres"  -hooks /tmp/postvdb.dbhooks  -mntpoint "/mnt/provision/postvdb" -port "5444" -customparameters "deadlock\_timeout=123s" -customparameters "#max\_connections"
+&#x3d;head1 ARGUMENTS
 
 ## Delphix Engine selection - if not specified a default host(s) from dxtools.conf will be used.
 
@@ -156,6 +160,10 @@ Repeat option if you want to provide information for more nodes
 
     ex. -vcdbrac\_instance node1,vCBD1,1 -vcdbrac\_instance node2,vCBD2,2
 
+- **-vdbtdepassword vcdb\_TDE\_keystore\_password**
+VCDB password for a new keystore
+- **-vcdbtdekeystore vcdb\_TDE\_keystore\_location**
+VCDB location of the new keystore
 - **-noopen**
 Don't open database after provision (for Oracle)
 - **-newdbid**
@@ -222,6 +230,11 @@ Secret to protect exported keys for Oracle TDE MT support
 Key id to use for Oracle TDE MT support (this is an optional parameter)
 - **-tdecdbpassword tde\_cdb\_keystore\_password**
 Password for an existing target CDB keystore (this is an optional parameter is password of the CDB is already set)
+- **-customparameters (param\_name=value)|(#param\_name)**
+Provide a custom parameter for Postgresql. For more then one parameter, use -customparameters multiple times.
+To comment an existing variable inside Postgresql VDB, put a # sign before a parameter.
+- **-datapatch no|yes**
+Invoke datapatch for Oracle database. Default value is no
 
 ## Hooks
 
@@ -346,3 +359,11 @@ Provision a MS SQL using a snapshot from "2015-09-23 10:23"
     Starting provisioning job - JOB-158167
     0 - 3 - 11 - 18 - 67 - 75 - 100
     Job JOB-158167 finised with state: COMPLETED VDB created.
+
+Provision a Postgresql VDB 
+
+    dx_provision_vdb -d dxtest -type postgresql -group "Untitled" -sourcename "pioro" -targetname "postvdb"  -dbname "postvdb" -environment "POSTTGT"  -envinst "Postgres vFiles (15.2)"  -mntpoint "/mnt/provision/postvdb" -port "5444" -customparameters "deadlock_timeout=123s" -customparameters "#max_connections"
+    Starting job - JOB-608
+    0 - 7 - 11 - 18 - 75 - 100
+    Job JOB-608 finished with state: COMPLETED
+    VDB created.

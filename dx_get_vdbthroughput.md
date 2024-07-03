@@ -3,6 +3,7 @@
     dx_get_vdbthroughput    [ -engine|d <delphix identifier> | -all ] [ -configfile file ]
                             [-st timestamp]
                             [-et timestamp]
+                            [-fullname]
                             [-i 1|60|3600]
                             [-outdir path]
                             [ --help|? ]
@@ -38,6 +39,8 @@ Write output into a directory specified by path.
 - **-i interval**
 Use the specified interval for export. Allowed values are:
 1, 60, 3600
+- **-fullname**
+Add groupname to the output. Full name is printed as "group name/database name"
 - **-help**
 Print this screen
 - **-debug**
